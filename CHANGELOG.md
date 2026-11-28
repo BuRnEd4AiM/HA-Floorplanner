@@ -2,6 +2,14 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.37.4] - 2026-11-28
+### Fixed
+- **📱 Phone, whole house: the cards of the floors stuck out of the screen on the left** (#816, found while filming the TikTok clips; the owner: „Fix die Bugs mal“): only „…eschoss“ was to be seen. The cards keep clear of the energy picture and the sky chips at the top right (`#sideStack`); on a phone that stack lies across the top under the bar, and its whole width was counted as a column at the right, so the cards went to the left of the house and off the screen. Now only a stack at the right counts (`sideReserve` in `floorcards.js`), and the lowest card („Keller“) no longer lies under the room tiles, on a PC either.
+- **📱 A lamp's card lay behind the open room card** (#817): on a phone the room card is a sheet over the lower half; a lamp tapped in 3D opened its card behind it, and in „Glas dunkel“ / „Glas hell“ its lines shone through the room card's buttons. The device's card now lies over the room card, and in the glass designs it is firm glass (over the room card fully covering).
+
+### Changed
+- **📱 The TikTok clips renewed** (the owner, 2026-11-28: „vom Aussehen hat sich alles verändert“, „dieses Zoomen am Handy, das mach mal bitte nicht“; tools only): the upright films have no magnifier and no zoom any more, the clips film every scene in a browser about as high as wide so the app fills the picture, everything in „Glas dunkel“, three new clips (🍏 Glas, 📷 Kameras and picture cards, 📱 the phone app), the six already posted marked „✓ schon gepostet“ on the trailer page. Scenes that stopped with today's app (light, phone, routines, dashboards) and the guide's videos „Am Handy: Haus, Räume und Licht“ and „… die Karte eines Raums“ work again.
+
 ## [5.37.3] - 2026-11-27
 ### Fixed
 - **The „⋯“ menu of the top bar was too see-through** (the owner: „evtl bisl zu durchsichtig“): in „Glas dunkel“ / „Glas hell“ the menu used the glass theme's see-through panel colour, the 3D picture and the buttons behind it shone through the text. Now it has the firm glass colour and frosts what lies behind it, in every design.

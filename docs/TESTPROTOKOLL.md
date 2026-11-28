@@ -552,7 +552,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 238. Repariert in 5.37.1: Raumkacheln über den Knöpfen „Normal / Temp.“ am Tablet (#812) | 2 | 0 | 1 | 0 | 238.3 |
 | 239. Verbessert in 5.37.2: 🍏 Glas: Szenen und Reiter als eine schwebende Kapsel | 2 | 0 | 1 | 0 | 239.3 |
 | 240. 📱 TikTok-Clips neu: ohne Zoom, im Glas-Design, drei neue (nur Werkzeuge) | 2 | 0 | 3 | 0 | 240.3 bis 240.5 |
-| **Zusammen** | **1459** | **2** | **158** | **92** | |
+| 241. Repariert in 5.37.4: Etagen-Kärtchen am Handy, Lampenkarte über der Raumkarte (#816, #817) | 3 | 0 | 1 | 0 | 241.4 |
+| **Zusammen** | **1462** | **2** | **159** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3587,3 +3588,13 @@ Dein Wunsch (28.11.): „vom Aussehen hat sich alles verändert“, „dieses Zo
 | 240.3 | Die Clips aus dem Chat (Strom, Glas, Kameras, Handy) am Handy ansehen, mit Ton | Kein Zoomen mehr, man erkennt die App; gefällt es dir? | ❓ |
 | 240.4 | Nach dem Merge: Actions → „Trailer“ läuft durch (knapp eine Stunde), dann https://burned4aim.github.io/HA-Floorplanner/trailer/ ganz unten | 12 Clips; oben die noch nicht geposteten (Strom, Glas, Wetter, Kameras, Handy, Ohne YAML) mit Woche und Tag, darunter die sechs mit „✓ schon gepostet“ | ❓ |
 | 240.5 | Den nächsten Clip („Strom“) in TikTok laden (erst die Vorschau) | Erster Satz, Szenen und Ende nicht von den Knöpfen oder dem Text von TikTok verdeckt | ❓ |
+
+## 241. Repariert in 5.37.4: Etagen-Kärtchen am Handy, Lampenkarte über der Raumkarte (#816, #817)
+Gefunden beim Filmen der TikTok-Clips (28.11.), dein „Fix die Bugs mal“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 241.1 | Unit-Test `tests/floorcards.test.mjs`; Browser-Test Teil `116_phone_overlays` (neu, mit dem alten Code rot), dazu `09_floors`, `114_glass`, `101_phone_app`, `112_phone_rooms`, `04_lights`, `07_tablet` | Alles grün | ✅ (2026-11-28, Claude) |
+| 241.2 | Demo als iPhone: Start → „Haus in 3D ansehen“ (ganzes Haus); am PC: ganzes Haus mit „Strom“ | Alle Etagen-Kärtchen ganz im Bild, keins unter den Raumkacheln | ✅ (2026-11-28, Claude, Demo) |
+| 241.3 | Demo als iPhone, Glas dunkel und Glas hell: 3D-Haus → oben „Wohnzimmer“ → im 3D auf eine Lampe tippen | Die Karte der Lampe liegt über der Raumkarte, nichts scheint durch | ✅ (2026-11-28, Claude, Demo) |
+| 241.4 | Im Add-on an deinem Handy (Home-Assistant-App), Glas dunkel: ganzes Haus, dann einen Raum öffnen und eine Lampe antippen | Wie in der Demo | ❓ |
