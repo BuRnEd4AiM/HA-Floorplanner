@@ -78,3 +78,26 @@ test('the cards hide while a room is opened in the whole-house view, and in 2D o
   assert.equal(F.cardsShown({ house: true, mode: '2d', focused: false }), false);
   assert.equal(F.cardsShown({ house: false, mode: '3d', focused: false }), false);
 });
+
+test('the stack at the top right keeps the cards out from under it; on a phone it lies across the top and takes nothing (#816)', () => {
+  const stage = { left: 0, right: 1440, width: 1440 };
+  assert.equal(F.sideReserve(stage, { left: 1200, right: 1428, width: 228 }), 1440 - 1200 + 8);    // a PC: the energy picture at the right
+  assert.equal(F.sideReserve(stage, { left: 1428, right: 1428, width: 0 }), 0);                   // nothing in it
+  assert.equal(F.sideReserve({ left: 0, right: 390, width: 390 }, { left: 12, right: 378, width: 366 }), 0);   // a phone: across the top
+  assert.equal(F.sideReserve({ left: 300, right: 1100, width: 800 }, { left: 900, right: 1088, width: 188 }), 1100 - 900 + 8);   // 2D + 3D
+  assert.equal(F.sideReserve(stage, null), 0);
+  // with the phone's stack counted as a column, the cards went off the screen on the left; now they stand right of the house
+  const card = [{ y: 300, height: 40, natW: 70, narrowW: 70 }];
+  const view = { w: 390, h: 760, ox: 0, minX: 40, maxX: 230 };
+  assert.ok(F.arrangeCards(card, { ...view, w: 390 - 386 }).x < 0);
+  assert.ok(F.arrangeCards(card, { ...view, w: 390 - F.sideReserve({ left: 0, right: 390, width: 390 }, { left: 12, right: 378, width: 366 }) }).x >= 0);
+});
+
+test('the cards stay above the room tiles (#816: "Keller" lay under them)', () => {
+  const cards = [400, 440, 480, 520].map((y) => ({ y, height: 37, natW: 70 }));        // y: the middle of each floor on the screen
+  const view = { w: 390, h: 780, ox: 0, minX: 40, maxX: 230 };
+  const free = F.arrangeCards(cards, view), under = F.arrangeCards(cards, { ...view, bottom: 482 });
+  assert.ok(Math.max(...free.ys) + 37 > 482);                                       // without: the lowest one reaches into the tiles
+  assert.ok(Math.max(...under.ys) + 37 <= 482 + 0.5);                               // with: all of them above
+  assert.deepEqual(F.arrangeCards(cards, { ...view, bottom: 2000 }).ys, free.ys);  // tiles further down than the buttons: as before
+});

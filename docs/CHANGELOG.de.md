@@ -2,6 +2,14 @@
 
 Die deutsche Fassung von [CHANGELOG.md](../CHANGELOG.md), für den Zeitstrahl (`tools/make_timeline.py`). Jede neue Version kommt in beide Dateien, mit denselben Abschnitten und denselben Punkten (Neu = Added, Verbessert = Changed, Repariert = Fixed, Entfernt = Removed); `tests/test_make_timeline.py` prüft das.
 
+## [5.37.4] - 2026-11-28
+### Repariert
+- **📱 Handy, ganzes Haus: die Kärtchen der Etagen ragten links aus dem Bild** (#816, gefunden beim Filmen der TikTok-Clips; der Besitzer: „Fix die Bugs mal“): man sah nur „…eschoss“. Die Kärtchen halten Abstand zum Strom-Bild und zu den Himmels-Chips oben rechts (`#sideStack`); am Handy liegt dieser Bereich quer oben unter der Leiste, und seine ganze Breite zählte als Spalte rechts, darum kamen die Kärtchen links neben das Haus und aus dem Bild. Jetzt zählt nur ein Bereich, der rechts steht (`sideReserve` in `floorcards.js`), und das unterste Kärtchen („Keller“) liegt nicht mehr unter den Raumkacheln, auch am PC nicht.
+- **📱 Die Karte einer Lampe lag hinter der offenen Raumkarte** (#817): Am Handy ist die Raumkarte ein Blatt über der unteren Hälfte; eine Lampe im 3D angetippt öffnete ihre Karte dahinter, und in „Glas dunkel“ / „Glas hell“ schien ihre Schrift durch die Knöpfe der Raumkarte. Die Karte des Geräts liegt jetzt über der Raumkarte, und in den Glas-Designs ist sie festes Glas (über der Raumkarte ganz deckend).
+
+### Verbessert
+- **📱 Die TikTok-Clips erneuert** (der Besitzer, 2026-11-28: „vom Aussehen hat sich alles verändert“, „dieses Zoomen am Handy, das mach mal bitte nicht“; nur Werkzeuge): Die Hochkant-Filme haben keine Lupe und kein Zoomen mehr, die Clips filmen jede Szene in einem fast quadratischen Fenster, damit die App das Bild füllt, alles in „Glas dunkel“, drei neue Clips (🍏 Glas, 📷 Kameras und Bildkarten, 📱 die Handy-App), die sechs schon geposteten auf der Trailer-Seite mit „✓ schon gepostet“. Szenen, die mit der heutigen App hängen blieben (Licht, Handy, Abläufe, Dashboards), und die Videos der Anleitung „Am Handy: Haus, Räume und Licht“ und „… die Karte eines Raums“ gehen wieder.
+
 ## [5.37.3] - 2026-11-27
 ### Repariert
 - **Das Menü „⋯“ oben war zu durchsichtig** (der Besitzer: „evtl bisl zu durchsichtig“): Im Design „Glas dunkel“ / „Glas hell“ nahm das Menü die durchsichtige Farbe der Glas-Flächen, das 3D-Bild und die Knöpfe dahinter schienen durch die Schrift. Jetzt hat es die feste Glasfarbe und zeichnet das Dahinterliegende weich, in jedem Design.

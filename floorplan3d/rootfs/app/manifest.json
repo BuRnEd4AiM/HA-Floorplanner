@@ -1,6 +1,6 @@
 {
- "version": "5.37.3",
- "buildHash": "0f2dfae60cabeac91a499de33ea6f3ab0275eed604fc98557a5a4358a1ecba51",
+ "version": "5.37.4",
+ "buildHash": "d41d5026e051b693cc967a7f1161418d91d76c0f13252105c4e524fd84af206f",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -257,7 +257,7 @@
   "static/firststepsui.js": "58af45f4f7f39f60b4c22eaa829deeb7186c3fe63f217cabc64d10734cb3fcd2",
   "static/fixedglassui.js": "31ceee00b1f9325170ee1408f828970645048bff716cb3534eef0655a183f922",
   "static/floorbuild.js": "9b4c116433b78d2c56022ccbd25ea60afa5a845547021e58b5271bef9d1481ff",
-  "static/floorcards.js": "1e1512b93628fb93a093b5e33199bb2610cd252d2c7314a1548e03223ce0e78f",
+  "static/floorcards.js": "50c749155f39b5a75b4e8a06bed4dee51f8039c92c360ea9a418985845311960",
   "static/floorcover.js": "9f8f0c620b151e7cc320f046fc54f3662e50b67b6a39bd3a538f0d626640b025",
   "static/floorpanel.js": "7b739bd16a10a4be8b7c5b922d21b37068d8bf1590b12af389e006d98f08c278",
   "static/floorrail.js": "f55aa30614d17aede7d08109eb301067771b265bf63b7112f440959dc5e1b714",
@@ -479,7 +479,7 @@
   "static/standbycard.js": "db370cc628d279c3b8d4ed88e2d5641bb1851f0b4fdfc3c0675f7da3dc58a944",
   "static/startview.js": "da8d6d4ce30c1a3bd866e4f95d0bfa2190f08220178c381c0b5b85b31894a634",
   "static/statusline.js": "f6434a75b8535ab4bfba94eb13e9742cc97899a85ce69a33648d553df93289ad",
-  "static/style.css": "3e25c7ca6a2be695feb75a94738f2bdb3e0c2cd3b205ec0d64347dbbc90b3b0d",
+  "static/style.css": "d4b27dd4a092217fad564f0e1f4ccf72e8e0cdd734adca0b339d533897fc8f33",
   "static/sunshade.js": "543a662a33f8830865206f00723f41314aabb73126644d498ebda88f401ca8de",
   "static/sunshadeui.js": "8ef42d93804975b5c9f9f205a82384cc458eb32246955042013ac194777d0e54",
   "static/tabedit.js": "ec8ac797d4a32d3f62e0b2bd1c01fe8aa909a28ad49fa9e766978034e03a7012",

@@ -1,6 +1,6 @@
 # Übergabe: so geht es in einem neuen Chat weiter
 
-Stand: 2026-11-28, Version **5.37.3** (5.31.0 ist für alle freigegeben). Erst diese Datei lesen, dann `.claude/CLAUDE.md`.
+Stand: 2026-11-28, Version **5.37.4** (5.31.0 ist für alle freigegeben). Erst diese Datei lesen, dann `.claude/CLAUDE.md`.
 
 **Kurz halten** (Wunsch des Besitzers, 2026-10-26, noch einmal gekürzt am 2026-11-11, weil jeder Chat diese Datei zuerst liest): unter „Zuletzt“ nur die letzten drei, vier Sitzungen mit ein, zwei Sätzen; unter „Offen“ eine Zeile je Punkt, ohne Technik. Was gebaut ist, steht in `CHANGELOG.md`; Technik steht im Code und im CHANGELOG. Ältere Einträge kommen ins Archiv:
 
@@ -10,14 +10,15 @@ Stand: 2026-11-28, Version **5.37.3** (5.31.0 ist für alle freigegeben). Erst d
 
 ## Zuletzt
 
+- **2026-11-28, 5.37.4: #816, #817 repariert (Branch `claude/practical-fermat-ro9s4e`):** sein „Fix die Bugs mal“ zu den beiden Fehlern vom Filmen: am Handy ragten die Etagen-Kärtchen links aus dem Bild (`sideReserve` in `floorcards.js`; das unterste lag auch unter den Raumkacheln), die Lampenkarte lag hinter der Raumkarte und schien im Glas-Design durch (style.css). Browser-Test `116_phone_overlays`.
 - **2026-11-28 (keine Version, nur Werkzeuge): 📱 TikTok-Clips neu (Branch `claude/practical-fermat-ro9s4e`):** sein Wunsch: „vom Aussehen hat sich alles verändert“, hochgeladen bis zum KI-Clip, „dieses Zoomen am Handy, das mach mal bitte nicht“; seine Wahl: neue Clips Glas, Kameras & Bildkarten, Handy-App, alles in „Glas dunkel“. Gebaut: keine Lupe mehr hochkant; die Clips filmen jede Szene ein zweites Mal fast quadratisch (`shots.upright()`, `<id>@up`), eigener Job im Workflow „Trailer“; die sechs geposteten Clips sind „✓ schon gepostet“ (`posted` in `tools/trailer/clips.py`). Dabei repariert: Szenen „light“ (neue Raumkarte), „phone“ (Handy startet auf Start) und das Anleitungs-Video `phone-house`/`phone-room` (scheiterte still); gefunden #816, #817 (Handy).
 - **2026-11-26, 5.37.1 / 5.37.2: Tablet-Kacheln über „Normal / Temp.“ (#812) und Beispielbilder schwebende Leiste (Branch `claude/quirky-rubin-x6173y`), 5.37.2 Kapsel:** sein Wunsch nach 5.37.0: der Streifen unten (Szenen, Reiter) im Glas-Design soll das Bild nicht kleiner machen, „schmiegt sich an die Icons … leicht durchsichtig“; Bilder 16–23 in `docs/ideen-5.37`, seine Wahl: eine Kapsel für beides. Dabei sein Hinweis „da überlappt ja alles“: am Tablet lagen die Raumkacheln über den Knöpfen (in jedem Design), repariert (`modebarfit.js`). Danach seine Antwort „Ja, so einbauen“: 5.37.2 (`glassdock.js`, nur Glas, ab Tablet-Breite).
 - **2026-11-26, 5.37.0: 🍏 Design „Glas dunkel“ / „Glas hell“, ⚡ Energie im Glas-Stil (Branch `claude/quirky-rubin-x6173y`):** seine Wünsche: Strom-Seite „fotorealistischer und moderner“ (Wahl: Idee 2, Bild 3), ein Apple-Design für die ganze App „auch unten die Leiste und alles drum und dran“, „nur eine Option, kein Muss“ (Normal bleibt Dunkel). Drei Runden Beispielbilder (`docs/ideen-5.37`, Bilder 1–15: Kasten hinter den Kacheln weg, Hintergrund = eigenes Haus verschwommen, mehr Kontrast, Suche/Mikro/Kompass in einem Kästchen), dann gebaut (`glasstheme.js`, `energyglass.js`, style.css „Glas“).
-- **2026-11-26: 🔁 Connector-Sync wieder grün (#809, Branch `claude/new-session-urykqp`):** sein Bild vom roten „Sync from HA-Floorplanner“ #44: ein Lauf hatte 5.36.0 halb angelegt (Tag ja, Release nein), danach brach jeder Lauf bei `git tag` ab; `tools/connector_mirror.py` macht das jetzt fertig, versucht das Release mehrmals und schreibt die Fehlermeldung ins Log.
 
 ## Offen
 
-- **TikTok-Clips (28.11.):** sein Test 240.3 bis 240.5; als Nächstes „Strom“ hochladen. #816 (Etagen-Kärtchen links abgeschnitten) und #817 (Glas: Lampenkarte scheint durch die Raumkarte) fragen, ob reparieren.
+- **TikTok-Clips (28.11.):** sein Test 240.3 bis 240.5; als Nächstes „Strom“ hochladen.
+- **5.37.4 #816, #817:** sein Test am echten Handy (241.4).
 - **5.37.1 / 5.37.2 Kacheln am Tablet, Glas-Kapsel:** sein Test am iPad und Wandtablet (238.3, 239.3).
 - **5.37.0 Glas-Design:** sein Test am Tablet und Handy (237.6), sein Eindruck (237.7), das Video (237.8).
 - **5.36.0 Handy-App (#801):** sein Test am echten Handy (235.9); Kameras-Reiter und Kachel-Farbe hat Claude im Test-Add-on geprüft.
