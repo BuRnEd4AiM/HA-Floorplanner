@@ -81,11 +81,11 @@ def flat_upstairs(r):
 @clip("no-watch", "live",
       {"de": "🔕 Nicht überwachen: die fremde Wohnung ist nie offline", "en": "🔕 Don’t watch: someone else’s flat is never offline"},
       {"de": "Lampen und Geräte, die nur gezeichnet sind (z. B. die Wohnung oben, die dir nicht gehört), zählen nicht mehr als offline: 🔕 neben einer "
-             "Zeile der Offline-Liste oder „Ganze Etage nicht überwachen“. Beim Bearbeiten zeigt ein graues 🔕 über dem Gerät, im 2D-Plan "
+             "Zeile der Offline-Liste oder „Ganze Etage nicht überwachen“; sie melden auch keine leere Batterie (Haus-Check). Beim Bearbeiten zeigt ein graues 🔕 über dem Gerät, im 2D-Plan "
              "und am Etagen-Knopf, was nicht überwacht wird; live bleibt alles wie gewohnt. Zurück: der Haken „🔕 Nicht überwachen“ beim Gerät, "
              "bei Tür und Fenster oder unter „Etage verwalten“.",
        "en": "Lamps and devices that are only drawn (e.g. the flat upstairs that isn’t yours) no longer count as offline: 🔕 beside a row of the "
-             "offline list or “Don’t watch the whole floor”. In edit mode a grey 🔕 over the device, in the 2D plan and on the floor button "
+             "offline list or “Don’t watch the whole floor”; they never report an empty battery either (house check). In edit mode a grey 🔕 over the device, in the 2D plan and on the floor button "
              "shows what is not watched; the live view stays as it is. To undo: the tick “🔕 Don’t watch” of the device, the door or window, "
              "or under “Manage floor”."},
       "nicht überwachen offline ignorieren nicht relevant fremde Wohnung Mieter Zweifamilienhaus Einliegerwohnung nur gezeichnet Fehlermeldung "

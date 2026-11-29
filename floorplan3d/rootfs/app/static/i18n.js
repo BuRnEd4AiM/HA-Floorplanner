@@ -1629,6 +1629,7 @@ const DICT = {
     'tp.cam.count1': '1 Kamera', 'app.cams1': '1 Kamera',
     'fs.place.text1': 'Home Assistant kennt 1 Gerät in deinen Bereichen. Das Add-on stellt es in seinen Raum – du schiebst es danach an die richtige Stelle.',
     'fs.placed1': '1 Gerät gesetzt', 'fs.place.all1': 'Automatisch setzen',
+    'nw.noBattery': 'Es meldet auch keine leere Batterie („Batterie wechseln“).',
   },
   en: {
     'prop.barCeiling': 'From the ceiling', 'prop.barCeilingHint': 'Hangs from the ceiling over the counter (made for a 2.6 m high room) and follows its shape, straight or round the corner. Its light can get a light of its own below under “Link the LEDs one by one” as “Ceiling part”.', 'var.none': 'Nothing', 'var.rack': 'Glass rack with hanging glasses', 'var.canopy': 'Ceiling panel with LED', 'var.pendants': 'Pendant lamps', 'led.ceiling': 'Ceiling part',
@@ -3199,6 +3200,7 @@ const DICT = {
     'tp.cam.count1': '1 camera', 'app.cams1': '1 camera',
     'fs.place.text1': 'Home Assistant knows 1 device in your areas. The add-on puts it into its room – you move it to the right spot afterwards.',
     'fs.placed1': '1 device placed', 'fs.place.all1': 'Place it automatically',
+    'nw.noBattery': 'It never reports an empty battery (“change the battery”) either.',
   },
 };
 

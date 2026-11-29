@@ -68,6 +68,26 @@ test('a battery that charges by itself (#820): its level, never low, last in the
   assert.deepEqual(items.filter((x) => x.battery?.low).map((x) => x.name), ['Temperatur']);
 });
 
+test('a thing ticked "🔕 Nicht überwachen" (#780) or on a floor left out: its battery is never low (#820)', () => {
+  const states = { 'sensor.soc': { state: '6', dc: 'battery' }, 'sensor.cell': { state: '4', dc: 'battery' }, 'binary_sensor.w': { state: 'off' },
+    'sensor.w_bat': { state: '3', dc: 'battery' } };
+  const of = { 'binary_sensor.w': 'sensor.w_bat' };
+  const room = [{ id: 'r1', name: 'Keller', points: [[0, 0], [4, 0], [4, 4], [0, 4]] }];
+  const lay = { floors: [
+    { name: 'EG', rooms: room, devices: [
+      { id: 'd1', type: 'sensor', name: 'Solarbank als Sensor', entity: 'sensor.soc', x: 1, z: 1, noWatch: true },
+      { id: 'd2', type: 'sensor', name: 'Knopfzelle', entity: 'sensor.cell', x: 2, z: 2 }],
+      walls: [{ id: 'w1', a: [0, 0], b: [4, 0], openings: [{ id: 'o1', type: 'window', pos: 2, width: 1, entity: 'binary_sensor.w', noWatch: true }] }] },
+    { name: 'OG', noWatch: true, rooms: room, walls: [], devices: [{ id: 'd3', type: 'sensor', name: 'Oben', entity: 'sensor.cell', x: 1, z: 1 }] },
+  ] };
+  const items = D.deviceRows({ layout: lay, states, t, pointInPoly, batteryOf: of, onStates: on }).flatMap((f) => f.rooms.flatMap((r) => r.items));
+  const by = Object.fromEntries(items.map((i) => [i.name, i.battery]));
+  assert.deepEqual(by['Solarbank als Sensor'], { level: 6, low: false });                   // 🔕 on the device: its level, no warning
+  assert.deepEqual(by['prop.window'], { level: 3, low: false });                             // 🔕 on a window
+  assert.deepEqual(by.Oben, { level: 4, low: false });                                       // the floor left out
+  assert.deepEqual(by.Knopfzelle, { level: 4, low: true });                                  // watched: change it
+});
+
 const layout = {
   floors: [
     { name: 'EG', rooms: [{ id: 'k', name: 'Küche', points: [[0, 0], [4, 0], [4, 4], [0, 4]] }, { id: 'b', name: 'Bad', points: [[4, 0], [8, 0], [8, 4], [4, 4]] }],

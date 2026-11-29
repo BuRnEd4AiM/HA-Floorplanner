@@ -4,7 +4,8 @@
  * shows it in the plan. Filters: all, on / open ("what is still on?", #471: lights and other things that run, open doors and windows),
  * with a battery (the emptiest first), offline. Low batteries turn the button orange and a tap on it opens the list at "Battery" (#471).
  * A battery that charges again by itself (a home battery storage, the parts of a solar system, a robot vacuum, an electric car, a phone,
- * #820) shows its level but is never low: nobody changes it, so it is no "change the battery" in the 🩺 Haus-Check either.
+ * #820) shows its level but is never low: nobody changes it, so it is no "change the battery" in the 🩺 Haus-Check either. Neither is the
+ * battery of a thing ticked "🔕 Nicht überwachen" or on a floor left out (nowatch.js, #780; the owner for #820: "dieses Gerät nicht zählen").
  * The rows are pure (unit test: tests/devicelist.test.mjs); initDeviceList draws the panel and redraws it only when something it shows
  * changed. */
 import { badgeText } from './badgetext.js';
@@ -14,6 +15,7 @@ import { openingEntities, openingPoint, isOpenState } from './openings.js';
 import { windowWord } from './windowtilt.js';
 import { shutterEntity, shutterEntities, shutterLabel, shutterLabelAll } from './shutters.js';
 import { ballIcon, SWITCH_ICON } from './tapballs.js';
+import { unwatched } from './nowatch.js';
 
 /** a battery at or under this level (%) is low */
 export const LOW_BATTERY = 20;
@@ -46,6 +48,8 @@ export function batteryInfo(e, states, batteryOf = {}, type = '') {
   const b = rawBattery(e, states, batteryOf);
   return b && charges(e, type) ? { level: b.level, low: false, charges: true } : b;
 }
+/** battery b of a thing left out of the watching (🔕, #780): its level, never low */
+const calm = (b, quiet) => (b && quiet && b.low ? { ...b, low: false } : b);
 
 function rawBattery(e, states, batteryOf) {
   if (!e) return null;
@@ -97,7 +101,7 @@ export function deviceRows(env) {
       const s = states[e];
       const icon = ballIcon(d, (x) => states[x]?.dc);
       add(roomAt(f, d.x, d.z, env, false), { kind: 'device', id: d.id, floor: fi, name: d.name || nameOf(e) || t(`dev.${d.type}`), entity: e, type: d.type,
-        icon: icon === SWITCH_ICON ? '⏻' : icon, value: badgeText(s, e, t, d.type), battery: batteryInfo(e, states, batteryOf, d.type), off: off.get(d.id) || null,
+        icon: icon === SWITCH_ICON ? '⏻' : icon, value: badgeText(s, e, t, d.type), battery: calm(batteryInfo(e, states, batteryOf, d.type), unwatched(f, d)), off: off.get(d.id) || null,
         on: [d.entity, d.ledEntity, ...ringEntities(d), ...(d.leds || [])].some((x) => isRunning(x, states)) });
     });
     openingWalls(f).forEach((w) => (w.openings || []).forEach((o) => {
@@ -109,7 +113,7 @@ export function deviceRows(env) {
       const shs = shutterEntities(o);                              // several roller shutters side by side (#779): all of them in one word
       if (sh) vals.push(shs.length > 1 ? shutterLabelAll(shs.map((e) => states[e]), t, o) : shutterLabel(states[sh], t, o));
       const bat = [...ents, ...shs].filter(Boolean).map((e) => batteryInfo(e, states, batteryOf)).filter(Boolean)
-        .sort((p, q) => Number(q.low) - Number(p.low) || (p.level ?? 101) - (q.level ?? 101))[0] || null;   // the emptiest of its sensors
+        .sort((p, q) => Number(q.low) - Number(p.low) || (p.level ?? 101) - (q.level ?? 101)).map((b) => calm(b, unwatched(f, o)))[0] || null;   // the emptiest of its sensors
       add(roomAt(f, x, z, env, true), { kind: 'opening', id: o.id, floor: fi, name: o.name || t(`prop.${o.type}`), entity: ents[0] || sh, type: o.type,
         icon: o.type === 'door' ? (o.style === 'garage' ? '🚗' : '🚪') : '🪟', value: vals.join(' · '), battery: bat, off: off.get(o.id) || null, on: open,
         gate: o.type === 'door' && o.style === 'garage', shutter: sh || '', contact: ents.length > 0 });
