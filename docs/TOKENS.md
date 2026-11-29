@@ -2,15 +2,15 @@
 
 <!-- Wird von tools/tokens.py erzeugt (Workflow „Token count“ nach jedem Merge). Nicht von Hand ändern. -->
 
-Stand: 2026-11-28 · 160 Sitzungen
+Stand: 2026-11-29 · 161 Sitzungen
 
-**Insgesamt: 11,01 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
+**Insgesamt: 11,02 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
 
 | | Tokens | Was ist das? |
 |---|---:|---|
-| Geschrieben | 29,2 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
-| Neu gelesen | 100,9 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
-| Wieder gelesen | 10,88 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
+| Geschrieben | 29,3 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
+| Neu gelesen | 101,1 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
+| Wieder gelesen | 10,89 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
 
 Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal mit welchem Zugang). Was nach dem letzten Commit einer Sitzung noch verbraucht wird, fehlt; die Zahl ist also eher zu klein.
 
@@ -18,7 +18,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Monat | Sitzungen | Tokens | davon geschrieben |
 |---|---:|---:|---:|
-| 2026-11 | 74 | 4,88 Mrd. | 11,4 Mio. |
+| 2026-11 | 75 | 4,89 Mrd. | 11,5 Mio. |
 | 2026-10 | 73 | 4,13 Mrd. | 11,7 Mio. |
 | geschätzt | 13 | 2,00 Mrd. | 6,0 Mio. |
 
@@ -26,6 +26,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Beginn | Sitzung | Worum es ging | Tokens | davon geschrieben | Quelle |
 |---|---|---|---:|---:|---|
+| 2026-11-29 | [012p9z3P…](https://claude.ai/code/session_012p9z3PJmrTXUMdx7C2PLNv) | claude/great-babbage-x4vgxm | 15,1 Mio. | 65 Tsd. | gezählt |
 | 2026-11-28 | [012p9z3N…](https://claude.ai/code/session_012p9z3NAs5RiH3MV29TqCCp) | claude/practical-fermat-ro9s4e | 94,0 Mio. | 172 Tsd. | gezählt |
 | 2026-11-27 | [012p9z3M…](https://claude.ai/code/session_012p9z3MU87e34oYHjiEuvHU) | claude/laughing-faraday-m54f12 | 5,6 Mio. | 15 Tsd. | gezählt |
 | 2026-11-26 | [012p9z3K…](https://claude.ai/code/session_012p9z3KJk1brXbxK7QmBTRL) | claude/quirky-rubin-x6173y | 108,8 Mio. | 223 Tsd. | gezählt |
