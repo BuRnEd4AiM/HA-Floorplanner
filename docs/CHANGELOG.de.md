@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](../CHANGELOG.md), für den Zeitstrahl (`tools/make_timeline.py`). Jede neue Version kommt in beide Dateien, mit denselben Abschnitten und denselben Punkten (Neu = Added, Verbessert = Changed, Repariert = Fixed, Entfernt = Removed); `tests/test_make_timeline.py` prüft das.
 
+## [5.37.5] - 2026-11-29
+### Repariert
+- **🩺 Haus-Check: ein Batteriespeicher hieß „Batterie wechseln“** (#820, pabloesplendido: „bei einem Solar-Heimspeicher ist Entladen bis etwa 10 % ganz normaler Alltag, darum steht er dauernd als dringende ‚Batterie wechseln'-Warnung da“): jede Batterie mit 20 % oder weniger galt als leer, auch eine, die sich selbst wieder lädt. Jetzt ist ein Akku an einem „Batteriespeicher“, an den anderen Strom-Geräten (Wechselrichter, Solarpanel, Wallbox: eine Solarbank ist in Home Assistant ein Gerät mit ihrem Akku), an einem Saug- oder Mähroboter, einem E-Auto, einem E-Bike oder einem Handy (Device Tracker) nie leer: kein „Batterie wechseln“ im 🩺 Haus-Check, kein Orange an „📋 Geräte“, nicht mitgezählt auf ☀ Heute und bei der Sprachsuche („welche Batterien sind leer“). Die Geräte-Übersicht zeigt seinen Stand weiter (🔋 9 %), unter „Batterie“ nach den Batterien zum Wechseln.
+
 ## [5.37.4] - 2026-11-28
 ### Repariert
 - **📱 Handy, ganzes Haus: die Kärtchen der Etagen ragten links aus dem Bild** (#816, gefunden beim Filmen der TikTok-Clips; der Besitzer: „Fix die Bugs mal“): man sah nur „…eschoss“. Die Kärtchen halten Abstand zum Strom-Bild und zu den Himmels-Chips oben rechts (`#sideStack`); am Handy liegt dieser Bereich quer oben unter der Leiste, und seine ganze Breite zählte als Spalte rechts, darum kamen die Kärtchen links neben das Haus und aus dem Bild. Jetzt zählt nur ein Bereich, der rechts steht (`sideReserve` in `floorcards.js`), und das unterste Kärtchen („Keller“) liegt nicht mehr unter den Raumkacheln, auch am PC nicht.

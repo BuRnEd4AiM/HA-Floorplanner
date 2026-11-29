@@ -1,6 +1,6 @@
 {
- "version": "5.37.4",
- "buildHash": "d41d5026e051b693cc967a7f1161418d91d76c0f13252105c4e524fd84af206f",
+ "version": "5.37.5",
+ "buildHash": "8751981d2366ddd03f5d7a8a8c639d5c13d8d71bde8ec45620531b9d03ac20b7",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -214,7 +214,7 @@
   "static/cutaway.js": "51083de384c83a67d5bbf573e57e315eb47d7b858ef8b17905f926eeb6297cb3",
   "static/dashboards.js": "7a8da5add9dfef1c7087160df2bc54b28f3bb3713147d71ea976d2fddcb59ca2",
   "static/devicecontrols.js": "351f42f5e0cdc76d92ac7868eaaa7be1bc8c7086b5a6bfcfe94c47bd0c843517",
-  "static/devicelist.js": "a40d8dbf39b205423afbf997cd019ab465b2ae27f98ad26359f860605590b117",
+  "static/devicelist.js": "f7a811e10e32e87904ba11dd4564de4ec085bc3005717d2aaa03f73435c3c009",
   "static/devlog.js": "fac9c1f6cab5d20d38a6b3a2ed720d5f1095c1dfd1185b84bf3a5694b05eb5cc",
   "static/doorbell.js": "3375e347d5a99077d912c7be257628edfd5292720db3e30e9a74055b8a893a17",
   "static/doorbellprefs.js": "1e3b8f755a4a0c17d2e3cab514de15d8e1b77eb97c59de9e33d151252dec356c",

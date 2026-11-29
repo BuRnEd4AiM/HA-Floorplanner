@@ -553,7 +553,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 239. Verbessert in 5.37.2: 🍏 Glas: Szenen und Reiter als eine schwebende Kapsel | 2 | 0 | 1 | 0 | 239.3 |
 | 240. 📱 TikTok-Clips neu: ohne Zoom, im Glas-Design, drei neue (nur Werkzeuge) | 2 | 0 | 3 | 0 | 240.3 bis 240.5 |
 | 241. Repariert in 5.37.4: Etagen-Kärtchen am Handy, Lampenkarte über der Raumkarte (#816, #817) | 3 | 0 | 1 | 0 | 241.4 |
-| **Zusammen** | **1462** | **2** | **159** | **92** | |
+| 242. Repariert in 5.37.5: Batteriespeicher kein „Batterie wechseln“ im Haus-Check (#820) | 2 | 0 | 1 | 0 | 242.3 |
+| **Zusammen** | **1464** | **2** | **160** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3598,3 +3599,12 @@ Gefunden beim Filmen der TikTok-Clips (28.11.), dein „Fix die Bugs mal“.
 | 241.2 | Demo als iPhone: Start → „Haus in 3D ansehen“ (ganzes Haus); am PC: ganzes Haus mit „Strom“ | Alle Etagen-Kärtchen ganz im Bild, keins unter den Raumkacheln | ✅ (2026-11-28, Claude, Demo) |
 | 241.3 | Demo als iPhone, Glas dunkel und Glas hell: 3D-Haus → oben „Wohnzimmer“ → im 3D auf eine Lampe tippen | Die Karte der Lampe liegt über der Raumkarte, nichts scheint durch | ✅ (2026-11-28, Claude, Demo) |
 | 241.4 | Im Add-on an deinem Handy (Home-Assistant-App), Glas dunkel: ganzes Haus, dann einen Raum öffnen und eine Lampe antippen | Wie in der Demo | ❓ |
+
+## 242. Repariert in 5.37.5: Batteriespeicher kein „Batterie wechseln“ im Haus-Check (#820)
+Gemeldet von pabloesplendido (29.11.): seine Solarbank entlädt jeden Tag bis etwa 10 % und stand dauernd als „Batterie wechseln“ unter „Dringend“; dein „schaue dir das mal an“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 242.1 | Unit-Test `tests/devicelist.test.mjs`; Browser-Test Teil `102_house_check` (neue Prüfung, mit dem alten Code rot) | Alles grün | ✅ (2026-11-29, Claude) |
+| 242.2 | Demo mit „Hausbatterie“ auf 9 % (nur zum Prüfen eingestellt): 🩺 Haus-Check | „Dringend“: nur „Luftfeuchte Keller“ und „Fenster Küche“, nicht mehr „Hausbatterie · Batterie wechseln“ (mit dem alten Code stand sie da) | ✅ (2026-11-29, Claude, Demo) |
+| 242.3 | Im Add-on: 🩺 Haus-Check und „📋 Geräte“ → „Batterie“, wenn dein Batteriespeicher, Saugroboter oder E-Auto fast leer ist | Kein „Batterie wechseln“ dafür, kein Orange; in der Geräte-Liste steht er mit 🔋 und Prozent unten | ❓ |

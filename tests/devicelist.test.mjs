@@ -24,7 +24,7 @@ test('battery: the device\'s own level, its device\'s battery sensor, or a "batt
   assert.deepEqual(D.batteryInfo('binary_sensor.door', states, of), { level: 85, low: false });
   assert.deepEqual(D.batteryInfo('climate.bad', states, of), { level: 12, low: true });
   assert.deepEqual(D.batteryInfo('climate.wz', states, of), { level: null, low: true });
-  assert.deepEqual(D.batteryInfo('vacuum.robbi', states, of), { level: 64, low: false });
+  assert.deepEqual(D.batteryInfo('vacuum.robbi', states, of), { level: 64, low: false, charges: true });   // a robot vacuum docks (#820)
   assert.deepEqual(D.batteryInfo('sensor.door_battery', states, of), { level: 85, low: false });   // a battery sensor placed itself
   assert.equal(D.batteryInfo('light.x', states, of), null);                                       // its battery does not report
   assert.equal(D.batteryInfo('light.x', states, {}), null);
@@ -35,6 +35,37 @@ test('battery: the device\'s own level, its device\'s battery sensor, or a "batt
   assert.equal(D.batteryText({ level: null, low: true }, t), '🪫 dl.low');
   assert.equal(D.batteryText({ level: null, low: false }, t), '🔋 dl.ok');
   assert.equal(D.batteryText(null, t), '');
+});
+
+test('a battery that charges by itself (#820): its level, never low, last in the battery list; not in the 🩺 Haus-Check', () => {
+  const states = {
+    'sensor.solarbank_soc': { state: '8', dc: 'battery' }, 'sensor.solarbank_power': { state: '-120' }, 'sensor.wz_temp': { state: '21' },
+    'sensor.wz_bat': { state: '9', dc: 'battery' }, 'vacuum.robbi': { state: 'docked', bat: 5 }, 'device_tracker.phone': { state: 'home' },
+    'sensor.phone_battery': { state: '15', dc: 'battery' }, 'sensor.tesla_battery': { state: '12', dc: 'battery' },
+  };
+  const of = { 'sensor.solarbank_power': 'sensor.solarbank_soc', 'sensor.wz_temp': 'sensor.wz_bat', 'device_tracker.phone': 'sensor.phone_battery' };
+  const no = { level: 8, low: false, charges: true };
+  assert.deepEqual(D.batteryInfo('sensor.solarbank_soc', states, of, 'battery'), no);        // the home battery's charge placed as "Batteriespeicher"
+  assert.deepEqual(D.batteryInfo('sensor.solarbank_power', states, of, 'inverter'), no);      // its inverter: the same device in Home Assistant
+  assert.deepEqual(D.batteryInfo('sensor.solarbank_soc', states, of, 'sensor'), { level: 8, low: true });   // drawn as a plain sensor it still warns
+  assert.deepEqual(D.batteryInfo('sensor.wz_temp', states, of, 'sensor'), { level: 9, low: true });          // a sensor on a coin cell: change it
+  assert.deepEqual(D.batteryInfo('vacuum.robbi', states, of, 'sensor'), { level: 5, low: false, charges: true });   // a robot vacuum, whatever it is drawn as
+  assert.deepEqual(D.batteryInfo('device_tracker.phone', states, of), { level: 15, low: false, charges: true });     // a phone
+  assert.deepEqual(D.batteryInfo('sensor.tesla_battery', states, of, 'car_suv'), { level: 12, low: false, charges: true });   // an electric car
+  ['battery', 'inverter', 'solarpanel', 'wallbox', 'vacuum', 'ebike', 'robot_mower', 'car_small'].forEach((k) => assert.ok(D.charges('sensor.x', k), k));
+  ['sensor', 'thermostat', 'smoke', 'switch', 'lamp', ''].forEach((k) => assert.ok(!D.charges('sensor.x', k), k));
+  assert.ok(D.charges('lawn_mower.x', 'sensor'));
+  assert.equal(D.batteryText(no, t), '🔋 8 %');
+  const lay = { floors: [{ name: 'EG', rooms: [{ id: 'r1', name: 'Keller', points: [[0, 0], [4, 0], [4, 4], [0, 4]] }], walls: [], devices: [
+    { id: 'd1', type: 'battery', name: 'Solarbank', entity: 'sensor.solarbank_soc', x: 1, z: 1 },
+    { id: 'd2', type: 'sensor', name: 'Temperatur', entity: 'sensor.wz_temp', x: 2, z: 2 },
+    { id: 'd3', type: 'vacuum', name: 'Robbi', entity: 'vacuum.robbi', x: 3, z: 3 },
+  ] }] };
+  const rows = D.deviceRows({ layout: lay, states, t, pointInPoly, batteryOf: of });
+  assert.equal(D.summary(rows).low, 1);                                                       // only the coin cell: the button, ☀ Heute, the voice
+  assert.deepEqual(D.filterRows(rows, 'battery')[0].rooms[0].items.map((i) => i.name), ['Temperatur', 'Robbi', 'Solarbank']);   // to change first
+  const items = rows.flatMap((f) => f.rooms.flatMap((r) => r.items));                         // what app.js hands the 🩺 Haus-Check
+  assert.deepEqual(items.filter((x) => x.battery?.low).map((x) => x.name), ['Temperatur']);
 });
 
 const layout = {

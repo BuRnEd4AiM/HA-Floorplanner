@@ -1,0 +1,20 @@
+{
+ "session": "session_012p9z3PJmrTXUMdx7C2PLNv",
+ "start": "2026-11-29",
+ "updated": "2026-11-29T21:39:04Z",
+ "branch": "claude/great-babbage-x4vgxm",
+ "source": "counted",
+ "input": 85,
+ "cache_write": 117701,
+ "cache_read": 6052005,
+ "output": 28307,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 85,
+   "cache_write": 117701,
+   "cache_read": 6052005,
+   "output": 28307,
+   "requests": 44
+  }
+ }
+}

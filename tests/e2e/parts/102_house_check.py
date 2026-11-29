@@ -47,3 +47,41 @@ check("🩺 no errors on the page", not own_hc, own_hc)
 pgC.close()
 set_setting("maintenance", [])
 set_setting("language", st_hc["language"])
+
+# #820 (pabloesplendido): a home battery storage („Batteriespeicher“, a Solarbank) runs down to 10 % every day; it is no „Batterie wechseln“.
+# A sensor on a coin cell at 7 % still is.
+saved_hc = api_admin("api/layout")
+lay_hc = json.loads(json.dumps(saved_hc))
+lay_hc["floors"][0].setdefault("devices", []).extend([
+    {"id": "hc_bat", "type": "battery", "x": 1, "z": 1, "y": 0, "rot": 0, "scale": 1, "name": "Solarbank", "entity": "sensor.hc_speicher"},
+    {"id": "hc_btn", "type": "sensor", "x": 1.5, "z": 1, "y": 1.8, "rot": 0, "scale": 1, "name": "Knopfzelle", "entity": "sensor.hc_knopf"}])
+def put_layout_hc(lay):
+    urllib.request.urlopen(urllib.request.Request(BASE + "api/layout", data=json.dumps(lay).encode(), method="PUT",
+                                                  headers={"Content-Type": "application/json", "X-Remote-User-Name": "admin"})).read()
+def post_extra_hc(body):
+    urllib.request.urlopen(urllib.request.Request(HA + "/_extra", data=json.dumps(body).encode(), method="POST", headers={"Content-Type": "application/json"})).read()
+put_layout_hc(lay_hc)
+post_extra_hc({"sensor.hc_speicher": {"state": "9", "attributes": {"friendly_name": "Solarbank Ladung", "unit_of_measurement": "%", "device_class": "battery"}},
+               "sensor.hc_knopf": {"state": "7", "attributes": {"friendly_name": "Knopfzelle Batterie", "unit_of_measurement": "%", "device_class": "battery"}}})
+set_setting("language", "de")
+pgS = b.new_page(viewport={"width": 1280, "height": 900}, extra_http_headers={"X-Remote-User-Name": "admin"})
+own_s = []
+pgS.on("pageerror", lambda e: own_s.append("PAGEERROR " + str(e)))
+pgS.goto(BASE + "?debug=1"); pgS.wait_for_function("window.__fp && window.__fp.ready()", timeout=60000); pgS.wait_for_timeout(800)
+if pgS.is_visible("#modeSwitch [data-mode=live]"):
+    pgS.click("#modeSwitch [data-mode=live]"); pgS.wait_for_timeout(800)
+pgS.wait_for_function("window.__fp.states()['sensor.hc_speicher'] && window.__fp.states()['sensor.hc_knopf']", timeout=20000)
+pgS.click("#tabBar [data-tab=check]"); pgS.wait_for_timeout(800)
+urgent_s = ""
+for _ in range(20):
+    urgent_s = pgS.inner_text("[data-page=check] .hcSec >> nth=0")
+    if "Knopfzelle" in urgent_s:
+        break
+    pgS.wait_for_timeout(250)
+check("🩺 #820: a sensor's empty coin cell is „Batterie wechseln“, the home battery storage at 9 % is not", "Knopfzelle" in urgent_s
+      and "Batterie wechseln" in urgent_s and "Solarbank" not in pgS.inner_text("[data-page=check]"), urgent_s)
+check("🩺 #820: no errors on the page", not own_s, own_s)
+pgS.close()
+put_layout_hc(saved_hc)
+post_extra_hc({})
+set_setting("language", st_hc["language"])
