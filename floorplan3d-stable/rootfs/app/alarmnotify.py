@@ -37,8 +37,12 @@ APIKEY = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 TG_USER = re.compile(r"^(@[A-Za-z0-9_]{5,32}|\+[0-9]{6,16})$")   # a Telegram user name or a phone number (CallMeBot text.php)
 VIA = ("whatsapp", "telegram", "ha", "tgbot")   # tgbot: the add-on's own Telegram bot, with pictures (5.16.0, tgbot.py)
 SECRETS = ("apikey", "tgkey")      # the CallMeBot keys of WhatsApp and of a Telegram group: stay in the add-on
+BACKUP_SECRETS = (*SECRETS, "bottoken")   # what a backup holds only with "keys" ticked (the bot's key too, 5.33.0)
+CARD_ID = re.compile(r"^[a-z0-9_-]{1,24}$")
 DEFAULT = {"on": False, "kinds": list(KINDS), "via": "whatsapp", "phone": "", "services": [], "entities": [], "tgMode": "user", "tgUsers": [],
-           "clear": False, "botChats": [], "plan": True, "camera": True}   # 📸 the bot's chats; a picture of the plan, of a camera in the room
+           "clear": False, "botChats": [], "plan": True, "camera": True,   # 📸 the bot's chats; a picture of the plan, of a camera in the room
+           "botName": "",                                                  # the bot's user name ("@haus_bot"), as "Chat finden" saw it (5.32.1)
+           "cards": {}}                                                    # 🖼 {kind: id of a picture card} (5.33.0, piccard.py)
 
 TEXTS = {
     "de": {"alarm": "🚨 ALARM: {name}", "smoke": "🔥 Rauch erkannt: {name}", "gas": "⚠️ Gas erkannt: {name}", "co": "☠️ Kohlenmonoxid erkannt: {name}",
@@ -91,11 +95,18 @@ def clean(data, old=None) -> dict:
     for k in ("plan", "camera"):
         if isinstance(data.get(k), bool):
             out[k] = data[k]
+    out["cards"] = dict(out.get("cards") or {}) if isinstance(out.get("cards"), dict) else {}
+    if isinstance(data.get("cards"), dict):                         # 🖼 a picture card for an alarm of a kind ('' = the plan as before)
+        out["cards"] = {k: v for k, v in data["cards"].items() if k in KINDS and isinstance(v, str) and CARD_ID.match(v)}
     tok = old.get("bottoken", "")                                  # 📸 the bot's key ("123456:ABC…"), kept like the CallMeBot keys
     if "bottoken" in data:
         v = data["bottoken"]
         tok = tgbot.check_token(v) or ("" if v in ("", None) else tok)
     out["bottoken"] = tgbot.check_token(tok)
+    if out["bottoken"] != tgbot.check_token(old.get("bottoken", "")):
+        out["botName"] = ""                                        # another bot: its name comes with the next "Chat finden"
+    if isinstance(data.get("botName"), str) and out["bottoken"]:
+        out["botName"] = re.sub(r"[^@A-Za-z0-9_]", "", data["botName"])[:40]
     for name in SECRETS:
         key = old.get(name, "")
         if name in data:
@@ -136,6 +147,12 @@ def public(cfg: dict) -> dict:
     """the settings as the browser sees them: the keys themselves stay in the add-on, only whether there are some"""
     return {**{k: v for k, v in cfg.items() if k not in SECRETS and k != "bottoken"}, "hasKey": bool(cfg.get("apikey")), "hasTgKey": bool(cfg.get("tgkey")),
             "hasBot": bool(cfg.get("bottoken"))}
+
+
+def pictures(cfg: dict) -> bool:
+    """can a message carry a picture: the own Telegram bot (5.16.0), or Home Assistant's notify services with the Companion app among them
+    (notify.mobile_app_…, 5.35.0: the picture goes through Home Assistant's media folder, hamedia.py)"""
+    return cfg.get("via") == "tgbot" or (cfg.get("via") == "ha" and any(str(s).startswith("mobile_app_") for s in cfg.get("services") or []))
 
 
 def ready(cfg: dict):

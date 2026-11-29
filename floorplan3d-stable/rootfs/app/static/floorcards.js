@@ -44,9 +44,11 @@ export function cardWidths(name, parts) {
 }
 
 /** Where the cards stand: beside the house (right of its outline, or left when there is no room; never on top of it, even if that is off screen), pushed apart vertically and kept clear of
- *  the bottom buttons. view: { w, h, ox, minX, maxX }, cards: [{ y, height, natW, narrowW }]; returns { narrow, x, ys } (ys: top-middle y per card, same order) */
+ *  the bottom buttons. view: { w, h, ox, minX, maxX, bottom? } (bottom: the lowest a card may reach, e.g. the top of the room tiles;
+ *  default 64 px above the foot), cards: [{ y, height, natW, narrowW }]; returns { narrow, x, ys } (ys: top-middle y per card, same order) */
 export function arrangeCards(cards, view) {
   const { w, h, ox, minX, maxX } = view;
+  const floor = Math.min(h - 64, view.bottom ?? Infinity);
   const vis = cards.map((c, k) => ({ k, y: c.y, h: c.height || 44, natW: c.natW || 260, narrowW: c.narrowW || 150 }));
   const wide = Math.max(0, ...vis.map((v) => v.natW)), slim = Math.max(0, ...vis.map((v) => v.narrowW));
   const leftEdge = ox > 0 ? 8 : 150;                       // 150: keep clear of the floor rail
@@ -62,11 +64,20 @@ export function arrangeCards(cards, view) {
   let free = -Infinity;                                  // floors lie close above each other on screen: push the cards apart
   sorted.forEach((v) => { v.y = Math.max(v.y, free); free = v.y + v.h + 6; });
   const last = sorted[sorted.length - 1];
-  const over = last ? last.y + last.h / 2 - (h - 64) : 0;   // keep clear of the buttons at the bottom
+  const over = last ? last.y + last.h / 2 - floor : 0;     // keep clear of the buttons (and the room tiles) at the bottom
   const lift = over > 0 ? Math.min(over, Math.max(0, sorted[0].y - sorted[0].h / 2 - 56)) : 0;
   const ys = new Array(cards.length);
   sorted.forEach((v) => { ys[v.k] = v.y - lift - v.h / 2; });
   return { narrow, x, ys };
+}
+
+/** how much of the stage's right edge the energy picture and the sky chips (#sideStack) take, so the cards stay out from under them
+ *  (3.99.2). stage, side: { left, right, width } on the screen. Only when the stack stands at the right: on a phone it lies across the
+ *  top under the bar (left and right 12 px), and counting all of its width pushed the cards off the screen on the left (#816) */
+export function sideReserve(stage, side) {
+  if (!side || !(side.width > 0) || !(stage?.width > 0)) return 0;
+  if (side.left - stage.left < stage.width / 2) return 0;        // not a column at the right
+  return Math.max(0, Math.round(stage.right - side.left + 8));
 }
 
 /** whether the cards show at all: only in the whole-house view with a 3D view, and not while one room is opened (a tap on a room
@@ -128,8 +139,10 @@ export function initFloorCards(ctx) {
       c.el.style.display = on ? '' : 'none';
       if (on) vis.push({ c, y: q.y, height: c.el.offsetHeight, natW: phone ? c.compactW : c.natW, narrowW: phone ? c.compactW : c.narrowW });
     });
-    const side = $('#sideStack'), sw = side?.offsetParent && side.offsetWidth ? side.offsetWidth + 20 : 0;   // the energy picture and sky chips at the top right: not under them (3.99.2)
-    const r = arrangeCards(vis, { w: w - sw, h, ox, minX, maxX });
+    const side = $('#sideStack'), sw = side?.offsetParent ? sideReserve(cr, side.getBoundingClientRect()) : 0;   // the energy picture and sky chips at the top right: not under them (3.99.2, #816)
+    const tiles = $('#roomTiles'), tr = tiles?.offsetParent && tiles.offsetHeight ? tiles.getBoundingClientRect() : null;
+    const bottom = tr && tr.top > cr.top + 80 && tr.top < cr.bottom ? tr.top - cr.top - 6 : undefined;   // the room tiles: not under them (#816)
+    const r = arrangeCards(vis, { w: w - sw, h, ox, minX, maxX, bottom });
     cards.forEach((c) => c.el.classList.toggle('narrow', r.narrow));
     vis.forEach((v, k) => { v.c.el.style.transform = `translate(${(r.x + ox).toFixed(0)}px, ${(r.ys[k] + oy).toFixed(0)}px)`; });
   }

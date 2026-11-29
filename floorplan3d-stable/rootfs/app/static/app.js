@@ -28,6 +28,9 @@ import { rightAllows, rightsCss } from './userrights.js';
 import { HOME } from './tabs.js';
 import { cardOptions, initCardMode } from './cardmode.js';
 import { initPhoneMenu, phoneView } from './phonemenu.js';
+import { baseTheme, glassShown, initGlassWall, skyColors } from './glasstheme.js';
+import { initModeBarFit } from './modebarfit.js';
+import { initGlassDock } from './glassdock.js';
 import { initPhoneNav } from './phonenav.js';
 import { initPhoneStatus, PHONE_QUERY } from './phonestatus.js';
 import { initSafeArea } from './safearea.js';
@@ -48,7 +51,7 @@ import { YARD } from './yarddeco.js';
 import { memoField, standsOn } from './terrain.js';
 import { drapeLine } from './terrain3d.js';
 import { initStairTool } from './stairtool.js';
-import { initLiveControls } from './livecontrols.js';
+import { initLiveControls, roomEntityIds as domainIds, scenesWith } from './livecontrols.js';
 import { initLivePopup } from './livepopup.js';
 import { initRoomPanel, roomOpeningSpans } from './roompanel.js';
 import { initSheetView, roomViewDist } from './sheetview.js';
@@ -75,7 +78,7 @@ import { initEarth } from './earth.js';
 import { initLightWells } from './lightwell3d.js';
 import { wellsSvg } from './lightwell2d.js';
 import { initSky } from './skyui.js';
-import { roomReading, roomEntityIds, roomSummary, thermostatParts } from './roomtiles.js';
+import { roomReading, roomEntityIds, roomSummary, thermostatParts, roomLightIds } from './roomtiles.js';
 import { sourceOf, sourceChoices } from './roomsource.js';   // where a room's temperature / humidity come from (#705)
 import { initRoomTiles } from './roomtilesui.js';
 import { initLightGroups } from './lightgroupsui.js';
@@ -161,6 +164,7 @@ import { initShortcuts } from './shortcuts.js';
 import { initClipboard } from './clipboard.js';
 import { initEnergySetup } from './energysetup.js';
 import { initNotifyUi } from './notifyui.js';
+import { initPicCards } from './piccardsui.js';
 import { initMonthReportUi } from './monthreportui.js';
 import { initSetGroups, openSettingsAt as openGroup, reveal } from './setgroups.js';
 import { initSetControls } from './setcontrols.js';
@@ -328,7 +332,7 @@ new ResizeObserver(resize).observe(canvas);
 
 function themeColors() {
   if (settings.theme === 'holo') return { scene: 0x050d1c, gridA: 0x2a9fd6, gridB: 0x14508a };
-  const dark = settings.theme === 'dark';
+  const dark = baseTheme(settings.theme) === 'dark';               // 🍏 Glas dunkel / hell build on dark / light (glasstheme.js)
   return { scene: dark ? 0x0f1419 : 0xe9edf1, gridA: dark ? 0x3a4756 : 0xb7c0c9, gridB: dark ? 0x232d38 : 0xd5dbe1 };
 }
 function rebuildGrid() {
@@ -686,6 +690,10 @@ const lightGroups = initLightGroups({ $, t, layout: () => shownLayout(), plan: (
   areaEntities: areaEntitiesOf, isOn: isLit, callService: (e, svc) => live.callService(e, svc), canEdit: () => me.canEdit, setStatus: (x) => setStatus(x),
   occupied: (r, f) => roomSummary(r, f, { placed: entityDevices(f), areaEntities: areaEntitiesOf(r), states, isOn: isLit, isOpen: (e) => isOpen(e), openingEntities: (o) => openingEntities(o) }).occupied,
   openSettings: () => openSettingsAt('quick'), commit: () => commitSettings(), isOpen: () => !$('#lightsMenu').hidden, close: () => toggleMenu($('#lightsMenu'), $('#lightsPill'), false) });
+const picCards = initPicCards({                                  // 🖼 Bildkarten fürs Handy (5.33.0, piccardsui.js): a part of ▶ Abläufe
+  t, canEdit: () => me.canEdit, states: () => states, names: () => namesOf(/./), floors: () => (layout.floors || []).map((f) => ({ id: f.id, name: f.name })), flows: () => rulesUi.rules.get()?.flows || [],
+  notify: () => notifyUi.cfg(), loadNotify: () => notifyUi.load(), changed: () => routinesPage.update(),
+});
 const rulesUi = initRulesUi({                                    // the add-on's own heating rules and routines, 🔎 Wird benutzt (#546, rulesui.js)
   t, lang: () => currentLanguage(), settings: () => settings, states: () => states, entities: () => entities, nameOf: (e) => entities.find((x) => x.entity_id === e)?.name,
   canEdit: () => me.canEdit, locked: () => locks.has('control'), locks: () => locks, callService: (e, svc, data) => live.callService(e, svc, data), houseId: () => hs.id(),
@@ -693,6 +701,7 @@ const rulesUi = initRulesUi({                                    // the add-on's
   redraw: () => { roomTiles.update(); roomLabels.update(); tabsUi.update(); }, partOf, areas: () => areas, areaOf: () => areaOf,   // ▶ Abläufe by room (#590)
   shows: inBuilding,                                             // only the routines, automations and scenes of the building shown (#677)
   north: () => northOf(layout), setNorth: (v) => { snapshot(); layout.north = v; changed(false); },   // ☀ where north is (sunshade.js), no new drawing
+  cards: () => picCards.list(),                                  // 🖼 a routine's message as a picture card (5.33.0)
 });
 const roomTiles = initRoomTiles({ $, t, layout: () => shownLayout(), floorIdx: () => floorIdx, houseMode: () => houseMode, focusedRoom: () => focusedRoom,   // room tiles (#421), roomtilesui.js
   settings: () => settings, states: () => states, isLive: () => isLive(), placed: (f) => entityDevices(f), areaEntities: areaEntitiesOf, partOf,
@@ -806,6 +815,7 @@ const board = dash.board;
 const camPage = initCameraPage({
   t, el: $('#tabPages [data-page=cameras]'), cams, layout: () => layout, settings: () => lockedSettings(settings, [...locks]), board, shows: inBuilding,
   showDevice: (fi, id) => { tabsUi.show('house'); offline.show({ floor: fi, kind: 'device', id }); },
+  haCameras: () => entities.filter((e) => e.entity_id.startsWith('camera.') && states[e.entity_id]?.state !== 'unavailable').map((e) => ({ entity: e.entity_id, name: e.name })),   // 5.36.0
 });
 const namesOf = (re) => Object.fromEntries(entities.filter((e) => re.test(e.entity_id)).map((e) => [e.entity_id, e.name]));
 const pinboard = initPinboard({ t, lang: () => currentLanguage(), changed: () => { if (tabsUi.open() === 'today') todayPage.update(); if (tabsUi.open() === 'family') familyPage.changed(); } });   // the pinboard (#483, pinboardui.js)
@@ -828,6 +838,7 @@ const routinesPage = initRoutinesPage({                          // ▶ Abläufe
   openNames: () => openings.items().map((x) => x.name), litLights: () => lightGroups.lit(),
   callService: (e, svc, data) => live.callService(e, svc, data), board, own: rulesUi.own, shows: inBuilding,   // the own routines (#546)
   groups: rulesUi.groups, areaOf: () => areaOf,                   // by room (#590)
+  cards: picCards,                                               // 🖼 Bildkarten fürs Handy (5.33.0)
 });
 const roomOf = (e) => placeOf(layout, e)?.room || areas.find((a) => a.id === areaOf[e])?.name || '';   // the room of a device: in the plan, else its area
 const checkPage = initCheckPage({                                // 🩺 Haus-Check with 🔧 Wartung (pagecheck.js, housecheck.js, 5.24.0)
@@ -895,12 +906,21 @@ let appPref = 'app';
 try { appPref = localStorage.getItem(PREF_KEY) || 'app'; } catch { /* storage may be blocked */ }
 const appOn = () => appMode({ phone: phoneMenu.isPhone(), live: isLive(), card: !!card, guest: document.body.classList.contains('guestview'), roomTablet: !!tabletRoom, pref: appPref });
 let appBack = START;                                              // where "‹ Zurück" of a room page goes
+/** 📷 on Start (5.36.0, the owner: "der Reiter Kamera … sehe ihn nirgends mehr"; on the phone it is under "Mehr"): the cameras, what moves */
+function appCams() {
+  return tabsUi.has('cameras') ? camPage.count() : { cams: 0, motion: 0 };
+}
 function appRooms() {
   const l = shownLayout();
   return l.floors.flatMap((f, fi) => (floorShown(fi) ? (f.rooms || []) : []).filter((r) => r.name && !r.terrace).map((r) => {
     const s = roomSummary(r, f, { placed: entityDevices(f), areaEntities: areaEntitiesOf(r), states, isOn: isLit, isOpen: (e) => isOpen(e), openingEntities: (o) => openingEntities(o), partOf: partOf() });
-    return { fi, floor: f.name, id: r.id, name: r.name, temp: s.temp, lights: s.lights, open: s.open, occupied: !!s.occupied };
+    return { fi, floor: f.name, id: r.id, key: `${f.id || fi}/${r.id}`, name: r.name, temp: s.temp, lights: s.lights, all: s.all, rgb: s.rgb, open: s.open, occupied: !!s.occupied };
   }));
+}
+/** a room of the building shown and the lights in it, as the 3D picture lights it (roomtiles.js roomLightIds, 5.36.0) */
+function appRoomLights(fi, id) {
+  const f = shownLayout().floors[fi], r = f?.rooms.find((x) => x.id === id);
+  return r ? { f, r, lights: roomLightIds(r, f, entityDevices(f), areaEntitiesOf(r)) } : null;
 }
 function appOpenRoom(fi, id) {
   appBack = tabsUi.open() === 'house' ? START : tabsUi.open();
@@ -976,14 +996,21 @@ const appUi = initAppUi({
   status: () => {
     const al = alarmPanel(states), w = weatherEntity(settings, states), tw = states[w]?.wx?.t;
     return { lightsOn: lightGroups.count(), alarm: al ? (al.state === 'disarmed' ? 'disarmed' : 'armed') : null, open: openings.items().length,
-      offline: offline.devices().filter((x) => x.reason !== 'unlinked').length, low: deviceList.low(), check: tabsUi.has('check') ? checkPage.badge() : 0, temp: Number.isFinite(tw) ? tw : null };
+      offline: offline.devices().filter((x) => x.reason !== 'unlinked').length, low: deviceList.low(), check: tabsUi.has('check') ? checkPage.badge() : 0, temp: Number.isFinite(tw) ? tw : null,
+      ...appCams() };
   },
-  act: (k) => (k === 'check' ? tabsUi.show('check') : k === 'alarm' || k === 'temp' ? tabsUi.show(k === 'temp' && tabsUi.has('today') ? 'today' : 'house') : todayAct(k)),
+  act: (k) => (k === 'check' || k === 'cams' ? tabsUi.show(k === 'cams' ? 'cameras' : 'check') : k === 'alarm' || k === 'temp' ? tabsUi.show(k === 'temp' && tabsUi.has('today') ? 'today' : 'house') : todayAct(k)),
   openRoom: appOpenRoom,
-  lightsOff: (fi, id) => {
-    const f = shownLayout().floors[fi], r = f?.rooms.find((x) => x.id === id);
-    if (r) [...roomEntityIds(r, entityDevices(f), areaEntitiesOf(r))].filter((e) => e.startsWith('light.') && isLit(e)).forEach((e) => live.callService(e, 'turn_off'));
+  lightsOff: (fi, id) => appRoomLights(fi, id)?.lights.filter((e) => isLit(e)).forEach((e) => live.callService(e, 'turn_off')),
+  lightsOn: (fi, id) => appRoomLights(fi, id)?.lights.filter((e) => !isLit(e) && states[e] && states[e].state !== 'unavailable').forEach((e) => live.callService(e, 'turn_on')),   // 5.36.0
+  scenes: (fi, id) => {                                           // the room's scenes and scripts: placed in it, of its area, setting one of its lights
+    const x = appRoomLights(fi, id);
+    if (!x) return [];
+    const env = { devices: entityDevices(x.f), areas, states, pointInPoly };
+    return [...new Set([...domainIds(env, x.r, 'scene'), ...scenesWith(states, x.lights), ...domainIds(env, x.r, 'script')])].filter((e) => states[e])
+      .map((e) => ({ id: e, name: entities.find((y) => y.entity_id === e)?.name || e }));
   },
+  scene: (e) => live.callService(e, 'turn_on'), house: () => hs.id() || 'main',
   spin: () => houseSpin.el,
   openHouse: () => { appCloseRoom(); tabsUi.show('house'); if (houseMode) spinIn = houseSpin.handOff(camera, controls); },
   show: (k) => { appCloseRoom(); tabsUi.show(k); }, tabs: () => tabsUi.tabs(), tabName: (x) => x.name || t(`tab.${x.key}`),
@@ -1323,6 +1350,7 @@ const houseLoad = initHouseLoad({
     floorIdx = groundIdx(); selection = null; lockedSel = false; focusedRoom = null; houseMode = false; document.body.classList.remove('house');   // open on the ground floor, not in the basement
     clearFocusOutline(); hs.renderUi(); neighbors.renderUi();
     build(); fitCamera(); buildNav(true); bgUi.render(); renderFloorPanel(); renderObjList(); refreshSelection();
+    if (booted) setTimeout(() => glassWall.update(), 1500);      // 🍏 another house: its own picture behind the pages
   },
 });
 function switchHouse(id) { return houseLoad.switchHouse(id); }
@@ -1386,7 +1414,7 @@ firstSteps = initFirstSteps({
     snapshot();
     const n = list.reduce((sum, { fi, room, ids }) => sum + autoPlace(room, ids, layout.floors[fi], false).devices.length, 0);
     changed(); build();
-    setStatus(t('fs.placed', { n }));
+    setStatus(t(n === 1 ? 'fs.placed1' : 'fs.placed', { n }));
   },
   placeOne: () => { const x = stillToPlace()[0]; if (x) selectRoomAt(x.fi, x.room.id); },
   goLive: () => setMode('live'),
@@ -1619,6 +1647,7 @@ function setMode(next) {
   mode = next;
   if (power.isMode() && next === 'live') power.setMode(false);
   document.body.classList.toggle('live', isLive());
+  syncGlass();                                                     // 🍏 the glass design only in the live view
   document.body.classList.toggle('appMode', appOn());              // 📱 the app view only while live (editing has ☰ again)
   document.querySelectorAll('#modeSwitch button').forEach((b) => b.classList.toggle('active', b.dataset.mode === next));
   popup.close(); roomPanel.close(); selection = null; lockedSel = false; plan?.reset();
@@ -1998,7 +2027,7 @@ const settingsStore = initSettings({
   },
 });
 const loadSettings = () => settingsStore.load();
-const notifyUi = initNotifyUi({ $, t, entities: () => entities }); // settings: a message on alarm by WhatsApp (#414) and the alarm panels, notifyui.js
+const notifyUi = initNotifyUi({ $, t, entities: () => entities, cards: () => picCards.list(), loadCards: () => picCards.load() }); // settings: a message on alarm by WhatsApp (#414) and the alarm panels, notifyui.js; 🖼 a card per alarm
 const monthReportUi = initMonthReportUi({ t, settings: () => settings, save: () => settingsStore.save(), canEdit: () => me.canEdit });   // 📊 Monatsbericht (5.26.0)
 $('#settingsBtn').addEventListener('click', () => monthReportUi.render());
 initSetGroups({ $, t });                         // settings in groups that fold open, with a search, setgroups.js
@@ -2006,10 +2035,20 @@ const guardUi = initGuardUi({ $, t, entities: () => entities, layout: () => layo
   vacation: initVacationUi({ t, rules: () => rulesUi.rules, entities: () => entities }) });   // 🏠 Urlaubs-Licht in its settings (vacationui.js)
 initSetSections({ $, t, guard: () => guardUi.info?.(), notify: () => notifyUi.cfg?.() });   // "Reiter unten" by page, "Warnungen & Alarm" as cards (5.8.0)
 const commitSettings = () => settingsStore.commit();
+initModeBarFit({ bar: $('#modeBar'), stage: $('#stage') });   // the room tiles above the view buttons, also when these wrap (modebarfit.js)
+initGlassDock({ app: $('#app'), stage: $('#stage'), scene: $('#sceneBar'), tabs: $('#tabBar') });   // 🍏 scenes and tabs as one floating capsule in glass (glassdock.js)
+const glassWall = initGlassWall({ canvas, render: () => renderer.render(scene, camera), houseId: () => hs.id(), theme: () => (isLive() ? settings.theme : baseTheme(settings.theme)),   // 🍏 the house, blurred, behind the pages of the glass designs
+  sky: () => skyColors(getComputedStyle(canvas).backgroundImage, [settings.bgTop || '#3b4a7a', settings.bgBottom || '#c9a98a']), ready: () => booted });
 onLanguageLoaded(() => { if (booted) applySettings(); });   // a language that came later (i18n.js): every text again
+function syncGlass() {                                // 🍏 glass only while live, editing stays plain dark / light (glassShown)
+  const g = glassShown(settings.theme, isLive());
+  if (g) document.documentElement.dataset.glass = g; else delete document.documentElement.dataset.glass;
+  glassWall.update();
+}
 function applySettings(prev = {}) {
   setLanguage(settings.language);
-  document.documentElement.dataset.theme = settings.theme;
+  document.documentElement.dataset.theme = baseTheme(settings.theme);   // 🍏 the glass designs: dark / light plus data-glass (glasstheme.js)
+  syncGlass();
   const rs = document.documentElement.style;
   rs.setProperty('--bg-top', settings.bgTop); rs.setProperty('--bg-bottom', settings.bgBottom); rs.setProperty('--bg-glow', settings.bgGlow); rs.setProperty('--bg-glow-s', String(settings.bgGlowStrength ?? 0));
   applyI18n();
@@ -2151,6 +2190,7 @@ async function init() {
   tabsUi.update(); tabsUi.home();                         // the tab bar (#479): this user's / tablet's start tab
   liveChan.start();                                         // first full list, the live channel, polling while it is down
   booted = true;
+  setTimeout(() => glassWall.update(), 1500);             // 🍏 the picture behind the pages, once the house is drawn (glass designs only)
   window.fp3dReady = true;      // the plan is built and on screen: the integration's boot splash
                                 // (container/custom_components/floorplan3d/splash.py) ends on this, not on the modules alone
 }

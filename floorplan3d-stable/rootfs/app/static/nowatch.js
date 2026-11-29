@@ -1,6 +1,7 @@
 /* "🔕 Nicht überwachen" (#780): a device, a door / window or a whole floor that is only drawn (the flat upstairs that belongs to someone else,
  * a lamp that will never be smart) is left out of the watching: it is never "offline" or "no entity" (the 📴 pill, its list, the signs in 3D,
- * the device overview, the house check, the Today page all come from offline.js). Its own tick: d.noWatch / o.noWatch; the floor's: f.noWatch.
+ * the device overview, the house check, the Today page all come from offline.js), and its battery is never low (devicelist.js, #820).
+ * Its own tick: d.noWatch / o.noWatch; the floor's: f.noWatch.
  * Pure (no three.js, no DOM; unit test: tests/nowatch.test.mjs). */
 import { openingWalls } from './dormerwin.js';
 

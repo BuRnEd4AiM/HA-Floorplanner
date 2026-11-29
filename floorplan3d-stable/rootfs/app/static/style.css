@@ -115,6 +115,7 @@ body.v-2d #floorRail, body.card-nobar #floorRail { bottom: calc(64px + var(--sta
 #livePopup .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 #livePopup .actions button { flex: 1; min-height: 40px; }
 #livePopup { z-index: 5; max-height: calc(100% - 150px); overflow-y: auto; }   /* over the compass, under the view menu */
+#stage:has(> #roomPanel:not([hidden])) > #livePopup { z-index: 6; }   /* a lamp tapped while the room card is open: its card lies over the room card (#817; on a phone that is a sheet over the lower half) */
 /* the card of a roller shutter (#335, shuttercard.js): big state, a tall slider with the curtain, up / stop / down beside it, quick positions */
 #livePopup.shutterCard { min-width: min(320px, calc(100vw - 24px)); }
 #livePopup .shutterBig { font-size: 24px; font-weight: 600; text-align: center; margin: 0 0 12px; }
@@ -232,7 +233,9 @@ html[data-theme="holo"] #stage {
     radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--bg-glow, #28ebd2) calc(var(--bg-glow-s, 0) * 55%), transparent) 0, color-mix(in srgb, var(--bg-glow, #28ebd2) calc(var(--bg-glow-s, 0) * 12%), transparent) 9%, transparent 22%),
     linear-gradient(180deg, var(--bg-top, #0a3ba8) 0%, color-mix(in srgb, var(--bg-top, #0a3ba8) 55%, var(--bg-bottom, #031547)) 45%, var(--bg-bottom, #031547) 100%);
 }
-#modeBar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: calc(100% - 24px); z-index: 4; }
+#modeBar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: calc(100% - 24px); z-index: 4;
+  width: max-content; }   /* max-content: with left 50% the row could only be half as wide as the picture, wrapped on a tablet and lay under the room tiles (5.37.1) */
+@media (min-width: 761px) { #modeBar { max-width: calc(100% - 216px); } }   /* clear of 🔍 and 🎤 at the bottom left; when it wraps, the room tiles move up (modebarfit.js) */
 #modeBar #viewMenuBtn { margin-left: 10px; }
 body.kiosk #modeBar { bottom: 10px; }
 /* phones (live view): the tool bar folds into a ☰ button at the top left and opens as a drop-down list (phonemenu.js), and the view
@@ -250,7 +253,7 @@ body.kiosk #modeBar { bottom: 10px; }
   body.live.tbopen #toolbar .group, body.phoneview.tbopen #toolbar .group { flex-wrap: wrap; }
   body.live.tbopen #toolbar .group.right, body.phoneview.tbopen #toolbar .group.right { margin-left: 0; }
   input, select, textarea { font-size: 16px; }   /* smaller text makes the iPhone zoom the whole page in when a field is tapped (search) */
-  #modeBar { left: 80px; right: 8px; transform: none; max-width: none; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+  #modeBar { left: 80px; right: 8px; width: auto; transform: none; max-width: none; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
     scrollbar-width: none; gap: 6px; padding: 2px; bottom: calc(14px + var(--stage-b)); }
   #modeBar::-webkit-scrollbar { display: none; }
   #modeBar > * { flex: 0 0 auto; }
@@ -425,6 +428,9 @@ body.readonly #bgPanel { display: none; }
 .plotSeg button { flex: 1; border: 0; border-radius: 0; padding: 7px 6px; background: transparent; }
 .plotSeg button + button { border-left: 1px solid var(--line); }
 .plotSeg button.active { background: var(--accent); color: var(--accent-text); }
+#stepsRail.plotSeg4 { display: grid; grid-template-columns: 1fr 1fr; }   /* the hand rail of outdoor steps: four choices in two rows (#786) */
+#stepsRail.plotSeg4 button:nth-child(3) { border-left: 0; }
+#stepsRail.plotSeg4 button:nth-child(n + 3) { border-top: 1px solid var(--line); }
 .plotHead { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .yardGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .yardGrid button { display: flex; align-items: center; gap: 6px; padding: 5px 6px; text-align: left; font-size: 12px; min-width: 0; }
@@ -548,6 +554,93 @@ dialog .dlgClose { width: 34px; height: 34px; padding: 0; border-radius: 50%; fo
 #alarmNotify .anTarget .n { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 #alarmNotify .anTarget small { color: var(--muted); font-size: 11px; }
 #alarmNotify .anMy { display: inline-block; margin: 2px 0 6px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); text-decoration: none; }
+#alarmNotify .anTokRow { display: flex; gap: 6px; align-items: center; }   /* 📸 the bot's key with 📋, a chat by hand with ＋ (5.32.1) */
+#alarmNotify .anTokRow input { flex: 1; min-width: 0; }
+#alarmNotify .anTokRow button { flex: none; white-space: nowrap; }
+#alarmNotify .anTok { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12px; }
+#alarmNotify .anTokCheck { margin: 2px 0 8px; min-height: 1em; }
+#alarmNotify .anTokCheck.bad { color: #e0a030; }
+#alarmNotify .anChatHand { margin: 4px 0 8px; }
+#alarmNotify .anCards { margin: 6px 0 10px; padding: 6px 10px 4px; border: 1px solid var(--line); border-radius: 8px; border-left: 4px solid #9b6cf0; }
+#alarmNotify .anCardRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: center; margin: 4px 0; font-size: 13px; }   /* 🖼 a card per alarm (5.33.0) */
+/* 🖼 Bildkarten fürs Handy (5.33.0, piccardsui.js): the part of ▶ Abläufe and the editor */
+.pcCard .pcHeadSub { margin-left: 8px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 12.5px; }
+.pcCard .pcList { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; padding: 6px 2px 4px; }
+.pcCard .pcTile { width: 180px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0; background: none; border: none; color: var(--text); text-align: left; cursor: pointer; }
+.pcCard .pcTile .pcThumb { width: 180px; min-height: 120px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); object-fit: cover; object-position: top; max-height: 230px; }
+.pcCard .pcTile b { font-size: 15px; }
+.pcCard .pcTile small { color: var(--muted); font-size: 12px; }
+.pcCard .pcNew { height: 200px; justify-content: center; align-items: center; text-align: center; border: 2px dashed var(--accent); border-radius: 12px; color: var(--accent); padding: 10px; }
+.pcCard .pcNew .pcPlus { font-size: 32px; line-height: 1; }
+.pcCard .pcNote { margin: 6px 2px 0; }
+#picCardDlg { width: min(1240px, calc(100vw - 16px)); max-width: none; height: min(840px, calc(100vh - 16px)); padding: 0; display: none; flex-direction: column; overflow: hidden; }
+#picCardDlg[open] { display: flex; }
+#picCardDlg .pcTop { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+#picCardDlg .pcTopIcon { font-size: 20px; }
+#picCardDlg .pcName { flex: 1 1 200px; min-width: 0; font-size: 17px; font-weight: 700; }
+#picCardDlg .pcStatus { color: var(--muted); font-size: 13px; flex: 1 1 160px; min-width: 0; }
+#picCardDlg .pcTplTitle { font-size: 17px; }
+#picCardDlg .pcBody { flex: 1; min-height: 0; display: grid; grid-template-columns: 230px minmax(0, 1fr) 420px; overflow: hidden; }
+#picCardDlg .pcSide, #picCardDlg .pcBlocks, #picCardDlg .pcPrev { overflow: auto; padding: 10px 14px; min-height: 0; }
+#picCardDlg .pcSide { border-right: 1px solid var(--line); }
+#picCardDlg .pcPrev { border-left: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 55%, var(--panel)); display: flex; flex-direction: column; align-items: center; }
+#picCardDlg .pcPrevImg { width: 100%; max-width: 390px; border-radius: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, .45); min-height: 200px; background: var(--field); transition: opacity .2s; }
+#picCardDlg .pcPrevImg.busy { opacity: .6; }
+#picCardDlg .pcSect { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+#picCardDlg .pcSwatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+#picCardDlg .pcSwatch { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); padding: 0; cursor: pointer; }
+#picCardDlg .pcSwatch.on { outline: 3px solid var(--text); outline-offset: 1px; }
+#picCardDlg .pcColor { width: 34px; height: 30px; padding: 0; border: none; background: none; }
+#picCardDlg .pcChips { display: flex; flex-wrap: wrap; gap: 6px; }
+#picCardDlg .pcUsed { font-size: 13px; line-height: 1.6; }
+#picCardDlg .pcDel { margin-top: 16px; }
+#picCardDlg .pcRow { display: flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); margin-bottom: 6px; padding: 2px 4px 2px 0; }
+#picCardDlg .pcRow.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--field)); }
+#picCardDlg .pcRow.half { border-style: dashed; }
+#picCardDlg .pcRow.over { outline: 2px dashed var(--accent); }
+#picCardDlg .pcRow.drag { opacity: .5; }
+#picCardDlg .pcRowMain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: none; border: none; color: var(--text); text-align: left; padding: 6px 8px; cursor: pointer; }
+#picCardDlg .pcGrip { color: var(--muted); cursor: grab; font-size: 17px; }
+#picCardDlg .pcIcon { font-size: 18px; width: 26px; text-align: center; }
+#picCardDlg .pcRowTx { display: flex; flex-direction: column; min-width: 0; }
+#picCardDlg .pcRowTx small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#picCardDlg .pcMini { background: none; border: none; color: var(--muted); padding: 6px 7px; font-size: 13px; cursor: pointer; }
+#picCardDlg .pcMini:disabled { opacity: .3; }
+#picCardDlg .pcOpts { margin: -2px 0 10px 30px; padding: 8px 10px; border-left: 3px solid var(--accent); display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+#picCardDlg .pcField { display: flex; flex-direction: column; gap: 4px; }
+#picCardDlg .pcCheck { display: flex; align-items: center; gap: 8px; }
+/* 🖼 a card's text with its placeholders as green boxes (phfield.js, 5.34.0) */
+#picCardDlg .pcPhField { min-height: 36px; padding: 6px 10px; line-height: 1.9; border: 1px solid rgba(127, 127, 127, .4); border-radius: 8px; background: rgba(127, 127, 127, .1);
+  color: var(--text); font-size: 14px; cursor: text; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+#picCardDlg .pcPhField:focus { border-color: var(--accent); }
+#picCardDlg .pcPh { display: inline-block; background: #2ea057; color: #fff; border-radius: 6px; padding: 0 7px; margin: 0 2px; line-height: 1.55; font-weight: 600; user-select: all; }
+#picCardDlg .pcPhChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+#picCardDlg .pcPhLead { width: 100%; font-size: 12px; color: var(--muted); }
+#picCardDlg .pcPhChip { border: 1px solid #2ea057; background: rgba(46, 160, 87, .14); color: var(--text); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+#picCardDlg .pcPhChip small { color: var(--muted); margin-left: 5px; font-size: 11.5px; }
+#picCardDlg .pcRowsPick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+#picCardDlg .pcEnt { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#picCardDlg .pcAddEnt { display: flex; gap: 6px; }
+#picCardDlg .pcAddEnt input { flex: 1; min-width: 0; }
+#picCardDlg .pcTpls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; overflow: auto; }
+#picCardDlg .pcTpl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); color: var(--text); text-align: left; cursor: pointer; }
+#picCardDlg .pcTpl:hover { border-color: var(--accent); }
+#picCardDlg .pcTplIcon { font-size: 28px; }
+#picCardDlg .pcTpl small { color: var(--muted); }
+@media (max-width: 900px) {   /* phone and small tablet: the card first, then the blocks, then colour and shape (picture 3) */
+  #picCardDlg { height: calc(100vh - 8px); width: calc(100vw - 8px); }
+  #picCardDlg .pcBody { display: flex; flex-direction: column; overflow: auto; }
+  #picCardDlg .pcSide, #picCardDlg .pcBlocks, #picCardDlg .pcPrev { overflow: visible; border: none; flex: none; min-height: auto; }
+  #picCardDlg .pcTopIcon { display: none; }
+  #picCardDlg .pcName { flex: 1 1 100%; }
+  #picCardDlg .pcStatus { order: 5; flex: 1 1 100%; }
+  #picCardDlg .pcTop .bdBtn { flex: 1 1 auto; }
+  #picCardDlg .pcTop .pcClose { flex: none; }
+  #picCardDlg .pcPrev { order: -1; border-bottom: 1px solid var(--line); }
+  #picCardDlg .pcPrevImg { max-width: min(330px, 100%); }
+  #picCardDlg .pcSide { order: 2; border-top: 1px solid var(--line); }
+  #picCardDlg .pcTpls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 dialog .row[hidden] { display: none; }
 #settingsDialog .sgHit { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 /* wide screens (4.35.0, setgroups.js): the settings over almost the whole screen, the groups as a list on the left, the chosen one on the
@@ -950,7 +1043,7 @@ dialog .stopTools[hidden] { display: none; }
   background: #ff3b30; vertical-align: 1px; }
 
 /* view menu (top bar) and cameras overview */
-#viewMenu { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 170px;
+#viewMenu { position: absolute; bottom: calc(26px + var(--mode-h, 36px)); left: 50%; transform: translateX(-50%); z-index: 6; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 170px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
 #viewMenu[hidden], #camMenu[hidden] { display: none; }
 #camMenu { position: absolute; top: 54px; right: 12px; z-index: 6; width: min(480px, calc(100% - 24px)); max-height: calc(100% - 140px); overflow-y: auto; padding: 12px;
@@ -1423,8 +1516,8 @@ body.low .skyChip { -webkit-backdrop-filter: none; backdrop-filter: none; backgr
   body.skyline.live:not(.kiosk):not(.card):not(.roomtablet) #status:not(:empty) + #skyLine { visibility: hidden; }
 }
 @media (max-height: 520px) and (min-width: 761px) {   /* held sideways the tiles sit right over the view buttons: they move up with them */
-  body.skyline.live:not(.kiosk):not(.card):not(.roomtablet) #roomTiles { bottom: calc(62px + max(var(--stage-b), 22px)); }
-  body.skyline.live:not(.kiosk):not(.card):not(.roomtablet) .tileArrow { bottom: calc(68px + max(var(--stage-b), 22px)); }
+  body.skyline.live:not(.kiosk):not(.card):not(.roomtablet) #roomTiles { bottom: calc(26px + var(--mode-h, 36px) + max(var(--stage-b), 22px)); }
+  body.skyline.live:not(.kiosk):not(.card):not(.roomtablet) .tileArrow { bottom: calc(32px + var(--mode-h, 36px) + max(var(--stage-b), 22px)); }
 }
 #wxFall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 #wxFall[hidden], body:not(.live) #wxFall { display: none; }
@@ -1499,7 +1592,7 @@ body.low .skyChip { -webkit-backdrop-filter: none; backdrop-filter: none; backgr
 @media (min-width: 761px) { body.flowcard #meterPill { display: none !important; } }   /* the meters are in the card then (3.99.1) */
 
 /* ---- Room tiles (#421, roomtilesui.js): live mode, a strip over the view buttons; centred while it fits, swiped sideways when not ---- */
-#roomTiles { position: absolute; left: 156px; right: 16px; bottom: 62px; z-index: 4; display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px;
+#roomTiles { position: absolute; left: 156px; right: 16px; bottom: calc(26px + var(--mode-h, 36px)); z-index: 4; display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px;
   scrollbar-width: none; pointer-events: none; touch-action: pan-x; overscroll-behavior-x: contain; }   /* the browser scrolls it, only sideways (#441) */
 #roomTiles.moreL, #roomTiles.moreR { pointer-events: auto; }   /* more than fits: the strip takes touches, else the iPhone does not scroll it (#438) */
 #roomTiles::-webkit-scrollbar { display: none; }
@@ -1512,7 +1605,7 @@ body.low .skyChip { -webkit-backdrop-filter: none; backdrop-filter: none; backgr
 #roomTiles.moreR { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
 #roomTiles.moreL { -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px); mask-image: linear-gradient(90deg, transparent, #000 64px); }
 #roomTiles.moreL.moreR { -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent); }
-.tileArrow { position: absolute; bottom: 68px; z-index: 5; width: 34px; padding: 0; border-radius: 12px; font-size: 24px; line-height: 1; color: #eef3f8;
+.tileArrow { position: absolute; bottom: calc(32px + var(--mode-h, 36px)); z-index: 5; width: 34px; padding: 0; border-radius: 12px; font-size: 24px; line-height: 1; color: #eef3f8;
   background: rgba(16, 22, 30, .78); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
 .tileArrow[hidden] { display: none; }
 #tilesLeft { left: 156px; }
@@ -2174,6 +2267,8 @@ button.tpChip:disabled { opacity: .35; }
 #fullCodeBox .fcWarn { color: #ffb347; font-weight: 600; }
 body.tabEditing #tabBar [data-tab]:not([data-tab=house]) { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: -3px; cursor: grab; touch-action: none; position: relative; }
 body.tabEditing #tabBar [data-tab]:not([data-tab=house])::before { content: '⠿'; position: absolute; left: 6px; top: 3px; color: var(--muted); font-size: 12px; }
+/* 📱 ordering the tabs on a phone (5.36.0): every tab in lines, none hidden beyond the edge of the screen */
+@media (max-width: 760px) { body.tabEditing #tabBar { flex-wrap: wrap; justify-content: flex-start; overflow-x: visible; } }
 #tabBar .teDragging { z-index: 2; background: var(--panel); box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
 .cpEmpty { margin-top: 8px; }
 .ceDlg { width: min(860px, calc(100vw - 32px)); padding: 18px 20px; border-radius: 18px; }
@@ -3468,9 +3563,10 @@ body.guestview #roomPanel .rpClose, body.guestview #roomPanel [data-act=close] {
 .appPage { padding: 14px 16px 24px; }
 .appPage .apDate { color: var(--muted); font-size: 14px; }
 .appPage .apHello, .appPage .apTitle { font-size: 30px; margin: 4px 0 2px; letter-spacing: -.02em; }
-.appPage .apChips { display: flex; gap: 8px; margin: 14px -16px 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
-.appPage .apChips::-webkit-scrollbar { display: none; }
-.appPage .apChip { flex: none; padding: 9px 13px; border-radius: 14px; background: var(--panel2, #1a212c); border: 0; color: inherit; font-size: 14px; font-weight: 600; }
+/* the chips wrap into lines: everything at a glance, nothing to swipe sideways (5.36.0, the owner: "ohne dass man scrollen muss nach links") */
+.appPage .apChips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }
+.appPage .apChip { flex: none; max-width: 100%; padding: 8px 11px; border-radius: 14px; background: var(--panel2, #1a212c); border: 0; color: inherit; font-size: 14px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .appPage .apChip.on { background: #3a2f12; color: #ffd36b; } .appPage .apChip.warn { background: #3a1d1a; color: #ffaa9e; } .appPage .apChip.ok { background: #14301f; color: #8ff0b4; }
 .appPage .apHouse { display: block; width: 100%; height: 210px; margin-top: 14px; border: 0; padding: 0; border-radius: 22px; overflow: hidden; position: relative;
   background: radial-gradient(circle at 50% 40%, #2a3a55, #141a24); color: inherit; }
@@ -3482,12 +3578,18 @@ body.guestview #roomPanel .rpClose, body.guestview #roomPanel [data-act=close] {
 .appPage { overflow-x: clip; }   /* never wider than the phone (5.26.0, #777: a long room name pushed the page sideways) */
 .appPage .apGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .appPage .apRoom { min-width: 0; background: var(--panel2, #1a212c); border-radius: 20px; padding: 14px; min-height: 108px; position: relative; cursor: pointer; display: flex; flex-direction: column; }
-.appPage .apRoom.lit { background: linear-gradient(150deg, rgba(255, 196, 70, .22), var(--panel2, #1a212c) 70%); }
+.appPage .apRoom.lit { background: linear-gradient(150deg, rgba(var(--lc, 255, 196, 70), .3), var(--panel2, #1a212c) 72%); box-shadow: inset 0 0 0 1.5px rgba(var(--lc, 255, 196, 70), .55); }   /* in the colour of its light (5.36.0) */
 .appPage .apRoomIcon { font-size: 26px; }
 .appPage .apRoom b { font-size: 16px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 4px; min-width: 0; }
 .appPage .apRoom small { color: var(--muted); font-size: 13px; }
 .appPage .apToggle { position: absolute; right: 10px; top: 10px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .1); color: inherit; font-size: 16px; }
 .appPage .apRoom.lit .apToggle { background: #ffcf4a; color: #2a1c00; }
+.appPage .apLinks { display: flex; gap: 6px; align-items: baseline; }
+.apSheet .apHint { color: var(--muted); margin: -4px 4px 8px; font-size: 14px; }
+.apSheet .apList + .apList { margin-top: 14px; }
+.apItem[data-act=roomOff] { background: #c9443a; color: #fff; font-weight: 700; } .apItem[data-act=roomOff] i { color: #ffe1dc; }
+.apItem[data-act=roomOn] { background: #ffcf4a; color: #2a1c00; font-weight: 700; }
+.apItem[data-act=roomScene] { background: #241c3a; }
 .appPage .apEmpty { color: var(--muted); grid-column: 1 / -1; }
 #tabBar.appBar { justify-content: space-around; }
 #tabBar.appBar button { flex: 1 1 0; min-width: 0; }
@@ -3509,6 +3611,19 @@ body.appRoom #roomPanel { overflow-x: hidden !important; top: 48vh !important; z
 #appBack { position: fixed; top: 10px; left: 10px; z-index: 61; border: 0; border-radius: 14px; padding: 8px 14px; font-size: 16px; font-weight: 600;
   background: var(--panel, #1c2433); color: #4ea1ff; }
 #appBack[hidden] { display: none; }
+/* 📱 ✎ on a page of the app (tabsui.js, 5.36.0): the app's bar has no ✎, the page has it top right */
+#appEdit { position: fixed; top: 10px; right: 10px; z-index: 61; border: 0; border-radius: 14px; padding: 8px 14px; font-size: 15px; font-weight: 600;
+  background: var(--panel, #1c2433); color: #4ea1ff; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+#appEdit[hidden], body:not(.appMode) #appEdit { display: none; }
+/* 📱 the app's pages start at the top (5.36.0, the owner: „du hast doch oben genug Platz, warum quetschst du alles nach unten“): the 62 px
+ * kept for ☰ and the floor button of the classic view lie empty in the app (they are under the page); only ✎ keeps its room */
+body.appMode #tabPages { padding-top: 12px; }
+body.appMode.appEditTop #tabPages { padding-top: 60px; }
+body.appMode .appPage { padding-top: 4px; }
+.appPage .apTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.appPage .apTop .apDate { flex: none; }
+.appPage .apTop .apPlace { margin: 0; min-width: 0; font-size: 14px; padding: 6px 11px; }
+.appPage .apTop .apPlace.fixed { padding-right: 0; }
 
 #toAppBtn { display: none; }
 @media (max-width: 760px) { body.live #toAppBtn:not([hidden]) { display: inline-flex; } }
@@ -3577,7 +3692,8 @@ body.live #topMoreWrap { display: none; }
 .tmNew { position: absolute; top: -8px; right: -6px; padding: 0 6px; border-radius: 8px; background: #8b5cf6; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; pointer-events: none; }
 .tmNew[hidden] { display: none; }
 #topMore { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; display: flex; flex-direction: column; gap: 2px; width: 300px; padding: 6px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+  background: var(--glass-solid, var(--panel)); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }   /* firm: the glass theme's --panel is see-through (owner 2026-11-27) */
 #topMore[hidden] { display: none; }
 #topMore .tmRow { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; text-align: left; background: transparent; border: 0; border-radius: 8px; }
 #topMore .tmRow:hover, #topMore .tmRow:focus-visible { background: rgba(127,127,127,.15); }
@@ -3619,3 +3735,201 @@ body.guestview #firstSteps, body.kiosk #firstSteps, body.kiosk #topMoreWrap { di
 #monthReport .mrPower, #monthReport .mrDot.power { background: #f0b21e; }
 #monthReport .mrSum { text-align: right; }
 #monthReport .mrDot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+
+/* 🖼 „So funktionieren Bildkarten“ (5.35.0, piccardshelp.js): docs/hilfe/bildkarten.jpg as a window */
+#pcHelpDlg { width: min(980px, calc(100vw - 16px)); max-width: none; max-height: calc(100vh - 16px); padding: 0; display: none; flex-direction: column; overflow: hidden; }
+#pcHelpDlg[open] { display: flex; }
+#pcHelpDlg .pchTop { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+#pcHelpDlg .pchTitle { flex: 1; font-size: 19px; }
+#pcHelpDlg .pchMain { overflow: auto; padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+#pcHelpDlg .pchLead { margin: 0; font-size: 16px; line-height: 1.45; }
+#pcHelpDlg .pchBox { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: rgba(127, 127, 127, .06); }
+#pcHelpDlg .pchH { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--text); }
+#pcHelpDlg .pchStep { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #3a7bd5; color: #fff; font-size: 17px; }
+#pcHelpDlg .pchPill { display: inline-block; background: #2ea057; color: #fff; border-radius: 6px; padding: 0 8px; margin: 2px 1px; font-weight: 800; line-height: 1.6; }
+#pcHelpDlg .pchSent { font-size: 18px; line-height: 2; }
+#pcHelpDlg .pchHero { display: grid; grid-template-columns: 1fr 40px 260px; gap: 10px; align-items: center; }
+#pcHelpDlg .pchWrite { border: 2px dashed rgba(127, 127, 127, .45); border-radius: 14px; padding: 10px 14px; }
+#pcHelpDlg .pchWrite small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+#pcHelpDlg .pchThen { margin-top: 10px; border-radius: 12px; padding: 8px 12px; background: rgba(240, 190, 40, .16); font-size: 15px; }
+#pcHelpDlg .pchArrow { font-size: 34px; text-align: center; color: #3a7bd5; }
+#pcHelpDlg .pchPhone { background: #1b2230; border-radius: 28px; padding: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+#pcHelpDlg .pchScr { background: linear-gradient(160deg, #b9d7a2, #86b58f); border-radius: 20px; padding: 10px 8px; }
+#pcHelpDlg .pchScr img { width: 100%; display: block; border-radius: 10px; min-height: 120px; background: rgba(255, 255, 255, .5); }
+#pcHelpDlg .pchCap { background: #fff; color: #1b2230; border-radius: 0 0 10px 10px; font-size: 12px; padding: 5px 8px; margin-top: -4px; }
+#pcHelpDlg .pchYours { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+#pcHelpDlg .pchYours b { color: var(--muted); font-size: 14px; }
+#pcHelpDlg .pchRow { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+#pcHelpDlg .pchIcon { position: relative; text-align: center; }
+#pcHelpDlg .pchEmoji { font-size: 42px; line-height: 1.2; }
+#pcHelpDlg .pchLetter { position: absolute; top: -2px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: #3a7bd5; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+#pcHelpDlg .pchT { font-size: 17px; font-weight: 800; }
+#pcHelpDlg .pchW { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+#pcHelpDlg .pchArrive { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#pcHelpDlg .pchLbl { color: var(--muted); font-size: 13px; font-weight: 700; }
+#pcHelpDlg .pchBubble { font-size: 16px; line-height: 1.8; border-radius: 12px 12px 12px 4px; padding: 4px 12px; background: rgba(46, 160, 87, .16); }
+#pcHelpDlg .pchRow.bad .pchBubble { background: rgba(214, 60, 49, .14); }
+#pcHelpDlg .pchVal { background: #ffe27a; color: #1b2230; border-radius: 5px; padding: 0 5px; font-weight: 700; }
+#pcHelpDlg .pchGap { background: #d63c31; color: #fff; border-radius: 5px; padding: 0 8px; font-weight: 900; }
+#pcHelpDlg .pchOk { color: #2ea057; font-weight: 700; font-size: 14px; margin-top: 6px; }
+#pcHelpDlg .pchWarn { color: #e0574c; font-size: 14px; margin-top: 6px; }
+#pcHelpDlg .pchTips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#pcHelpDlg .pchTip { border-radius: 14px; padding: 10px 12px; font-size: 15px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+#pcHelpDlg .pchTipIc { font-size: 24px; }
+#pcHelpDlg .pchTip.g { background: rgba(46, 160, 87, .14); }
+#pcHelpDlg .pchTip.r { background: rgba(214, 60, 49, .12); }
+#pcHelpDlg .pchTip.b { background: rgba(58, 123, 213, .14); grid-column: 1 / -1; }
+#pcHelpDlg .pchSmall { font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) {
+  #pcHelpDlg .pchHero { grid-template-columns: 1fr; }
+  #pcHelpDlg .pchArrow { transform: rotate(90deg); }
+  #pcHelpDlg .pchPhone { width: min(260px, 80%); margin: 0 auto; }
+  #pcHelpDlg .pchTips { grid-template-columns: 1fr; }
+}
+/* 🖼 how the cards reach the phone (5.35.0): the part of ▶ Abläufe */
+.pcCard .pcWay { margin: 4px 0 10px; padding: 8px 12px; border-radius: 12px; background: rgba(58, 123, 213, .12); font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 3px; }
+.pcCard .pcWay.warn { background: rgba(214, 60, 49, .12); }
+.pcCard .pcWayRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+
+/* ---- 🍏 Glas (5.37.0, glasstheme.js; the owner's pictures in docs/ideen-5.37): two more designs, only a choice. <html> keeps
+ * data-theme="dark" / "light" (every rule of those holds) and gets data-glass="dark" / "light": the own house, blurred, behind the pages
+ * (--glass-wall, made in glasstheme.js; colours to fall back on), cards and bars of milk glass, rounder buttons, the tab bar floating.
+ * The picture is already soft, so the pages need no backdrop blur (cheap on a tablet); blur only where something lies over moving
+ * content (dialogs, the room card). In strips that scroll or fade out (room tiles, floor rail, the chips at the top) no blur and no
+ * shadow: the browser cuts them off there into a box (his remark on picture 7). ---- */
+html[data-glass="dark"] {
+  --bg: #12141f; --panel: rgba(36, 36, 48, .42); --line: rgba(255, 255, 255, .14); --text: #fff; --muted: rgba(235, 235, 245, .66);
+  --field: rgba(118, 118, 128, .26); --accent: #0a84ff; --accent-text: #fff; --ok: #30d158;
+  --glass: rgba(26, 28, 38, .74); --glass-solid: rgba(26, 28, 38, .9); --glass-line: rgba(255, 255, 255, .18); --glass-dlg: rgba(30, 32, 44, .78);
+  --glass-hi: rgba(255, 255, 255, .13); --glass-shadow: rgba(0, 0, 0, .35);
+  --glass-fallback: radial-gradient(60% 70% at 15% 20%, #4b2a8a 0%, transparent 60%), radial-gradient(55% 60% at 85% 15%, #0b5c8f 0%, transparent 60%),
+    radial-gradient(70% 70% at 70% 90%, #b2456e 0%, transparent 60%), radial-gradient(60% 60% at 10% 95%, #11705f 0%, transparent 60%), #0b0d1a;
+  background: #0b0d1a;
+}
+html[data-glass="light"] {
+  --bg: #f2f2f7; --panel: rgba(255, 255, 255, .55); --line: rgba(0, 0, 0, .08); --text: #1c1c1e; --muted: rgba(60, 60, 67, .68);
+  --field: rgba(118, 118, 128, .14); --accent: #007aff; --accent-text: #fff; --ok: #34c759;
+  --glass: rgba(255, 255, 255, .84); --glass-solid: rgba(255, 255, 255, .94); --glass-line: rgba(255, 255, 255, .7); --glass-dlg: rgba(255, 255, 255, .8);
+  --glass-hi: rgba(255, 255, 255, .8); --glass-shadow: rgba(60, 60, 100, .16);
+  --glass-fallback: radial-gradient(60% 70% at 15% 20%, #c9b8ff 0%, transparent 60%), radial-gradient(55% 60% at 85% 15%, #9fd8ff 0%, transparent 60%),
+    radial-gradient(70% 70% at 70% 90%, #ffc2d4 0%, transparent 60%), radial-gradient(60% 60% at 10% 95%, #b5f0dc 0%, transparent 60%), #eef0f7;
+  background: #eef0f7;
+}
+html[data-glass] body { font-family: -apple-system, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; }
+/* the picture behind everything that is not the 3D view */
+html[data-glass] body, html[data-glass] #tabPages { background: var(--glass-wall, none) center / cover no-repeat, var(--glass-fallback); }
+html[data-glass] #sceneBar, html[data-glass] #toolbar { background: transparent; border-color: transparent; }
+html[data-glass] body.live.tbopen #toolbar, html[data-glass] body.phoneview.tbopen #toolbar { background: var(--glass-solid);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }   /* the tools opened over the picture */
+/* over the 3D view the glass is firmer: the picture moves behind it */
+html[data-glass="dark"] #stage { --panel: rgba(26, 28, 38, .74); }
+html[data-glass="light"] #stage { --panel: rgba(255, 255, 255, .84); }
+/* cards, buttons */
+html[data-glass] .tpCard { border-radius: 22px; border-color: var(--glass-line); box-shadow: 0 12px 36px var(--glass-shadow), inset 0 1px 0 var(--glass-hi); }
+html[data-glass] .sbTile { border-radius: 18px; border-color: var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi); }
+html[data-glass] .pill { border-radius: 999px; }
+html[data-glass] #toolbar :is(button, select) { border-radius: 999px; border-color: var(--glass-line); }
+html[data-glass] dialog { background: var(--glass-dlg); border: 1px solid var(--glass-line); border-radius: 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
+  -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%); }
+html[data-glass] dialog::backdrop { background: rgba(0, 0, 0, .28); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+html[data-glass] dialog .dlgHead { background: var(--glass-dlg); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+html[data-glass] #roomPanel { background: var(--glass); border-color: var(--glass-line); border-radius: 24px; box-shadow: 0 20px 50px var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+/* a device's card (#livePopup) is firm glass: it is what you work with, and over the room card nothing may shine through (#817) */
+html[data-glass] #livePopup { background: var(--glass-solid); border-color: var(--glass-line);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
+html[data-glass] #stage:has(> #roomPanel:not([hidden])) > #livePopup { background: linear-gradient(var(--glass-solid), var(--glass-solid)), var(--bg); }   /* over the room card: no letters through it, also without blur (body.low) */
+/* the tab bar: a floating bar of glass */
+html[data-glass] #tabBar { margin: 0 12px 10px; padding: 6px 8px calc(6px + var(--safe-b)); border: 1px solid var(--glass-line); border-radius: 26px;
+  background: var(--panel); box-shadow: 0 12px 40px var(--glass-shadow), inset 0 1px 0 var(--glass-hi); }
+html[data-glass] #tabBar button { border-radius: 18px; }
+html[data-glass] #tabBar button.active { background: rgba(255, 255, 255, .16); box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
+html[data-glass="light"] #tabBar button.active { background: rgba(255, 255, 255, .92); }
+@media (min-width: 761px) {
+  html[data-glass] #tabBar { align-self: center; width: fit-content; max-width: calc(100% - 24px); box-sizing: border-box; }
+  html[data-glass] #tabBar button { min-width: 74px; }
+}
+/* over the 3D view: firm, readable glass (his remarks on picture 7), no cut-off shadows in the strips */
+html[data-glass] #roomTiles .rtTile:not(.active), html[data-glass] #floorRail button, html[data-glass] :where(#navBar, #modeBar) .pill:not(.active), html[data-glass] .pill:where(#findBtn, #voiceBtn) {
+  background: var(--glass); border-color: var(--glass-line); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 1px 0 var(--glass-hi); }
+html[data-glass] #roomTiles .rtTile { border-radius: 20px; }
+html[data-glass] #roomTiles .rtTile.lit { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lc) 45%, transparent); }
+html[data-glass] #floorRail button { border-radius: 20px; }
+html[data-glass] #floorRail button.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+html[data-glass] .rtTags > span { color: rgba(235, 240, 248, .85); background: rgba(255, 255, 255, .12); }
+html[data-glass] .rtFloor { color: rgba(235, 240, 248, .7); }
+html[data-glass] .rlPill.glass { background: var(--glass); border-color: var(--glass-line); color: var(--text); }
+html[data-glass="dark"] .rlPill i { color: rgba(235, 240, 248, .85); }
+/* search, microphone and compass together in one box (his wish: "in ein Kästchen … das man in diesem Kästchen das besser hervorheben kann") */
+@media (min-width: 761px) {
+  html[data-glass] #compass { z-index: 4; color: var(--text); font-weight: 600; }
+  html[data-glass] #compass::before { content: ''; position: absolute; left: -6px; right: -34px; top: -8px; bottom: -56px; z-index: -1; border-radius: 22px;
+    background: var(--glass); border: 1px solid var(--glass-line); box-shadow: 0 10px 30px var(--glass-shadow), inset 0 1px 0 var(--glass-hi); }
+  html[data-glass] #compass .cRing { fill-opacity: 0; stroke: var(--glass-line); }
+  html[data-glass] .pill:where(#findBtn, #voiceBtn) { background: color-mix(in srgb, var(--text) 10%, transparent); border-color: transparent; }
+}
+/* the light glass: light tiles and labels with dark writing over the 3D view (picture 15) */
+html[data-glass="light"] #roomTiles .rtTile:not(.active) { color: #1c1c1e; }
+html[data-glass="light"] #roomTiles .rtTile.active { color: #fff; }
+html[data-glass="light"] .rtFloor { color: rgba(60, 60, 67, .7); }
+html[data-glass="light"] .rtTags > span { color: #3a3a40; background: rgba(0, 0, 0, .06); }
+html[data-glass="light"] .rtTags > .rtOpen { color: #b3261e; background: rgba(229, 72, 77, .14); }
+html[data-glass="light"] .rtTile.lit .rtLight { color: #1c1c1e; }
+html[data-glass="light"] .rlPill i { color: #3a3a40; }
+html[data-glass="light"] .rlPill::after { background: rgba(0, 0, 0, .3); }
+html[data-glass="light"] #floorRail .floorThumb span { text-shadow: 0 1px 2px rgba(255, 255, 255, .9); }
+html[data-glass="light"] .rtSep { background: rgba(0, 0, 0, .15); }
+/* the phone app (appui.js) in glass: its cards and chips of glass too, readable in the light glass */
+html[data-glass="dark"] { --panel2: rgba(255, 255, 255, .1); }
+html[data-glass="light"] { --panel2: rgba(255, 255, 255, .62); }
+html[data-glass] .appPage .apRoom, html[data-glass] .appPage .apChip, html[data-glass] .appPage .apPlace:not(.fixed) { box-shadow: inset 0 1px 0 var(--glass-hi); }
+html[data-glass] .appPage .apRoom { border-radius: 24px; }
+html[data-glass] .appPage .apHouseLab { background: var(--glass); color: var(--text); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-glass] .apSheet { background: var(--glass-dlg); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+html[data-glass] .apFab { background: var(--glass); color: var(--text); border: 1px solid var(--glass-line); }
+html[data-glass] .apItem.on { background: color-mix(in srgb, var(--accent) 18%, transparent); outline-color: var(--accent); }
+html[data-glass="light"] .apGrab { background: rgba(0, 0, 0, .2); }
+html[data-glass="light"] .appPage .apChip.on { background: rgba(255, 190, 40, .24); color: #7a5300; }
+html[data-glass="light"] .appPage .apChip.warn { background: rgba(229, 72, 77, .16); color: #a8272b; }
+html[data-glass="light"] .appPage .apChip.ok { background: rgba(52, 199, 89, .18); color: #1d6b2e; }
+/* ⚡ Energie in the glass designs (energyglass.js, idea 2 / picture 3): icons on the tiles, a ring for "Selbst gemacht", a soft area
+ * instead of the bars, the battery as a battery. Drawn always, shown only in glass: the other designs keep the page as it was. */
+.peIcon, .peRing, .peArea, .pbGauge { display: none; }
+html[data-glass] .peIcon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 10px; border-radius: 12px; font-style: normal; font-size: 20px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ic) 70%, #fff), var(--ic)); box-shadow: 0 4px 12px color-mix(in srgb, var(--ic) 35%, transparent); }
+html[data-glass] .peTile.hasRing { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+html[data-glass] .peTile.hasRing .peRing { display: block; width: 76px; height: 76px; grid-row: 1 / span 3; }
+html[data-glass] .peTile.hasRing .peTileVal { display: none; }
+.peRingTrack { fill: none; stroke: color-mix(in srgb, var(--text) 14%, transparent); stroke-width: 9; }
+.peRingArc { fill: none; stroke: #ffb02e; stroke-width: 9; stroke-linecap: round; }
+.peRingText { fill: var(--text); font-size: 17px; font-weight: 800; }
+html[data-glass] .peTileVal { letter-spacing: -.02em; }
+html[data-glass] .peArea { display: inline; }
+html[data-glass] .peChart .peBar { display: none; }
+.peAreaLine { stroke-width: 2.5; stroke-linejoin: round; }
+.peAreaDot { fill: #fff; stroke: rgba(255, 255, 255, .3); stroke-width: 8; }
+html[data-glass="light"] .peAreaDot { fill: #0a84ff; stroke: rgba(10, 132, 255, .22); }
+html[data-glass] .peTopBar { border-radius: 99px; background: color-mix(in srgb, var(--text) 10%, transparent); }
+html[data-glass] .peTopBar i { border-radius: 99px; background: linear-gradient(90deg, #ff9f1c, #ff5e3a); }
+html[data-glass] .pbGauge { display: flex; align-items: center; gap: 24px; margin: 8px 0 12px; }
+.pbCell { position: relative; flex: none; width: 132px; height: 56px; padding: 5px; box-sizing: border-box; border: 3px solid color-mix(in srgb, var(--text) 75%, transparent); border-radius: 14px; }
+.pbCell::after { content: ''; position: absolute; right: -10px; top: 15px; width: 6px; height: 18px; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--text) 75%, transparent); }
+.pbCell i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--lv), color-mix(in srgb, var(--lv) 55%, #fff)); box-shadow: 0 0 20px color-mix(in srgb, var(--lv) 50%, transparent); }
+.pbGaugeText b { display: block; font-size: 34px; font-weight: 800; line-height: 1.1; }
+/* 🍏 Glas-Kapsel (5.37.2, glassdock.js, docs/ideen-5.37 pictures 20–23): on a tablet or PC in a glass design the scenes and the tab bar
+ * float over the 3D picture as one capsule. The bars keep their place below the stage without a background; the 3D picture and the pages
+ * run on under them by --dock-h; #glassDock is the capsule behind both. html.glassDock is set by glassdock.js only then. */
+#glassDock { display: none; }
+html.glassDock #glassDock:not([hidden]) { display: block; position: fixed; z-index: 7; pointer-events: none; border-radius: 30px; background: var(--dock-bg);
+  border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .28), inset 0 1px 0 var(--glass-hi); }
+html[data-glass="dark"] { --dock-bg: rgba(24, 26, 36, .5); }
+html[data-glass="light"] { --dock-bg: rgba(255, 255, 255, .55); }
+html.glassDock #view { height: calc(100% + var(--dock-h, 0px)); }
+html.glassDock #tabPages { bottom: calc(-1 * var(--dock-h, 0px)); padding-bottom: calc(16px + var(--dock-h, 0px)); }
+html.glassDock #sceneBar { background: transparent; padding: 0 0 2px; display: flex; justify-content: center; pointer-events: none; }
+html.glassDock #sceneBar[hidden] { display: none; }
+html.glassDock #sceneBar .sbStrip { pointer-events: auto; width: fit-content; max-width: calc(100% - 36px); padding: 2px 6px 0; }
+html.glassDock #sceneBar .sbTile { height: 48px; background: rgba(255, 255, 255, .08); border-color: transparent; box-shadow: none; }
+html[data-glass="light"].glassDock #sceneBar .sbTile { background: rgba(255, 255, 255, .55); }
+html.glassDock #tabBar { background: transparent; border-color: transparent; box-shadow: none; margin-bottom: 14px; padding-top: 4px; }
