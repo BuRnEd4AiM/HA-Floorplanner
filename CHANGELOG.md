@@ -2,6 +2,13 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.37.5] - 2026-11-29
+### Fixed
+- **🩺 Haus-Check: a home battery storage was „change the battery“** (#820, pabloesplendido: „for a solar home battery discharging down to ~10% is completely normal daily operation, so it permanently shows up as an urgent ‚replace battery' alert“): every battery at 20 % or less counted as empty, also one that charges again by itself. Now a battery on a „Batteriespeicher“, on the other power devices (inverter, solar panel, wallbox: a Solarbank is one device in Home Assistant with its battery), on a robot vacuum or mower, an electric car, an e-bike or a phone (device tracker) is never low: not „change the battery“ in the 🩺 Haus-Check, not orange on „📋 Geräte“, not counted on ☀ Heute or by the voice search („welche Batterien sind leer“). The device overview still shows its level (🔋 9 %), under „Batterie“ after the batteries to change.
+
+### Changed
+- **🔕 „Nicht überwachen“ also stops the battery warning** (the owner for #820: „dieses Gerät nicht zählen“): a device, a door / window or a whole floor ticked „🔕 Nicht überwachen“ (#780) no longer gives „change the battery“ either, for anything else that is no battery to change (a home battery drawn as a plain sensor …). The line under the tick says so; in „✨ Neu“ „🔍 Einstellung suchen“ finds the tick by „Batterie“.
+
 ## [5.37.4] - 2026-11-28
 ### Fixed
 - **📱 Phone, whole house: the cards of the floors stuck out of the screen on the left** (#816, found while filming the TikTok clips; the owner: „Fix die Bugs mal“): only „…eschoss“ was to be seen. The cards keep clear of the energy picture and the sky chips at the top right (`#sideStack`); on a phone that stack lies across the top under the bar, and its whole width was counted as a column at the right, so the cards went to the left of the house and off the screen. Now only a stack at the right counts (`sideReserve` in `floorcards.js`), and the lowest card („Keller“) no longer lies under the room tiles, on a PC either.

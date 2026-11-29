@@ -2664,4 +2664,5 @@ export default {
   'tp.cam.count1': 'Kamery: 1', 'app.cams1': 'Kamery: 1',
   'fs.place.text1': 'Home Assistant zna 1 urządzenie w twoich obszarach. Dodatek ustawi je w jego pokoju – potem przesuniesz je na właściwe miejsce.',
   'fs.placed1': 'Rozmieszczono urządzenia: 1', 'fs.place.all1': 'Rozmieść automatycznie',
+  'nw.noBattery': 'Nie zgłasza też pustej baterii („wymień baterię”).',
 };

@@ -2750,4 +2750,5 @@ export default {
   'tp.cam.count1': '1 caméra', 'app.cams1': '1 caméra',
   'fs.place.text1': 'Home Assistant connaît 1 appareil dans tes zones. Le module le place dans sa pièce – tu le déplaces ensuite au bon endroit.',
   'fs.placed1': '1 appareil placé', 'fs.place.all1': 'Le placer automatiquement',
+  'nw.noBattery': 'Il ne signale pas non plus de pile vide (« changer la pile »).',
 };

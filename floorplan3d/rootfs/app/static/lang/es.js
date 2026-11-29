@@ -2723,4 +2723,5 @@ export default {
   'tp.cam.count1': '1 cámara', 'app.cams1': '1 cámara',
   'fs.place.text1': 'Home Assistant conoce 1 dispositivo en tus áreas. El complemento lo pone en su habitación; luego lo mueves al sitio correcto.',
   'fs.placed1': '1 dispositivo colocado', 'fs.place.all1': 'Colocarlo automáticamente',
+  'nw.noBattery': 'Tampoco avisa de una batería vacía («cambiar la batería»).',
 };

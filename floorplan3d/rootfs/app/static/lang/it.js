@@ -2713,4 +2713,5 @@ export default {
   'tp.cam.count1': '1 telecamera', 'app.cams1': '1 telecamera',
   'fs.place.text1': 'Home Assistant conosce 1 dispositivo nelle tue aree. L’add-on lo mette nella sua stanza; poi lo sposti nel punto giusto.',
   'fs.placed1': '1 dispositivo posizionato', 'fs.place.all1': 'Posizionalo automaticamente',
+  'nw.noBattery': 'Non segnala nemmeno una batteria scarica («cambia la batteria»).',
 };

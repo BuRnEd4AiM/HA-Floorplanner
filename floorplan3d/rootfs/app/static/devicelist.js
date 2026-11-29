@@ -3,6 +3,9 @@
  * in Home Assistant, server: battery_of in renames.py, or the battery level it reports itself) and whether it is offline. A tap on one
  * shows it in the plan. Filters: all, on / open ("what is still on?", #471: lights and other things that run, open doors and windows),
  * with a battery (the emptiest first), offline. Low batteries turn the button orange and a tap on it opens the list at "Battery" (#471).
+ * A battery that charges again by itself (a home battery storage, the parts of a solar system, a robot vacuum, an electric car, a phone,
+ * #820) shows its level but is never low: nobody changes it, so it is no "change the battery" in the 🩺 Haus-Check either. Neither is the
+ * battery of a thing ticked "🔕 Nicht überwachen" or on a floor left out (nowatch.js, #780; the owner for #820: "dieses Gerät nicht zählen").
  * The rows are pure (unit test: tests/devicelist.test.mjs); initDeviceList draws the panel and redraws it only when something it shows
  * changed. */
 import { badgeText } from './badgetext.js';
@@ -12,6 +15,7 @@ import { openingEntities, openingPoint, isOpenState } from './openings.js';
 import { windowWord } from './windowtilt.js';
 import { shutterEntity, shutterEntities, shutterLabel, shutterLabelAll } from './shutters.js';
 import { ballIcon, SWITCH_ICON } from './tapballs.js';
+import { unwatched } from './nowatch.js';
 
 /** a battery at or under this level (%) is low */
 export const LOW_BATTERY = 20;
@@ -23,12 +27,31 @@ const RUNS = { light: ['on'], switch: ['on'], fan: ['on'], input_boolean: ['on']
 /** does entity e run now (states: entity -> { state })? */
 export const isRunning = (e, states) => !!e && !!RUNS[e.split('.')[0]]?.includes(states[e]?.state);
 
+/** device types whose battery charges again by itself (#820: "for a solar home battery discharging down to ~10% is completely normal
+ *  daily operation"): the power devices (a Solarbank's inverter or panel is the same device in Home Assistant as its battery), robots,
+ *  the vehicles of garage.js (electric cars, e-bikes, the robot mower) */
+export const CHARGES_TYPES = new Set(['battery', 'inverter', 'solarpanel', 'wallbox', 'powermeter', 'houseentry', 'fusebox', 'vacuum', 'car',
+  'car_small', 'car_sedan', 'car_estate', 'car_suv', 'car_sports', 'pickup', 'van', 'camper_van', 'motorhome', 'motorhome_alcove', 'caravan',
+  'motorbike', 'scooter', 'ebike', 'cargo_bike', 'ride_mower', 'robot_mower']);
+/** entities whose battery charges by itself whatever the device is drawn as: a robot vacuum or mower (docks), a phone or car (device tracker) */
+const CHARGES_DOMAINS = new Set(['vacuum', 'lawn_mower', 'device_tracker']);
+/** does the battery of entity e on a device of this type charge again by itself (never "change the battery")? */
+export const charges = (e, type) => CHARGES_TYPES.has(type) || CHARGES_DOMAINS.has(String(e || '').split('.')[0]);
+
 const level = (n) => (Number.isFinite(n) ? { level: Math.max(0, Math.min(100, Math.round(n))), low: n <= LOW_BATTERY } : null);
 const unknown = (s) => !s || s.state === 'unavailable' || s.state === 'unknown';
 /** the battery of entity e: { level (0..100, null for a "battery low" sensor), low }, or null when it has none or it does not report.
  *  From the entity itself (a battery sensor, the battery level a vacuum reports: bat), else from its device's battery entity
- *  (batteryOf: entity -> battery entity) */
-export function batteryInfo(e, states, batteryOf = {}) {
+ *  (batteryOf: entity -> battery entity). type: the type of the device it is placed as; a battery that charges by itself (charges) is
+ *  { level, low: false, charges: true } */
+export function batteryInfo(e, states, batteryOf = {}, type = '') {
+  const b = rawBattery(e, states, batteryOf);
+  return b && charges(e, type) ? { level: b.level, low: false, charges: true } : b;
+}
+/** battery b of a thing left out of the watching (🔕, #780): its level, never low */
+const calm = (b, quiet) => (b && quiet && b.low ? { ...b, low: false } : b);
+
+function rawBattery(e, states, batteryOf) {
   if (!e) return null;
   const own = states[e];
   if (own && e.startsWith('sensor.') && own.dc === 'battery') return unknown(own) ? null : level(parseFloat(own.state));
@@ -78,7 +101,7 @@ export function deviceRows(env) {
       const s = states[e];
       const icon = ballIcon(d, (x) => states[x]?.dc);
       add(roomAt(f, d.x, d.z, env, false), { kind: 'device', id: d.id, floor: fi, name: d.name || nameOf(e) || t(`dev.${d.type}`), entity: e, type: d.type,
-        icon: icon === SWITCH_ICON ? '⏻' : icon, value: badgeText(s, e, t, d.type), battery: batteryInfo(e, states, batteryOf), off: off.get(d.id) || null,
+        icon: icon === SWITCH_ICON ? '⏻' : icon, value: badgeText(s, e, t, d.type), battery: calm(batteryInfo(e, states, batteryOf, d.type), unwatched(f, d)), off: off.get(d.id) || null,
         on: [d.entity, d.ledEntity, ...ringEntities(d), ...(d.leds || [])].some((x) => isRunning(x, states)) });
     });
     openingWalls(f).forEach((w) => (w.openings || []).forEach((o) => {
@@ -90,7 +113,7 @@ export function deviceRows(env) {
       const shs = shutterEntities(o);                              // several roller shutters side by side (#779): all of them in one word
       if (sh) vals.push(shs.length > 1 ? shutterLabelAll(shs.map((e) => states[e]), t, o) : shutterLabel(states[sh], t, o));
       const bat = [...ents, ...shs].filter(Boolean).map((e) => batteryInfo(e, states, batteryOf)).filter(Boolean)
-        .sort((p, q) => Number(q.low) - Number(p.low) || (p.level ?? 101) - (q.level ?? 101))[0] || null;   // the emptiest of its sensors
+        .sort((p, q) => Number(q.low) - Number(p.low) || (p.level ?? 101) - (q.level ?? 101)).map((b) => calm(b, unwatched(f, o)))[0] || null;   // the emptiest of its sensors
       add(roomAt(f, x, z, env, true), { kind: 'opening', id: o.id, floor: fi, name: o.name || t(`prop.${o.type}`), entity: ents[0] || sh, type: o.type,
         icon: o.type === 'door' ? (o.style === 'garage' ? '🚗' : '🚪') : '🪟', value: vals.join(' · '), battery: bat, off: off.get(o.id) || null, on: open,
         gate: o.type === 'door' && o.style === 'garage', shutter: sh || '', contact: ents.length > 0 });
@@ -102,10 +125,11 @@ export function deviceRows(env) {
 }
 
 /** the overview with only the things of filter ('all' | 'on' | 'battery' | 'offline'); with a battery the emptiest come first in each
- *  room. Rooms and floors that are left empty go */
+ *  room, the ones that charge by themselves (#820) last. Rooms and floors that are left empty go */
 export function filterRows(floors, filter = 'all') {
   const keep = filter === 'battery' ? (it) => !!it.battery : filter === 'offline' ? (it) => !!it.off : filter === 'on' ? (it) => !!it.on && !it.off : () => true;
-  const order = filter === 'battery' ? (p, q) => Number(q.battery.low) - Number(p.battery.low) || (p.battery.level ?? 101) - (q.battery.level ?? 101) || p.name.localeCompare(q.name) : null;
+  const order = filter === 'battery' ? (p, q) => Number(q.battery.low) - Number(p.battery.low) || Number(!!p.battery.charges) - Number(!!q.battery.charges)
+    || (p.battery.level ?? 101) - (q.battery.level ?? 101) || p.name.localeCompare(q.name) : null;
   return floors.map((f) => ({ ...f, rooms: f.rooms.map((r) => {
     const items = r.items.filter(keep);
     return { ...r, items: order ? items.sort(order) : items };
@@ -122,7 +146,7 @@ export function summary(floors) {
  *  ones"), else the one chosen before */
 export const openFilter = (filter, low) => (low > 0 && filter === 'all' ? 'battery' : filter);
 
-/** the text of a battery: "🔋 85 %", low "🪫 12 %"; a "battery low" sensor: "🪫" / "🔋 ok" */
+/** the text of a battery: "🔋 85 %", low "🪫 12 %" (one that charges by itself, #820: never low); a "battery low" sensor: "🪫" / "🔋 ok" */
 export function batteryText(b, t) {
   if (!b) return '';
   if (b.level == null) return b.low ? `🪫 ${t('dl.low')}` : `🔋 ${t('dl.ok')}`;

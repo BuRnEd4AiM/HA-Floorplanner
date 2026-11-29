@@ -2679,4 +2679,5 @@ export default {
   'tp.cam.count1': '1 camera', 'app.cams1': '1 camera',
   'fs.place.text1': 'Home Assistant kent 1 apparaat in je ruimtes. De add-on zet het in zijn kamer – daarna schuif je het naar de juiste plek.',
   'fs.placed1': '1 apparaat geplaatst', 'fs.place.all1': 'Automatisch plaatsen',
+  'nw.noBattery': 'Het meldt ook geen lege batterij („batterij vervangen”).',
 };
