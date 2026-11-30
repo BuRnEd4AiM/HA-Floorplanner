@@ -2,6 +2,10 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.37.6] - 2026-11-30
+### Fixed
+- **A further roof (e.g. a canopy) could not be deleted** (#824, Mario in #786: he built a canopy as a further roof on the floor „Dach“ and moved it down, „kann ich nicht mehr löschen, egal was ich mache“): Entf and the tool „Löschen“ said „Gelöscht · ↶ Rückgängig“, but the roof stayed; only the small „×“ at the top of its card in „Mehr Dächer“ took it away. Now Entf, the tool „Löschen“ (in 3D and in the 2D plan) and „Alle löschen“ (several selected) delete a further roof or canopy, and ↶ brings it back. The clicked roof has a red button „🗑 Dieses Dach löschen“ under its card, in the classic panel and in „✨ Neu“. Entf on the main roof deletes nothing and says why: it goes only with the floor („Etage verwalten“ → „Etage löschen“).
+
 ## [5.37.5] - 2026-11-29
 ### Fixed
 - **🩺 Haus-Check: a home battery storage was „change the battery“** (#820, pabloesplendido: „for a solar home battery discharging down to ~10% is completely normal daily operation, so it permanently shows up as an urgent ‚replace battery' alert“): every battery at 20 % or less counted as empty, also one that charges again by itself. Now a battery on a „Batteriespeicher“, on the other power devices (inverter, solar panel, wallbox: a Solarbank is one device in Home Assistant with its battery), on a robot vacuum or mower, an electric car, an e-bike or a phone (device tracker) is never low: not „change the battery“ in the 🩺 Haus-Check, not orange on „📋 Geräte“, not counted on ☀ Heute or by the voice search („welche Batterien sind leer“). The device overview still shows its level (🔋 9 %), under „Batterie“ after the batteries to change.
