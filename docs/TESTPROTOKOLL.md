@@ -557,7 +557,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824) | 4 | 0 | 1 | 0 | 243.5 |
 | 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
 | 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
-| **Zusammen** | **1473** | **2** | **169** | **92** | |
+| 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
+| **Zusammen** | **1475** | **2** | **172** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3647,3 +3648,14 @@ Dein Wunsch (30.11.): viele Videos sind „im klassischen Modus verfilmt“, die
 | 245.4 | Nach dem Merge und den neuen Videos: in der Anleitung „Fenster“ suchen | Fenster-Videos tragen das Schild „Klassisch“, mit „✨ Neu“ das gelbe „Klassisch · ✨ Neu kommt noch“; „Licht“-Videos haben kein Schild | ❓ |
 | 245.5 | Ein Video mit Schild öffnen | Unter dem Video steht, welche Leiste es zeigt (gelb, wenn deine noch fehlt) | ❓ |
 | 245.6 | Die Anleitung am Handy öffnen | Der Schalter „Klassisch \| ✨ Neu“ steht in einer eigenen Zeile, DE / EN und ◐ sind ganz zu sehen | ❓ |
+
+## 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830)
+Deine Funde (30.11.) am iPhone: ⚙ Einstellungen → „Benutzer & Tablets“ zeigte als Admin eine leere Seite; die Seite Klima ließ sich seitlich verschieben.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 246.1 | Browser-Test Teil `101_phone_app` (drei neue Prüfungen); in der Demo am nachgebauten iPhone 13 durchgeklickt, auch ⚙ eines Benutzers | Alles grün, nichts ragt rechts hinaus | ✅ (2026-11-30, Claude) |
+| 246.2 | Am iPhone in der Home-Assistant-App: Mehr → Einstellungen → „Benutzer & Tablets“ | Deine Benutzer stehen da, „+ Benutzer“, darunter Code für das Vollbild, Sicherung und Gast-Zugang | ❓ |
+| 246.3 | Dort bei einem Benutzer Raum oder Ansicht ändern, dann am PC nachsehen | Die Änderung ist auch am PC da | ❓ |
+| 246.4 | Browser-Test Teil `101_phone_app` (neue Prüfung #830, ohne die Reparatur rot); alle Seiten der Handy-App in der Demo am nachgebauten iPhone 13 gemessen, normal und Glas | Keine Seite lässt sich seitlich schieben | ✅ (2026-11-30, Claude) |
+| 246.5 | Am iPhone: Mehr → 🌡️ Klima, mit dem Finger nach links und rechts wischen, auch in Heiz-Regeln und Heizplan | Die Seite bleibt stehen, die Knöpfe oben stehen in zwei Reihen | ❓ |

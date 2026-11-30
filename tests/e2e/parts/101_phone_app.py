@@ -94,7 +94,31 @@ pgP.tap("#sgNav button[data-group=general]"); pgP.wait_for_timeout(500)
 check("📱 5.23.0: a group as a page with „‹ Einstellungen“", pgP.is_visible("details.setGroup[data-group=general]") and not pgP.is_visible("#sgNav") and pgP.is_visible("#sgBack"))
 pgP.tap("#sgBack"); pgP.wait_for_timeout(400)
 check("📱 5.23.0: ‹ Einstellungen goes back to the list", pgP.is_visible("#sgNav") and not pgP.is_visible("details.setGroup[data-group=general]"))
+# #829 (the owner, 2026-11-30, iPhone, as admin): „Benutzer & Tablets“ opened an empty page; the group was hidden on phones since #299
+pgP.tap("#sgNav button[data-group=users]"); pgP.wait_for_timeout(500)
+box_pa = pgP.locator("details.setGroup[data-group=users]").bounding_box() or {}
+check("📱 #829: „Benutzer & Tablets“ has its settings on a phone (+ Benutzer, the guest)", pgP.is_visible("#addTablet") and pgP.is_visible("#guestBox")
+      and box_pa.get("height", 0) > 200, box_pa)
+rows_pa = pgP.locator("#tabletRows .tablet").count()
+pgP.tap("#addTablet"); pgP.wait_for_timeout(400)
+fits_pa = pgP.evaluate("""(() => { const d = document.getElementById('settingsDialog'), out = [...document.querySelectorAll('details[data-group=users] *')]
+  .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1; }).map((e) => e.id || e.className);
+  return { wide: d.scrollWidth - d.clientWidth, out: out.slice(0, 5), sel: [...document.querySelectorAll('#tabletRows .tablet:last-child .tabletMain select')].map((e) => Math.round(e.getBoundingClientRect().width)) }; })()""")
+check("📱 #829: … a user row fits the phone, its choices as wide as the screen", fits_pa["wide"] <= 1 and not fits_pa["out"] and fits_pa["sel"] and min(fits_pa["sel"]) > 250, fits_pa)
+pgP.locator("#tabletRows .tablet:last-child .tabletMain > button:last-child").tap(); pgP.wait_for_timeout(400)
+check("📱 #829: … and × takes the new row away again", pgP.locator("#tabletRows .tablet").count() == rows_pa)
+pgP.tap("#sgBack"); pgP.wait_for_timeout(400)
 pgP.keyboard.press("Escape"); pgP.wait_for_timeout(400)
+# #830 (the owner, 2026-11-30, iPhone): the page 🌡️ Klima could be pushed sideways: its row of buttons (Heiz-Regeln, Heizplan …) did not wrap
+pgP.tap("#tabBar [data-tab=more]"); pgP.wait_for_timeout(400)
+pgP.locator(".apSheet .apItem:not([data-act])", has_text="Klima").first.tap(); pgP.wait_for_timeout(1500)
+side_pa = {}
+for v_pa in ("", "rules", "plan"):
+    if v_pa:
+        pgP.locator(f".tpTools [data-view={v_pa}]").tap(); pgP.wait_for_timeout(1200)
+    side_pa[v_pa or "rooms"] = pgP.evaluate("(() => { const p = document.getElementById('tabPages'); return p.scrollWidth - p.clientWidth; })()")
+check("📱 #830: 🌡️ Klima never scrolls sideways on a phone (its buttons wrap), also Heiz-Regeln and Heizplan",
+      pgP.is_visible("[data-page=climate]") and max(side_pa.values()) <= 1, side_pa)
 pgP.tap("#tabBar [data-tab=more]"); pgP.wait_for_timeout(400)
 pgP.tap(".apSheet [data-act=appClassic]"); pgP.wait_for_timeout(800)
 bar2_pa = pgP.evaluate("[...document.querySelectorAll('#tabBar [data-tab]')].map((b) => b.dataset.tab)")
