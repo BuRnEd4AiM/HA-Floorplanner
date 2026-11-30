@@ -1,6 +1,6 @@
 {
- "version": "5.39.0",
- "buildHash": "0631c4524559f7db6bcd3575bae7dc7cefb9a19a2c7ff944e3f427aa9e61b100",
+ "version": "5.39.1",
+ "buildHash": "4a1e2e31c4d25db84c14e03a95592581910282b1391697f976be326b7083b6cf",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -480,7 +480,7 @@
   "static/standbycard.js": "db370cc628d279c3b8d4ed88e2d5641bb1851f0b4fdfc3c0675f7da3dc58a944",
   "static/startview.js": "da8d6d4ce30c1a3bd866e4f95d0bfa2190f08220178c381c0b5b85b31894a634",
   "static/statusline.js": "f6434a75b8535ab4bfba94eb13e9742cc97899a85ce69a33648d553df93289ad",
-  "static/style.css": "b56d549b0ae04e90af03fa98628e9a25c854acfaf3b327a271cfcad292f3b859",
+  "static/style.css": "2f7c846c15cf60842c0b80f6db81765389e26910e10c0d3b4cec0081b6c8acf8",
   "static/sunshade.js": "543a662a33f8830865206f00723f41314aabb73126644d498ebda88f401ca8de",
   "static/sunshadeui.js": "8ef42d93804975b5c9f9f205a82384cc458eb32246955042013ac194777d0e54",
   "static/tabedit.js": "ec8ac797d4a32d3f62e0b2bd1c01fe8aa909a28ad49fa9e766978034e03a7012",
