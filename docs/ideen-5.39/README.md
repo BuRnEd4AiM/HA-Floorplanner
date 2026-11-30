@@ -4,6 +4,8 @@ Der Wunsch des Besitzers (2026-11-30): „viele Anleitungen [sind] im klassische
 die Anleitungen merken, ob du das neue oder alte benutzt, und dann dementsprechend das anpassen“. Seine Wahl: **beide filmen** (nicht
 „nur noch ✨ Neu“), **nur die Leiste** (Klassisch | ✨ Neu beim Bearbeiten; nicht die Handy-Ansicht, nicht das Glas-Design),
 **erst Bilder**. Gebaut wird erst nach den beiden offenen Pull Requests (#825, #826), sie ändern dieselben Video-Drehbücher.
+Seine Antwort zu den Bildern (2026-11-30): „So bauen, aber warte bis alles fertig ist, da aktuell noch Sachen in anderen Chats laufen“:
+erst anfangen, wenn er es sagt.
 
 | Bild | Was man sieht |
 |---|---|
