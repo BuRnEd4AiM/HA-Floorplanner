@@ -556,7 +556,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 242. Repariert in 5.37.5: Batteriespeicher kein „Batterie wechseln“ im Haus-Check (#820) | 3 | 0 | 1 | 0 | 242.3 |
 | 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824) | 4 | 0 | 1 | 0 | 243.5 |
 | 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
-| **Zusammen** | **1472** | **2** | **164** | **92** | |
+| 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
+| **Zusammen** | **1473** | **2** | **169** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3634,3 +3635,15 @@ Wunsch von rhiermei (30.11.): Hauptdach rote Ziegel, die Gauben ganz mit Blech v
 | 244.4 | Demo: den Haken wieder wegnehmen | Die Gauben wieder wie das Hauptdach, etwas dunkler | ❓ |
 | 244.5 | Dasselbe in „✨ Neu“ | Dieselben Felder im Dach-Editor | ❓ |
 | 244.6 | Video „Gauben mit eigener Farbe (z. B. Blech)“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |
+
+## 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu)
+Dein Wunsch (30.11.): viele Videos sind „im klassischen Modus verfilmt“, die Anleitung soll merken, ob du das Neue oder Alte benutzt; deine Wahl aus den Bildern in `docs/ideen-5.39`. Die Schilder kommen erst nach dem Merge, wenn der Workflow „Video guide“ alle Videos neu aufgenommen hat.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 245.1 | Unit-Tests `tests/guide.test.mjs`, `tests/test_guide.py`, `tests/test_make_guide.py`; Browser-Test Teil `65_guide`; die Seite mit nachgebauten Videos durchgeklickt (23 Prüfungen, auch Handy-Breite) | Alles grün | ✅ (2026-11-30, Claude) |
+| 245.2 | Demo: Bearbeiten → oben „✨ Neu“ → „⋯“ → 🎬 Anleitung | Oben in der Anleitung ist „✨ Neu“ gewählt, darunter „Du bearbeitest mit „✨ Neu““ | ❓ |
+| 245.3 | Dasselbe mit „Klassisch“ | „Klassisch“ gewählt, die Zeile sagt „Klassisch“ | ❓ |
+| 245.4 | Nach dem Merge und den neuen Videos: in der Anleitung „Fenster“ suchen | Fenster-Videos tragen das Schild „Klassisch“, mit „✨ Neu“ das gelbe „Klassisch · ✨ Neu kommt noch“; „Licht“-Videos haben kein Schild | ❓ |
+| 245.5 | Ein Video mit Schild öffnen | Unter dem Video steht, welche Leiste es zeigt (gelb, wenn deine noch fehlt) | ❓ |
+| 245.6 | Die Anleitung am Handy öffnen | Der Schalter „Klassisch \| ✨ Neu“ steht in einer eigenen Zeile, DE / EN und ◐ sind ganz zu sehen | ❓ |

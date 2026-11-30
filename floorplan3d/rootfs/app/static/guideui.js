@@ -3,7 +3,7 @@
  * copy (POST api/guide, guide.py), "🗑" removes it. What is shown is decided in guide.js (pure, tested). */
 import { SITE, guideLang, guideSrc, sizeMb, statusOf } from './guide.js';
 
-/** ctx: $, t, lang() (the language of the interface) */
+/** ctx: $, t, lang() (the language of the interface), ui() ('classic' or 'v2': the edit panel this device shows, 5.39.0) */
 export function initGuide(ctx) {
   const { $, t } = ctx;
   const btn = $('#guideBtn');
@@ -66,7 +66,7 @@ export function initGuide(ctx) {
     save.textContent = st?.local ? t('vg.update') : mb ? t('vg.save', { mb }) : t('vg.saveNoSize');
     save.title = t('vg.saveTip');
     del.hidden = !st?.local || st.state === 'loading';
-    const src = guideSrc(st, ctx.lang());
+    const src = guideSrc(st, ctx.lang(), { ui: ctx.ui?.() });          // the videos of the panel this device edits with (5.39.0)
     dlg.querySelector('.gvOut').href = src.replace('embed=1&', '');      // the whole page in a tab of its own
     if (reload || src !== shownSrc) { shownSrc = src; dlg.querySelector('.gvFrame').src = src; }
   }
