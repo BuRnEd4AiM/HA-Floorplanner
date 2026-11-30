@@ -66,7 +66,7 @@ QUERIES = [
     ("Treppe hat zu viele Stufen", "de", "stairs-storey"), ("storey height", "en", "stairs-storey"), ("Etagenhöhe ändern", "de", "stairs-storey"),
     ("Garten anlegen", "de", "plot"), ("Pool", "de", "plot"), ("Hanglage", "de", "plot-terrain"),
     ("Grundstück am Hang", "de", "plot-terrain"), ("Keller halb aus der Erde", "de", "plot-terrain"),
-    ("basement partially below ground", "en", "plot-terrain"), ("Lichtschacht", "de", "light-well"), ("Kellerfenster unter der Erde", "de", "light-well"),
+    ("basement partially below ground", "en", "plot-terrain"), ("Lichtschacht", "de", "light-well"), ("Speicher über dem Dachgeschoss", "de", "loft-ceiling"), ("Decke ragt durchs Dach", "de", "loft-ceiling"), ("Spitzboden", "de", "loft-ceiling"), ("loft ceiling", "en", "loft-ceiling"), ("Kellerfenster unter der Erde", "de", "light-well"),
     ("Gitterrost vor dem Kellerfenster", "de", "light-well"), ("window well", "en", "light-well"), ("light well basement", "en", "light-well"),
     ("Vordach über der Haustür", "de", "entrance"), ("Geländer nur links", "de", "entrance"), ("Treppe vor der Haustür", "de", "entrance"),
     ("door canopy", "en", "entrance"), ("fewer steps outdoor", "en", "entrance"), ("Balkon überdacht", "de", "balcony-roof"),

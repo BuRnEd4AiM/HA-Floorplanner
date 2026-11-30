@@ -25,7 +25,8 @@ Die Vorschaubilder „✨ Neu“ in 4 bis 7 sind Standbilder mit genau der Szene
    `<id>.json`; die Schilder erscheinen, sobald der Workflow „Video guide“ alle Videos neu aufgenommen hat): die App schickt `ui=v2` bzw. `ui=classic` in der Adresse der Anleitung mit (`guide.js` `guideSrc`,
    wie heute `lang`); die Seite (`tools/guide/page.html`) bekommt den Schalter, die Schilder, den Hinweis im Abspieler und nimmt das
    Video der eigenen Leiste, sonst das andere (wie heute bei der Sprache). Ohne neue Videos schon nützlich (Bild 3, 6).
-2. **Zweimal filmen, Probe mit den Fenster- und Tür-Videos:** ein Clip sagt, dass er die Leiste zeigt; das Film-Werkzeug dreht ihn
+2. **Zweimal filmen, Probe mit den Fenster- und Tür-Videos** (gebaut in 5.41.0, nachts 2026-11-30, der Besitzer: „konzentrier dich erstmal
+   auf die Fenster und Türen und schau, was alles nicht geht … den Rest können wir dann morgen früh machen“): ein Clip sagt, dass er die Leiste zeigt; das Film-Werkzeug dreht ihn
    dann zweimal (`<id>.mp4` und `<id>.v2.mp4`, `guide.json` je Sprache und Leiste); Hilfen wie „Abschnitt aufklappen“ tun in
    „Klassisch“ nichts, damit ein Drehbuch für beide reicht. Der Besitzer schaut die Probe an.
 3. **Der Rest in Portionen** (Räume, Treppen, Dach, Garten …); ein Test passt auf, dass kein Video mit Leiste nur in einer Ansicht
@@ -45,7 +46,17 @@ neuen nicht möglich ist, dass du das dann dort einbauen musst“.
 
 ## Gefunden beim Vergleichen
 
-(noch nichts)
+Schritt 2 (2026-11-30/12-01, nachts, Fenster und Türen; die Videos `window-setup`, `window-tilt`, `window-fixed`, `window-stacked`,
+`door-shutter`, `light-well`, `entrance` mit beiden Leisten gefilmt; dazu jedes Feld von 11 Türen und Fenstern der Demo verglichen:
+Fenster, Doppel- und Balkonfenster, bodentief, Kellerfenster, Gauben- und Dachfenster, Türen, Schiebetür, Garagentor):
+
+- **Anzahl Flügel nur bis 4** (Fenster, „Flügel & Öffnen“): „Klassisch“ geht bis 8. Repariert in 5.41.0: ab 4 immer einer mehr, bis 8
+  (`paneCountChoices` in `uiv2.js`, Browser-Test `79_ui_v2`).
+- Sonst fehlt nichts: was „Klassisch“ zeigt und „✨ Neu“ nicht direkt, sind die Flügel-Felder (Anzahl, Richtung, Anschlag je Flügel,
+  „Fest“). „✨ Neu“ zeigt sie bewusst als Bild des Fensters (antippen, Menü), „Fest“ über den Flügel oder die Fensterart
+  „Festverglasung“; „Löschen“ steht oben im Kopf.
+- Für die Videos selbst: die Vorbereitung (neues leeres Haus) nimmt die Häuserliste von „Klassisch“; „✨ Neu“ hat „＋ Haus“ in der
+  Leiste über dem Baum. Darum wird erst nach der Vorbereitung auf „✨ Neu“ umgeschaltet (sie ist nicht im Video).
 
 ## So entstehen die Bilder
 

@@ -211,6 +211,9 @@ export function initProps(ctx) {
     mark(body, 'general');
     roomNameFields(body, it, { t, field, snapshot: () => ctx.snapshot(), changed: () => ctx.changed(), render: () => render(),   // its name: own, or a
       setStatus: (x) => ctx.setStatus(x), areas: () => ctx.areas(), layout: () => ctx.layout() });                             // Home Assistant area (roomnameui.js)
+    if (ctx.floor()?.kind === 'roof') {                          // a room on the roof floor (the loft) is the ceiling over the storey below too, cut at the slopes (#786)
+      const p = document.createElement('p'); p.className = 'sub'; p.id = 'loftCeilingHint'; p.textContent = t('room.loftCeiling'); body.append(p);
+    }
     // the floor (#427, #448): one colour, or parquet, herringbone, tiles, stone, carpet ... with its colour, size and angle (the walls below)
     mark(body, 'floor');
     finishUi.floorFields(body, it, () => field(t('prop.color'), inp('color', it.color || '#8a7f70', (v) => (it.color = v), { id: 'roomColor' })));

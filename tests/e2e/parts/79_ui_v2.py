@@ -69,6 +69,14 @@ check("ui v2: „Drehen, Scharnier rechts“ for pane 2: saved like the old fiel
       [op_v2(), pgV.inner_text("#v2Window")])
 pgV.click("#v2PaneCount [data-n='3']"); pgV.wait_for_timeout(400)
 check("ui v2: three panes by a button", op_v2().get("panes") == 3 and pgV.locator("#v2Window [data-pane]").count() == 3, op_v2())
+# 5.41.0 (comparing both panels for the video guide, docs/ideen-5.39): the count went only up to 4, the classic field up to 8
+pgV.click("#v2PaneCount [data-n='4']"); pgV.wait_for_timeout(400)
+check("ui v2: from 4 panes the count offers one more (5)", pgV.locator("#v2PaneCount [data-n='5']").count() == 1, pgV.inner_text("#v2PaneCount"))
+for n_v2 in (5, 6, 7, 8):
+    pgV.click(f"#v2PaneCount [data-n='{n_v2}']"); pgV.wait_for_timeout(350)
+check("ui v2: … up to 8 panes, as the classic „Anzahl Flügel“, and never 9", op_v2().get("panes") == 8 and pgV.locator("#v2Window [data-pane]").count() == 8
+      and pgV.locator("#v2PaneCount [data-n='9']").count() == 0, [op_v2().get("panes"), pgV.inner_text("#v2PaneCount")])
+pgV.click("#v2PaneCount [data-n='3']"); pgV.wait_for_timeout(400)
 pgV.click("#v2OpenDir [data-dir=out]"); pgV.wait_for_timeout(400)
 check("ui v2: „nach außen“", op_v2().get("openOutward") is True and "außen" in pgV.inner_text(".v2Sec[data-sec=panes] .sum"), op_v2())
 
