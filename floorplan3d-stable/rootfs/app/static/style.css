@@ -3376,6 +3376,8 @@ body.live .v2Nops { display: none; }
 .rfHelp { padding: 6px 8px; border-radius: 10px; background: var(--field); }
 .rfHelp[hidden] { display: none; }
 .rfMore .roofPartCard.hi { border-color: #ffd45c; box-shadow: 0 0 0 2px rgba(255, 212, 92, .4); }
+/* „🗑 Dieses Dach löschen“ under the clicked further roof (#824): a full-width red button, not the small × at the top */
+.dormerCard > button.rfPartDelete { position: static; display: block; width: 100%; margin: 10px 0 4px; background: #c0392b; border-color: #c0392b; color: #fff; }
 .v2RoofHost { margin-top: 4px; }
 .roofEd .v2Tabs { gap: 0; }
 .roofEd .v2Tabs button { padding: 7px 7px 8px; font-size: 12.5px; white-space: nowrap; }

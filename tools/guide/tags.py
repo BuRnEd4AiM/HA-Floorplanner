@@ -407,9 +407,9 @@ t("dormer-pitch",
   "dormer roof")
 t("roof-gable",
   "Giebel Giebelwand Giebeldreieck Wand bis unters Dach Dachüberstand Überstand Ortgang Pultdach Vordach Überdachung "
-  "Terrassendach Carport Eingangsdach Hauseingang",
+  "Terrassendach Carport Eingangsdach Hauseingang Vordach löschen Dach entfernen weiteres Dach weg",
   "gable gable wall gable triangle wall up to the roof roof overhang overhang verge shed roof canopy porch roof "
-  "terrace roof carport entrance roof")
+  "terrace roof carport entrance roof delete canopy remove roof further roof gone")
 t("stairs",
   "Treppe einfügen Treppe hinzufügen Treppe bauen Treppenhaus gerade Treppe Wendeltreppe Spindeltreppe L-Treppe "
   "U-Treppe Wandtreppe Stufen Treppenloch Deckenöffnung nach oben nach unten",

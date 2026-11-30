@@ -73,7 +73,7 @@ QUERIES = [
     ("Dach über dem Balkon", "de", "balcony-roof"), ("covered balcony", "en", "balcony-roof"),
     ("Keller hinzufügen", "de", "floors-add"), ("neues Stockwerk", "de", "floors-add"),
     ("Parkett", "de", "finishes"), ("Wandfarbe", "de", "finishes"), ("Satteldach", "de", "roof"), ("Dachgaube", "de", "roof dormer-pitch"),
-    ("Winkelhaus Dach", "de", "roof-wing"), ("Carport", "de", "roof-gable"), ("Wandlänge messen", "de", "measure"),
+    ("Winkelhaus Dach", "de", "roof-wing"), ("Carport", "de", "roof-gable"), ("Vordach löschen", "de", "roof-gable"), ("Wandlänge messen", "de", "measure"),
     ("Dachfenster", "de", "skylight"), ("Velux", "de", "skylight"), ("Dachfenster ohne Gaube", "de", "skylight"),
     ("Balkon", "de", "balcony"), ("Balkongeländer aus Glas", "de", "balcony"), ("wie mache ich einen Balkon", "de", "balcony"),
     ("Balkon mit Stützen", "de", "balcony"), ("add a balcony", "en", "balcony"), ("glass railing", "en", "balcony"),

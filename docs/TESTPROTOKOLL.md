@@ -554,8 +554,9 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 240. 📱 TikTok-Clips neu: ohne Zoom, im Glas-Design, drei neue (nur Werkzeuge) | 2 | 0 | 3 | 0 | 240.3 bis 240.5 |
 | 241. Repariert in 5.37.4: Etagen-Kärtchen am Handy, Lampenkarte über der Raumkarte (#816, #817) | 3 | 0 | 1 | 0 | 241.4 |
 | 242. Repariert in 5.37.5: Batteriespeicher kein „Batterie wechseln“ im Haus-Check (#820) | 3 | 0 | 1 | 0 | 242.3 |
-| 243. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 243.4 bis 243.6 |
-| **Zusammen** | **1468** | **2** | **163** | **92** | |
+| 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824) | 4 | 0 | 1 | 0 | 243.5 |
+| 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
+| **Zusammen** | **1472** | **2** | **164** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3611,14 +3612,25 @@ Gemeldet von pabloesplendido (29.11.): seine Solarbank entlädt jeden Tag bis et
 | 242.3 | Im Add-on: 🩺 Haus-Check und „📋 Geräte“ → „Batterie“, wenn dein Batteriespeicher, Saugroboter oder E-Auto fast leer ist | Kein „Batterie wechseln“ dafür, kein Orange; in der Geräte-Liste steht er mit 🔋 und Prozent unten | ❓ |
 | 242.4 | Demo: Bearbeiten → „Luftfeuchte Keller“ (Batterie 8 %) → Haken „🔕 Nicht überwachen“ → Live → 🩺 Haus-Check | Die Zeile unter dem Haken sagt „Es meldet auch keine leere Batterie“; im Haus-Check steht „Luftfeuchte Keller“ nicht mehr | ✅ (2026-11-29, Claude, Demo) |
 
-## 243. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823)
+## 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824)
+Gemeldet von Mario in #786 (30.11.): sein Vordach, gebaut als weiteres Dach auf der Etage „Dach“ und tiefer gesetzt, ging mit nichts mehr weg; Entf sagte „Gelöscht“, aber es blieb stehen. Dein „wie können wir ihm am besten helfen“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 243.1 | Unit-Test `tests/roofmove.test.mjs`; Browser-Test Teil `10_roofs` (fünf neue Prüfungen, auch in „✨ Neu“) | Alles grün | ✅ (2026-11-30, Claude) |
+| 243.2 | Demo: Etage „Dach“ → „Etage verwalten“ → „+ Vordach (Pultdach vor dem Haus)“ → das Vordach anklicken → Entf | Das Vordach ist weg, unten steht „Gelöscht · ↶ Rückgängig“; ↶ holt es zurück (mit dem alten Code blieb es stehen) | ✅ (2026-11-30, Claude, Demo) |
+| 243.3 | Demo: das Vordach noch einmal anklicken → rechts unter seiner Karte „🗑 Dieses Dach löschen“ | Roter Knopf, das Vordach ist weg, das Panel geht zu; auch mit „✨ Neu“ | ✅ (2026-11-30, Claude, Demo) |
+| 243.4 | Demo: das Hauptdach anklicken → Entf | Das Dach bleibt, unten steht „Das Hauptdach gehört zur Etage „Dach“ …“ (kein „Gelöscht“) | ✅ (2026-11-30, Claude, Demo) |
+| 243.5 | Im Add-on (nach dem Update): ein weiteres Dach in deinem Haus anklicken → Entf oder „🗑 Dieses Dach löschen“ | Es ist weg, ↶ holt es zurück | ❓ |
+
+## 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823)
 Wunsch von rhiermei (30.11.): Hauptdach rote Ziegel, die Gauben ganz mit Blech verkleidet (silbern / zinkgrau), Dach, Wangen und Front; dein „schau dir das mal an“.
 
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| 243.1 | Unit-Test `tests/rooflook.test.mjs`; `tests/test_import.py`; Browser-Test Teil `117_dormer_look` (neu, mit „✨ Neu“), dazu `10_roofs`, `66_gables`, `90_looks`, `81_roof_lock` | Alles grün | ✅ (2026-11-30, Claude) |
-| 243.2 | Demo: Bearbeiten → Etage „Dach“ → aufs Dach klicken → „🎨 Farbe & Deckung“ → Haken „Gaubendächer mit eigener Farbe & Deckung“ → Zinkgrau, Deckung „Blech (Stehfalz)“, „Wangen & Front der Gauben“ → „Blech“ | Beide Gauben zinkgrau mit Blech (Dach, Wangen und Front), das Hauptdach bleibt rot | ✅ (2026-11-30, Claude, Demo) |
-| 243.3 | Demo: Reiter „Auf dem Dach“ → eine Gaube antippen → „Eigene Farbe & Deckung (nur diese Gaube)“ → Kupfer, „Wangen & Front“ → „Blech“ | Nur diese Gaube kupfern, die andere bleibt zinkgrau; ihre Zeile zeigt 🎨 | ✅ (2026-11-30, Claude, Demo) |
-| 243.4 | Demo: den Haken wieder wegnehmen | Die Gauben wieder wie das Hauptdach, etwas dunkler | ❓ |
-| 243.5 | Dasselbe in „✨ Neu“ | Dieselben Felder im Dach-Editor | ❓ |
-| 243.6 | Video „Gauben mit eigener Farbe (z. B. Blech)“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |
+| 244.1 | Unit-Test `tests/rooflook.test.mjs`; `tests/test_import.py`; Browser-Test Teil `117_dormer_look` (neu, mit „✨ Neu“), dazu `10_roofs`, `66_gables`, `90_looks`, `81_roof_lock` | Alles grün | ✅ (2026-11-30, Claude) |
+| 244.2 | Demo: Bearbeiten → Etage „Dach“ → aufs Dach klicken → „🎨 Farbe & Deckung“ → Haken „Gaubendächer mit eigener Farbe & Deckung“ → Zinkgrau, Deckung „Blech (Stehfalz)“, „Wangen & Front der Gauben“ → „Blech“ | Beide Gauben zinkgrau mit Blech (Dach, Wangen und Front), das Hauptdach bleibt rot | ✅ (2026-11-30, Claude, Demo) |
+| 244.3 | Demo: Reiter „Auf dem Dach“ → eine Gaube antippen → „Eigene Farbe & Deckung (nur diese Gaube)“ → Kupfer, „Wangen & Front“ → „Blech“ | Nur diese Gaube kupfern, die andere bleibt zinkgrau; ihre Zeile zeigt 🎨 | ✅ (2026-11-30, Claude, Demo) |
+| 244.4 | Demo: den Haken wieder wegnehmen | Die Gauben wieder wie das Hauptdach, etwas dunkler | ❓ |
+| 244.5 | Dasselbe in „✨ Neu“ | Dieselben Felder im Dach-Editor | ❓ |
+| 244.6 | Video „Gauben mit eigener Farbe (z. B. Blech)“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |

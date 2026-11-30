@@ -184,7 +184,7 @@ f("guide", "settings", "🎬 Video-Anleitung im Add-on, für ohne Internet speic
   why="das ist diese Anleitung selbst", since="4.52.0")
 f("roofwing", "edit", "L-förmiges Dach: ein weiteres Dach wie das Hauptdach, auch auf dem Kniestock", "L-shaped roof: a further roof like the main roof, on the knee wall too",
   ["roof-wing"], since="4.54.0")
-f("roofgable", "edit", "Giebelwand, Überstand am Giebel, Pultdach und Vordach", "Gable wall, overhang at the gables, shed roof and canopy",
+f("roofgable", "edit", "Giebelwand, Überstand am Giebel, Pultdach und Vordach (auch wieder löschen, #824)", "Gable wall, overhang at the gables, shed roof and canopy (deleting it again too, #824)",
   ["roof-gable"], since="4.55.0")
 f("phonerooms", "phone", "📱 Am Handy auf Start: Räume anheften, jeder Raum mit Licht an, Kachel in der Farbe des Lichts, runder Knopf mit alles an/aus und Szenen, Chips in Zeilen, 📷",
   "📱 On the phone on home: pin rooms, every room with a light on, the tile in the colour of its light, round button with all on/off and scenes, chips in lines, 📷", ["phone-rooms"], since="5.36.0")

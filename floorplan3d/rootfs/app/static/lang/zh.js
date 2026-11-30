@@ -4150,4 +4150,5 @@ export default {
   'roof.dormerHelp': '不勾选时，老虎窗屋顶采用主屋顶的颜色和屋面，稍深一些。单个老虎窗可在“屋顶上”设置自己的颜色和外饰（点按该老虎窗）。', 'dormer.own': '自己的颜色和屋面（仅此老虎窗）', 'dormer.color': '其屋顶颜色',
   'dormer.cover': '其屋面', 'dormer.cheeks': '侧面和正面', 'dormer.cheeks.all': '与所有老虎窗相同（{x}）', 'look.roof.silver': '银色', 'look.roof.copper': '铜色',
   'roof.lookDormers': '老虎窗：{x}',
+  'roof.partDelete': '删除此屋顶', 'roof.mainNoDelete': '主屋顶属于“屋顶”楼层：只能随楼层一起删除（管理楼层 → 删除楼层）。Del 键可删除其他屋顶和雨棚。',
 };

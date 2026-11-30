@@ -2758,4 +2758,6 @@ export default {
   'dormer.own': 'Couleur et couverture propres (cette lucarne seulement)', 'dormer.color': 'Couleur de son toit', 'dormer.cover': 'Couverture de son toit',
   'dormer.cheeks': 'Joues et façade', 'dormer.cheeks.all': 'Comme toutes les lucarnes ({x})', 'look.roof.silver': 'Argent', 'look.roof.copper': 'Cuivre',
   'roof.lookDormers': 'Lucarnes : {x}',
+  'roof.partDelete': 'Supprimer ce toit',
+  'roof.mainNoDelete': 'Le toit principal appartient à l’étage « Toit » : il ne disparaît qu’avec l’étage (Gérer l’étage → Supprimer l’étage). Suppr efface les autres toits et auvents.',
 };

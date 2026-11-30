@@ -2721,4 +2721,6 @@ export default {
   'dormer.own': 'Colore e copertura propri (solo questo abbaino)', 'dormer.color': 'Colore del suo tetto', 'dormer.cover': 'Copertura del suo tetto',
   'dormer.cheeks': 'Fianchi e fronte', 'dormer.cheeks.all': 'Come tutti gli abbaini ({x})', 'look.roof.silver': 'Argento', 'look.roof.copper': 'Rame',
   'roof.lookDormers': 'Abbaini: {x}',
+  'roof.partDelete': 'Elimina questo tetto',
+  'roof.mainNoDelete': 'Il tetto principale appartiene al piano «Tetto»: sparisce solo con il piano (Gestisci piano → Elimina piano). Canc elimina gli altri tetti e le pensiline.',
 };

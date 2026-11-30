@@ -8,6 +8,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Changed
 - **The dormers' walls really like the facade**: their front and cheeks were always one light beige; now they take the colour of the walls outside (⚙ → Haus außen: lighter with anthracite windows) and the facade's finish (plaster, wood, slate …), as the gable walls do.
+## [5.37.6] - 2026-11-30
+### Fixed
+- **A further roof (e.g. a canopy) could not be deleted** (#824, Mario in #786: he built a canopy as a further roof on the floor „Dach“ and moved it down, „kann ich nicht mehr löschen, egal was ich mache“): Entf and the tool „Löschen“ said „Gelöscht · ↶ Rückgängig“, but the roof stayed; only the small „×“ at the top of its card in „Mehr Dächer“ took it away. Now Entf, the tool „Löschen“ (in 3D and in the 2D plan) and „Alle löschen“ (several selected) delete a further roof or canopy, and ↶ brings it back. The clicked roof has a red button „🗑 Dieses Dach löschen“ under its card, in the classic panel and in „✨ Neu“. Entf on the main roof deletes nothing and says why: it goes only with the floor („Etage verwalten“ → „Etage löschen“).
 
 ## [5.37.5] - 2026-11-29
 ### Fixed

@@ -176,8 +176,54 @@ check("L-shaped roof (#621): the main roof over a part of the house, '+ Further 
 check("L-shaped roof (#621): 'like the main roof' sits on the same knee wall (on top of the house it is higher); the storey's walls are cut at both roofs",
       abs(lsh["same"]["wing"] - lsh["same"]["main"]) < 0.01 and lsh["same"]["cut"] == 4 and lsh["top"]["wing"] > lsh["top"]["main"] + 0.5 and lsh["none"]["cut"] == 2
       and not [e for e in sol_errs[lsh_from:] if "Shader" in e or "WebGL" in e], (lsh, sol_errs[lsh_from:][:3]))
+# --- deleting a further roof (#824, Mario: a canopy built as a further roof „kann ich nicht mehr löschen“): Entf, the tool „Löschen“ and
+# „🗑 Dieses Dach löschen“ take it off, with undo; Entf on the main roof says why not instead of a false „Gelöscht“
+pgSol.evaluate("() => { const fp = window.__fp, ri = fp.layout.floors.length - 1; fp.switchFloor(ri - 1); fp.switchFloor(ri); document.querySelector('#floorPanel').open = true; }")
+pgSol.wait_for_timeout(400)
+pgSol.click("#addCanopy"); pgSol.wait_for_timeout(400)
+cpid = pgSol.evaluate("window.__fp.layout.floors.at(-1).roof.parts.at(-1).id")
+parts_now = lambda: pgSol.evaluate("(window.__fp.layout.floors.at(-1).roof.parts || []).map((p) => p.id)")
+def sel_roof(rid):
+    pgSol.evaluate(f"window.__fp.select('roof', {json.dumps(rid)})"); pgSol.evaluate("document.activeElement?.blur()"); pgSol.wait_for_timeout(400)
+sel_roof(cpid); pgSol.keyboard.press("Delete"); pgSol.wait_for_timeout(400)
+gone_key, toast = parts_now(), pgSol.evaluate("!document.querySelector('#undoToast')?.hidden")
+pgSol.keyboard.press("Control+z"); pgSol.wait_for_timeout(400)
+check("#824: Entf deletes the selected canopy (a further roof), the note „Gelöscht“ comes, undo brings it back",
+      cpid not in gone_key and toast and cpid in parts_now(), (cpid, gone_key, toast, parts_now()))
+sel_roof(cpid)
+pgSol.wait_for_selector("#roofPartDelete", timeout=5000)
+btn_txt = pgSol.inner_text("#roofPartDelete")
+pgSol.click("#roofPartDelete"); pgSol.wait_for_timeout(400)
+check("#824: the clicked further roof has „🗑 Dieses Dach löschen“ (classic panel); it deletes it and the panel closes",
+      btn_txt.startswith("🗑") and cpid not in parts_now() and pgSol.evaluate("document.querySelector('#props').hidden"), (btn_txt, parts_now()))
+pgSol.keyboard.press("Control+z"); pgSol.wait_for_timeout(400)
+pgSol.keyboard.press("Escape"); pgSol.click("#view2d"); pgSol.wait_for_timeout(400)
+pgSol.evaluate("window.__fp.plan().fit()"); pgSol.wait_for_timeout(300)
+cb = pgSol.evaluate("window.__fp.layout.floors.at(-1).roof.parts.at(-1).box")
+pgSol.click("#tools [data-tool=erase]")
+pgSol.mouse.click(*pgSol.evaluate(f"window.__fp.plan().toClient({(cb['x0'] + cb['x1']) / 2}, {(cb['z0'] + cb['z1']) / 2})")); pgSol.wait_for_timeout(400)
+check("#824: the tool „Löschen“ deletes a further roof in the 2D plan", cpid not in parts_now(), (cb, parts_now()))
+pgSol.click("#tools [data-tool=select]")
+main_id = pgSol.evaluate("window.__fp.layout.floors.at(-1).id + ':roof'")
+pgSol.evaluate("document.querySelector('#undoToast').hidden = true")
+sel_roof(main_id); pgSol.keyboard.press("Delete"); pgSol.wait_for_timeout(400)
+main_msg = pgSol.inner_text("#status")
+check("#824: Entf on the main roof deletes nothing and says it goes with the floor (no false „Gelöscht“)",
+      pgSol.evaluate("!!window.__fp.layout.floors.at(-1).roof") and ("Hauptdach" in main_msg or "main roof" in main_msg) and pgSol.evaluate("document.querySelector('#undoToast').hidden"),
+      (main_msg, pgSol.evaluate("document.querySelector('#undoToast').hidden")))
+pgSol.click("#view3d"); pgSol.wait_for_timeout(300)
 pgSol.evaluate("() => { const r = window.__fp.layout.floors.at(-1).roof; delete r.knee; delete r.dormers; window.__fp.rebuild(); }")
-pgSol.wait_for_timeout(2500)                                  # the autosave has run: put the layout back as it was for the next tests
+pgSol.wait_for_timeout(2500)                                  # the autosave has run
+# „✨ Neu“ (the owner 2026-11-10: „vergiss nicht die Ansicht in der v2“): the clicked further roof has the same button there
+pgSol.goto(BASE + "?debug=1&mode=edit&ui=2"); pgSol.wait_for_function("window.__fp && window.__fp.ready()", timeout=60000); pgSol.wait_for_timeout(800)
+pgSol.evaluate("() => { const fp = window.__fp; fp.switchFloor(fp.layout.floors.length - 1); document.querySelector('#floorPanel').open = true; document.querySelector('#addCanopy').click(); }"); pgSol.wait_for_timeout(400)
+cpid2 = pgSol.evaluate("window.__fp.layout.floors.at(-1).roof.parts.at(-1).id")
+sel_roof(cpid2)
+v2_btn = pgSol.locator("#props #roofPartDelete").count() == 1 and pgSol.evaluate("document.body.classList.contains('uiV2')")
+if pgSol.locator("#roofPartDelete").count(): pgSol.click("#roofPartDelete"); pgSol.wait_for_timeout(400)
+check("#824 / ✨ Neu: the clicked further roof has „🗑 Dieses Dach löschen“ in the new panel too, and it deletes it", v2_btn and cpid2 not in parts_now(), (v2_btn, parts_now()))
+pgSol.evaluate("localStorage.removeItem('fp.ui'); localStorage.removeItem('fp.ui.open')")   # the next parts get the classic panel
+pgSol.wait_for_timeout(2000)                                  # put the layout back as it was for the next tests
 pgSol.evaluate("(l) => fetch('api/layout', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(l)})", sol_saved); pgSol.wait_for_timeout(400)
 pgSol.close()
 # --- several things at once: Shift + click, Delete removes them all in one undo step (#211)

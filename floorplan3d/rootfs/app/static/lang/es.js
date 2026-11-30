@@ -2732,4 +2732,6 @@ export default {
   'dormer.own': 'Color y cubierta propios (solo esta buhardilla)', 'dormer.color': 'Color de su tejado', 'dormer.cover': 'Cubierta de su tejado',
   'dormer.cheeks': 'Laterales y frente', 'dormer.cheeks.all': 'Como todas las buhardillas ({x})', 'look.roof.silver': 'Plata', 'look.roof.copper': 'Cobre',
   'roof.lookDormers': 'Buhardillas: {x}',
+  'roof.partDelete': 'Eliminar este tejado',
+  'roof.mainNoDelete': 'El tejado principal pertenece a la planta «Tejado»: solo se va con la planta (Gestionar planta → Eliminar planta). Supr borra los demás tejados y marquesinas.',
 };

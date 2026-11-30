@@ -2724,4 +2724,6 @@ export default {
   'fs.place.text1': 'Home Assistant conoce 1 dispositivo en tus áreas. El complemento lo pone en su habitación; luego lo mueves al sitio correcto.',
   'fs.placed1': '1 dispositivo colocado', 'fs.place.all1': 'Colocarlo automáticamente',
   'nw.noBattery': 'Tampoco avisa de una batería vacía («cambiar la batería»).',
+  'roof.partDelete': 'Eliminar este tejado',
+  'roof.mainNoDelete': 'El tejado principal pertenece a la planta «Tejado»: solo se va con la planta (Gestionar planta → Eliminar planta). Supr borra los demás tejados y marquesinas.',
 };

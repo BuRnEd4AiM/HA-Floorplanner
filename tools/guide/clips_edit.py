@@ -1362,9 +1362,9 @@ def gable_house(r):
 
 @clip("roof-gable", "edit",
       {"de": "Giebelwand, Pultdach und Vordach", "en": "Gable wall, shed roof and canopy"},
-      {"de": "Unter dem Giebel geht die Wand bis unters Dach; „Überstand am Giebel“ sagt, wie weit das Dach dort übersteht. „＋ Vordach“ setzt ein Pultdach vor das Haus, und auch das ganze Dach kann ein Pultdach sein, mit seiner hohen Seite.",
-       "en": "Under the gable the wall goes on up to the roof; “Overhang at the gables” says how far the roof sticks out there. “+ Canopy” puts a shed roof in front of the house, and the whole roof can be a shed roof too, with its high side."},
-      "Giebel Giebelwand Ortgang Überstand Pultdach Vordach Terrassendach Überdachung schräges Flachdach Anbau gable gable wall verge overhang shed roof lean-to canopy porch roof terrace roof one slope annex",
+      {"de": "Unter dem Giebel geht die Wand bis unters Dach; „Überstand am Giebel“ sagt, wie weit das Dach dort übersteht. „＋ Vordach“ setzt ein Pultdach vor das Haus (wieder weg: anklicken und Entf oder „🗑 Dieses Dach löschen“), und auch das ganze Dach kann ein Pultdach sein, mit seiner hohen Seite.",
+       "en": "Under the gable the wall goes on up to the roof; “Overhang at the gables” says how far the roof sticks out there. “+ Canopy” puts a shed roof in front of the house (gone again: click it and press Del or “🗑 Delete this roof”), and the whole roof can be a shed roof too, with its high side."},
+      "Giebel Giebelwand Ortgang Überstand Pultdach Vordach Terrassendach Überdachung schräges Flachdach Anbau Dach löschen gable gable wall verge overhang shed roof lean-to canopy porch roof terrace roof one slope annex delete roof",
       query="mode=edit", prep=gable_house)
 def _(r):
     r.say("Die Giebelwand: die Wand geht bis unters Dach, in der Farbe der Wände.", "The gable wall: the wall goes on up to the roof, in the colour of the walls.")
@@ -1384,6 +1384,12 @@ def _(r):
     r.loc(".roofPartCard .roofPartDy").scroll_into_view_if_needed()
     r.move(".roofPartCard .roofPartDy")
     r.wait(2200)
+    r.say("Wieder weg: das Vordach anklicken, dann Entf oder „🗑 Dieses Dach löschen“.", "Gone again: click the canopy, then Del or “🗑 Delete this roof”.")
+    r.pg.evaluate("() => window.__fp.select('roof', window.__fp.layout.floors.at(-1).roof.parts.at(-1).id)")   # #824
+    r.wait(1200)
+    r.loc("#roofPartDelete").scroll_into_view_if_needed()
+    r.click("#roofPartDelete")
+    r.wait(1800)
     r.say("Auch das ganze Dach kann ein Pultdach sein: „Dachform“ → „Pultdach“.", "The whole roof can be a shed roof too: “Roof shape” → “Shed roof”.")
     r.loc("#roofType").scroll_into_view_if_needed()
     r.click("#roofType")

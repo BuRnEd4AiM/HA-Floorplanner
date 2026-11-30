@@ -2672,4 +2672,6 @@ export default {
   'dormer.own': 'Własny kolor i pokrycie (tylko ta lukarna)', 'dormer.color': 'Kolor jej dachu', 'dormer.cover': 'Pokrycie jej dachu',
   'dormer.cheeks': 'Boki i front', 'dormer.cheeks.all': 'Jak wszystkie lukarny ({x})', 'look.roof.silver': 'Srebrny', 'look.roof.copper': 'Miedziany',
   'roof.lookDormers': 'Lukarny: {x}',
+  'roof.partDelete': 'Usuń ten dach',
+  'roof.mainNoDelete': 'Dach główny należy do piętra „Dach”: znika tylko razem z piętrem (Zarządzaj piętrami → Usuń piętro). Del usuwa inne dachy i daszki.',
 };

@@ -1637,6 +1637,8 @@ const DICT = {
     'dormer.own': 'Eigene Farbe & Deckung (nur diese Gaube)', 'dormer.color': 'Farbe des Gaubendachs', 'dormer.cover': 'Deckung des Gaubendachs',
     'dormer.cheeks': 'Wangen & Front', 'dormer.cheeks.all': 'Wie alle Gauben ({x})', 'look.roof.silver': 'Silber', 'look.roof.copper': 'Kupfer',
     'roof.lookDormers': 'Gauben: {x}',
+    'roof.partDelete': 'Dieses Dach löschen',
+    'roof.mainNoDelete': 'Das Hauptdach gehört zur Etage „Dach“: Es geht nur mit der Etage weg (Etage verwalten → Etage löschen). Weitere Dächer und Vordächer löscht Entf.',
   },
   en: {
     'prop.barCeiling': 'From the ceiling', 'prop.barCeilingHint': 'Hangs from the ceiling over the counter (made for a 2.6 m high room) and follows its shape, straight or round the corner. Its light can get a light of its own below under “Link the LEDs one by one” as “Ceiling part”.', 'var.none': 'Nothing', 'var.rack': 'Glass rack with hanging glasses', 'var.canopy': 'Ceiling panel with LED', 'var.pendants': 'Pendant lamps', 'led.ceiling': 'Ceiling part',
@@ -3215,6 +3217,8 @@ const DICT = {
     'dormer.own': 'Own colour & cover (this dormer only)', 'dormer.color': 'Colour of its roof', 'dormer.cover': 'Cover of its roof',
     'dormer.cheeks': 'Cheeks & front', 'dormer.cheeks.all': 'Like all dormers ({x})', 'look.roof.silver': 'Silver', 'look.roof.copper': 'Copper',
     'roof.lookDormers': 'Dormers: {x}',
+    'roof.partDelete': 'Delete this roof',
+    'roof.mainNoDelete': 'The main roof belongs to the floor “Roof”: it only goes with the floor (Manage floor → Delete floor). Del deletes further roofs and canopies.',
   },
 };
 

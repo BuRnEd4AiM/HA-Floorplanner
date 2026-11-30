@@ -3,6 +3,7 @@
  * tests/edititems.test.mjs); initEditItems applies them to the open floor and listens to the keyboard. */
 import { clampOpeningPos, openingOverlaps } from './walls.js';
 import { openingWalls, isDormerWall } from './dormerwin.js';
+import { removeRoof } from './roofmove.js';
 
 const LISTS = { wall: 'walls', room: 'rooms', device: 'devices', stair: 'stairs', block: 'blocks', hole: 'holes' };
 export const TOOL_KEYS = { v: 'select', w: 'wall', b: 'block', t: 'stairs', r: 'room', o: 'opening', d: 'device', m: 'measure' };
@@ -83,6 +84,15 @@ export function initEditItems(ctx) {
     }
     if (kind === 'yard' || kind === 'plot') {                 // the plot and its areas (#538, plotui.js) belong to the whole house
       if (ctx.yard?.remove(kind, id)) { if (ctx.selection()?.id === id) ctx.setSelection(null); if (!batch) ctx.changed(); ctx.deleted?.(); }
+      return;
+    }
+    if (kind === 'roof') {                                    // a further roof of the open roof floor (#824; before, „Gelöscht“ came and it stayed)
+      const done = removeRoof(ctx.floor(), id);
+      if (done === 'main') { ctx.setStatus(ctx.t('roof.mainNoDelete')); return; }   // the main roof belongs to the floor „Dach“
+      if (!done) return;
+      if (ctx.selection()?.id === id) ctx.setSelection(null);
+      if (!batch) ctx.changed();
+      ctx.deleted?.();
       return;
     }
     const f = ctx.floor();

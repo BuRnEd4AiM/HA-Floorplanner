@@ -2688,4 +2688,6 @@ export default {
   'dormer.own': 'Eigen kleur en dakbedekking (alleen deze dakkapel)', 'dormer.color': 'Kleur van het dak', 'dormer.cover': 'Dakbedekking',
   'dormer.cheeks': 'Wangen en voorkant', 'dormer.cheeks.all': 'Zoals alle dakkapellen ({x})', 'look.roof.silver': 'Zilver', 'look.roof.copper': 'Koper',
   'roof.lookDormers': 'Dakkapellen: {x}',
+  'roof.partDelete': 'Dit dak verwijderen',
+  'roof.mainNoDelete': 'Het hoofddak hoort bij de verdieping „Dak”: het verdwijnt alleen met de verdieping (Verdieping beheren → Verdieping verwijderen). Del verwijdert andere daken en luifels.',
 };

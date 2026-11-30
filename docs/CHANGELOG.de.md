@@ -8,6 +8,9 @@ Die deutsche Fassung von [CHANGELOG.md](../CHANGELOG.md), für den Zeitstrahl (`
 
 ### Verbessert
 - **Die Wände der Gauben wirklich wie die Fassade**: ihre Front und die Wangen waren immer ein helles Beige; jetzt nehmen sie die Farbe der Außenwände (⚙ → Haus außen: heller bei anthrazit Fenstern) und die Verkleidung der Fassade (Putz, Holz, Schiefer …), wie die Giebelwände.
+## [5.37.6] - 2026-11-30
+### Repariert
+- **Ein weiteres Dach (z. B. ein Vordach) ließ sich nicht löschen** (#824, Mario in #786: er hat ein Vordach als weiteres Dach auf der Etage „Dach“ gebaut und tiefer gesetzt, „kann ich nicht mehr löschen, egal was ich mache“): Entf und das Werkzeug „Löschen“ meldeten „Gelöscht · ↶ Rückgängig“, aber das Dach blieb; nur das kleine „×“ oben an seiner Karte in „Mehr Dächer“ nahm es weg. Jetzt löschen Entf, das Werkzeug „Löschen“ (in 3D und im 2D-Plan) und „Alle löschen“ (mehrere ausgewählt) ein weiteres Dach oder Vordach, und ↶ holt es zurück. Das angeklickte Dach hat unter seiner Karte einen roten Knopf „🗑 Dieses Dach löschen“, im klassischen Panel und in „✨ Neu“. Entf auf dem Hauptdach löscht nichts und sagt, warum: es geht nur mit der Etage weg („Etage verwalten“ → „Etage löschen“).
 
 ## [5.37.5] - 2026-11-29
 ### Repariert
