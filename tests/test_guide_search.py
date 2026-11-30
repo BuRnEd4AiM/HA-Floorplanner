@@ -27,6 +27,8 @@ QUERIES = [
     ("Bildschirm anlassen", "de", "tablet-saver"), ("how dark at night", "en", "tablet-saver"),
     ("Dachfarbe ändern", "de", "house-looks"), ("dunkelgraue Ziegel", "de", "house-looks"), ("Treppe mit Parkett", "de", "house-looks"),
     ("weiße Türen", "de", "house-looks"), ("roof colour", "en", "house-looks"), ("door frame colour", "en", "house-looks"),
+    ("Gaube mit Blech verkleiden", "de", "dormer-looks"), ("Gaubenwangen", "de", "dormer-looks"), ("Gaube andere Farbe als das Dach", "de", "dormer-looks"),
+    ("dormer cheeks sheet metal", "en", "dormer-looks"), ("zinc dormer", "en", "dormer-looks"),
     ("Etagen umsortieren", "de", "ui-v2-house"), ("reorder floors", "en", "ui-v2-house"), ("alle Fenster gleich einstellen", "de", "ui-v2-tools"),
     ("copy settings to other windows", "en", "ui-v2-tools"), ("wo ist die Einstellung", "de", "ui-v2-tools"),
     ("neue Oberfläche einschalten", "de", "ui-v2"), ("Leiste einklappen", "de", "ui-v2"), ("zurück zur alten Ansicht", "de", "ui-v2"), ("new interface", "en", "ui-v2"),

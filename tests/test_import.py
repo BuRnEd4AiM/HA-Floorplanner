@@ -1313,3 +1313,35 @@ def test_stair_own_height_and_spiral_walkway_survive_import_and_match_stairs_js(
     assert a["h"] == 3.46 and a["exit"] == 1.2
     assert "h" not in b and "exit" not in b and "exit" not in c
     assert any(".h" in str(w) for w in rep.warnings) and any(".exit" in str(w) for w in rep.warnings)
+
+
+def test_dormers_on_their_own_823():
+    """5.38.0 (#823, rhiermei): red tiles on the house, the dormers clad in zinc grey sheet metal: the roof's look for all dormers, one
+    dormer's own look and cheeks (the example of the issue); kept by the export; anything else left out with a warning"""
+    prop = roof_house([{"side": "a", "pos": 0.3, "look": {"color": "#A9AEB3", "cover": "metal"}, "cheeks": "metal"},
+                       {"side": "b", "pos": 0.6, "cheeks": "facade"},
+                       {"side": "b", "pos": 0.2, "look": {"color": "blue", "cover": "straw"}, "cheeks": "glass", "cheekColor": "#123456"}])
+    prop["building"]["roof"].update({"cover": "tiles", "dormerLook": {"color": "#9aa1a8", "cover": "metal"}, "dormerCheeks": "metal", "dormerCheekColor": "#C2C7CC"})
+    layout, _, rep, _ = importer.build_layout(prop)
+    roof = roof_of(layout)
+    assert roof["dormerLook"] == {"color": "#9aa1a8", "cover": "metal"} and roof["dormerCheeks"] == "metal" and roof["dormerCheekColor"] == "#c2c7cc"
+    d = roof["dormers"]
+    assert d[0]["look"] == {"color": "#a9aeb3", "cover": "metal"} and d[0]["cheeks"] == "metal" and "cheekColor" not in d[0]
+    assert d[1]["cheeks"] == "facade" and "look" not in d[1]
+    assert d[2]["look"] == {} and "cheeks" not in d[2] and "cheekColor" not in d[2]
+    paths = {w["path"].split(".")[-1] for w in rep.warnings}
+    assert {"color", "cover", "cheeks", "cheekColor"} <= paths and not rep.errors
+    again = importer.build_layout(importer.layout_to_property(layout, "x"))[0]
+    r2 = roof_of(again)
+    assert r2["dormerLook"] == roof["dormerLook"] and r2["dormerCheeks"] == "metal" and r2["dormers"][0]["look"] == d[0]["look"] and r2["dormers"][1]["cheeks"] == "facade"
+    _, _, rep2, _ = importer.build_layout({**prop, "building": {**prop["building"], "roof": {"type": "gable", "dormerCheeks": "facade", "dormerCheekColor": "#ffffff", "dormerLook": "zinc"}}})
+    r3 = roof_of(importer.build_layout({**prop, "building": {**prop["building"], "roof": {"type": "gable", "dormerCheeks": "facade"}}})[0])
+    assert "dormerCheeks" not in r3, "like the facade is how they are anyway"
+    assert {w["path"].split(".")[-1] for w in rep2.warnings} >= {"dormerCheekColor", "dormerLook"}
+
+
+def test_schema_describes_dormer_looks():
+    schema = json.loads((APP / "property.schema.json").read_text(encoding="utf-8"))
+    roof = schema["$defs"]["roof"]["properties"]
+    assert {"dormerLook", "dormerCheeks", "dormerCheekColor"} <= set(roof)
+    assert {"look", "cheeks", "cheekColor"} <= set(roof["dormers"]["items"]["properties"])
