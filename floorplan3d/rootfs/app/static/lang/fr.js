@@ -2751,4 +2751,6 @@ export default {
   'fs.place.text1': 'Home Assistant connaît 1 appareil dans tes zones. Le module le place dans sa pièce – tu le déplaces ensuite au bon endroit.',
   'fs.placed1': '1 appareil placé', 'fs.place.all1': 'Le placer automatiquement',
   'nw.noBattery': 'Il ne signale pas non plus de pile vide (« changer la pile »).',
+  'roof.partDelete': 'Supprimer ce toit',
+  'roof.mainNoDelete': 'Le toit principal appartient à l’étage « Toit » : il ne disparaît qu’avec l’étage (Gérer l’étage → Supprimer l’étage). Suppr efface les autres toits et auvents.',
 };

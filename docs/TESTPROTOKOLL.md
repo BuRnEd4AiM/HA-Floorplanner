@@ -554,7 +554,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 240. 📱 TikTok-Clips neu: ohne Zoom, im Glas-Design, drei neue (nur Werkzeuge) | 2 | 0 | 3 | 0 | 240.3 bis 240.5 |
 | 241. Repariert in 5.37.4: Etagen-Kärtchen am Handy, Lampenkarte über der Raumkarte (#816, #817) | 3 | 0 | 1 | 0 | 241.4 |
 | 242. Repariert in 5.37.5: Batteriespeicher kein „Batterie wechseln“ im Haus-Check (#820) | 3 | 0 | 1 | 0 | 242.3 |
-| **Zusammen** | **1465** | **2** | **160** | **92** | |
+| 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824) | 4 | 0 | 1 | 0 | 243.5 |
+| **Zusammen** | **1469** | **2** | **161** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3609,3 +3610,14 @@ Gemeldet von pabloesplendido (29.11.): seine Solarbank entlädt jeden Tag bis et
 | 242.2 | Demo mit „Hausbatterie“ auf 9 % (nur zum Prüfen eingestellt): 🩺 Haus-Check | „Dringend“: nur „Luftfeuchte Keller“ und „Fenster Küche“, nicht mehr „Hausbatterie · Batterie wechseln“ (mit dem alten Code stand sie da) | ✅ (2026-11-29, Claude, Demo) |
 | 242.3 | Im Add-on: 🩺 Haus-Check und „📋 Geräte“ → „Batterie“, wenn dein Batteriespeicher, Saugroboter oder E-Auto fast leer ist | Kein „Batterie wechseln“ dafür, kein Orange; in der Geräte-Liste steht er mit 🔋 und Prozent unten | ❓ |
 | 242.4 | Demo: Bearbeiten → „Luftfeuchte Keller“ (Batterie 8 %) → Haken „🔕 Nicht überwachen“ → Live → 🩺 Haus-Check | Die Zeile unter dem Haken sagt „Es meldet auch keine leere Batterie“; im Haus-Check steht „Luftfeuchte Keller“ nicht mehr | ✅ (2026-11-29, Claude, Demo) |
+
+## 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824)
+Gemeldet von Mario in #786 (30.11.): sein Vordach, gebaut als weiteres Dach auf der Etage „Dach“ und tiefer gesetzt, ging mit nichts mehr weg; Entf sagte „Gelöscht“, aber es blieb stehen. Dein „wie können wir ihm am besten helfen“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 243.1 | Unit-Test `tests/roofmove.test.mjs`; Browser-Test Teil `10_roofs` (fünf neue Prüfungen, auch in „✨ Neu“) | Alles grün | ✅ (2026-11-30, Claude) |
+| 243.2 | Demo: Etage „Dach“ → „Etage verwalten“ → „+ Vordach (Pultdach vor dem Haus)“ → das Vordach anklicken → Entf | Das Vordach ist weg, unten steht „Gelöscht · ↶ Rückgängig“; ↶ holt es zurück (mit dem alten Code blieb es stehen) | ✅ (2026-11-30, Claude, Demo) |
+| 243.3 | Demo: das Vordach noch einmal anklicken → rechts unter seiner Karte „🗑 Dieses Dach löschen“ | Roter Knopf, das Vordach ist weg, das Panel geht zu; auch mit „✨ Neu“ | ✅ (2026-11-30, Claude, Demo) |
+| 243.4 | Demo: das Hauptdach anklicken → Entf | Das Dach bleibt, unten steht „Das Hauptdach gehört zur Etage „Dach“ …“ (kein „Gelöscht“) | ✅ (2026-11-30, Claude, Demo) |
+| 243.5 | Im Add-on (nach dem Update): ein weiteres Dach in deinem Haus anklicken → Entf oder „🗑 Dieses Dach löschen“ | Es ist weg, ↶ holt es zurück | ❓ |

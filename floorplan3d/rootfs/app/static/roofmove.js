@@ -49,6 +49,17 @@ export function roofBoxFor(f, id, autoBox) {
   return p && okBox(p.box) ? p.box : null;
 }
 
+/** take roof `id` off roof floor f (#824: Entf, the tool „Löschen“, „🗑 Dieses Dach löschen“): a further roof goes; the main roof stays,
+ *  it belongs to the floor „Dach“ ('main'). true when removed, false when there is no such roof */
+export function removeRoof(f, id) {
+  if (f?.kind !== 'roof') return false;
+  if (id === mainRoofId(f)) return 'main';
+  const parts = f.roof?.parts || [], i = parts.findIndex((q, k) => (q.id || `part${k}`) === id);
+  if (i < 0) return false;
+  parts.splice(i, 1);
+  return true;
+}
+
 /** the roof whose eaves can get steps (#342): the main roof of floor f, with its base box bb (the one it is drawn with); null for the others */
 export const stepTarget = (f, id, bb) => (f?.kind === 'roof' && id === mainRoofId(f) && okBox(bb) ? { bb, r: (f.roof ||= {}) } : null);
 

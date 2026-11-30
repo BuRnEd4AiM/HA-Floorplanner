@@ -2714,4 +2714,6 @@ export default {
   'fs.place.text1': 'Home Assistant conosce 1 dispositivo nelle tue aree. L’add-on lo mette nella sua stanza; poi lo sposti nel punto giusto.',
   'fs.placed1': '1 dispositivo posizionato', 'fs.place.all1': 'Posizionalo automaticamente',
   'nw.noBattery': 'Non segnala nemmeno una batteria scarica («cambia la batteria»).',
+  'roof.partDelete': 'Elimina questo tetto',
+  'roof.mainNoDelete': 'Il tetto principale appartiene al piano «Tetto»: sparisce solo con il piano (Gestisci piano → Elimina piano). Canc elimina gli altri tetti e le pensiline.',
 };

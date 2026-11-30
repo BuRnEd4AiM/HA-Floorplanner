@@ -51,7 +51,8 @@ export function dormerIcon(kind, w = 90) {
 }
 
 /** ctx: t, layout(), floorIdx(), roofBox(i), roofInto(box, f, r) (floorpanel.js), fields ({ inp, lenInput }), snapshot(), changed() (build,
- *  save), preview() (build only, while dragging), settings(), saveSettings(), uid(), fmtLen(m), select(sel), houseName(), setStatus(txt) */
+ *  save), preview() (build only, while dragging), settings(), saveSettings(), uid(), fmtLen(m), select(sel), houseName(), setStatus(txt),
+ *  deleteRoof(id) (a further roof, like Entf: undo step, „Gelöscht · Rückgängig“, #824) */
 export function initRoofEdit(ctx) {
   const { t } = ctx;
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -483,7 +484,11 @@ export function initRoofEdit(ctx) {
     if (open?.kind === 'part') {                                       // a further roof was clicked: its card
       const r = ctx.layout().floors[cur.opts.fi ?? ctx.floorIdx()]?.roof, i = (r?.parts || []).findIndex((p, k) => (p.id || `part${k}`) === open.id);
       const card = box.querySelectorAll('.roofPartCard')[i];
-      if (card) { card.classList.add('hi'); queueMicrotask(() => card.scrollIntoView({ block: 'nearest' })); }
+      if (card) {
+        card.classList.add('hi'); queueMicrotask(() => card.scrollIntoView({ block: 'nearest' }));
+        const id = open.id, del = btn('rfPartDelete', `🗑 ${t('roof.partDelete')}`, () => ctx.deleteRoof?.(id));   // as clear as „Löschen“ elsewhere (#824)
+        del.id = 'roofPartDelete'; card.append(del);
+      }
     }
   }
 

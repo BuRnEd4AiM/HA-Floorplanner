@@ -93,3 +93,14 @@ test('a shed roof (#628) says which edge of it is high (the plan draws it solid)
   f.roof.type = 'shed'; f.roof.high = 'z1';
   assert.equal(R.roofRects(f, auto)[0].high, 'z1');
 });
+test('deleting a roof (#824): a further roof goes, the main roof stays („main“), an unknown one or another floor: false', () => {
+  const f = roofFloor();
+  assert.equal(R.removeRoof(f, 'dach:roof'), 'main');
+  assert.equal(R.removeRoof(f, 'rp1'), true);
+  assert.deepEqual(f.roof.parts.map((p) => p.id), ['rp2']);
+  assert.equal(R.removeRoof(f, 'rp1'), false);
+  assert.equal(R.removeRoof({ id: 'eg', kind: 'floor' }, 'rp2'), false);
+  const old = { id: 'd', kind: 'roof', roof: { parts: [{ box: { x0: 0, x1: 1, z0: 0, z1: 1 } }] } };   // an old further roof without an id
+  assert.equal(R.removeRoof(old, 'part0'), true);
+  assert.deepEqual(old.roof.parts, []);
+});

@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](../CHANGELOG.md), für den Zeitstrahl (`tools/make_timeline.py`). Jede neue Version kommt in beide Dateien, mit denselben Abschnitten und denselben Punkten (Neu = Added, Verbessert = Changed, Repariert = Fixed, Entfernt = Removed); `tests/test_make_timeline.py` prüft das.
 
+## [5.37.6] - 2026-11-30
+### Repariert
+- **Ein weiteres Dach (z. B. ein Vordach) ließ sich nicht löschen** (#824, Mario in #786: er hat ein Vordach als weiteres Dach auf der Etage „Dach“ gebaut und tiefer gesetzt, „kann ich nicht mehr löschen, egal was ich mache“): Entf und das Werkzeug „Löschen“ meldeten „Gelöscht · ↶ Rückgängig“, aber das Dach blieb; nur das kleine „×“ oben an seiner Karte in „Mehr Dächer“ nahm es weg. Jetzt löschen Entf, das Werkzeug „Löschen“ (in 3D und im 2D-Plan) und „Alle löschen“ (mehrere ausgewählt) ein weiteres Dach oder Vordach, und ↶ holt es zurück. Das angeklickte Dach hat unter seiner Karte einen roten Knopf „🗑 Dieses Dach löschen“, im klassischen Panel und in „✨ Neu“. Entf auf dem Hauptdach löscht nichts und sagt, warum: es geht nur mit der Etage weg („Etage verwalten“ → „Etage löschen“).
+
 ## [5.37.5] - 2026-11-29
 ### Repariert
 - **🩺 Haus-Check: ein Batteriespeicher hieß „Batterie wechseln“** (#820, pabloesplendido: „bei einem Solar-Heimspeicher ist Entladen bis etwa 10 % ganz normaler Alltag, darum steht er dauernd als dringende ‚Batterie wechseln'-Warnung da“): jede Batterie mit 20 % oder weniger galt als leer, auch eine, die sich selbst wieder lädt. Jetzt ist ein Akku an einem „Batteriespeicher“, an den anderen Strom-Geräten (Wechselrichter, Solarpanel, Wallbox: eine Solarbank ist in Home Assistant ein Gerät mit ihrem Akku), an einem Saug- oder Mähroboter, einem E-Auto, einem E-Bike oder einem Handy (Device Tracker) nie leer: kein „Batterie wechseln“ im 🩺 Haus-Check, kein Orange an „📋 Geräte“, nicht mitgezählt auf ☀ Heute und bei der Sprachsuche („welche Batterien sind leer“). Die Geräte-Übersicht zeigt seinen Stand weiter (🔋 9 %), unter „Batterie“ nach den Batterien zum Wechseln.

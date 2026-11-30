@@ -2665,4 +2665,6 @@ export default {
   'fs.place.text1': 'Home Assistant zna 1 urządzenie w twoich obszarach. Dodatek ustawi je w jego pokoju – potem przesuniesz je na właściwe miejsce.',
   'fs.placed1': 'Rozmieszczono urządzenia: 1', 'fs.place.all1': 'Rozmieść automatycznie',
   'nw.noBattery': 'Nie zgłasza też pustej baterii („wymień baterię”).',
+  'roof.partDelete': 'Usuń ten dach',
+  'roof.mainNoDelete': 'Dach główny należy do piętra „Dach”: znika tylko razem z piętrem (Zarządzaj piętrami → Usuń piętro). Del usuwa inne dachy i daszki.',
 };

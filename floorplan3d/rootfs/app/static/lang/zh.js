@@ -4145,4 +4145,5 @@ export default {
   'tp.cam.count1': '1 个摄像头', 'app.cams1': '1 个摄像头', 'fs.place.text1': 'Home Assistant 在你的区域中有 1 个设备。加载项会把它放进它的房间——之后你再移到正确位置。', 'fs.placed1': '已放置 1 个设备',
   'fs.place.all1': '自动放置',
   'nw.noBattery': '也不会提示电池电量低（“更换电池”）。',
+  'roof.partDelete': '删除此屋顶', 'roof.mainNoDelete': '主屋顶属于“屋顶”楼层：只能随楼层一起删除（管理楼层 → 删除楼层）。Del 键可删除其他屋顶和雨棚。',
 };
