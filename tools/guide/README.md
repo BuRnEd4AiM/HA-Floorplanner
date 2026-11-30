@@ -17,6 +17,21 @@ Every feature as a short video, recorded automatically in the demo. The page: ht
    `guide.json`, which `make_guide.py --site` writes from the clips, `tags.py`, `features.py` and the recorded steps, and puts
    `search.js` into `index.html` (one file: it also works as the add-on's copy without internet).
 
+## The edit panel: „Klassisch“ or „✨ Neu“ (5.39.0)
+
+The owner, 2026-11-30: many videos were filmed with the classic panel, the guide should notice which one a viewer uses (plan, example
+pictures and the checklist for filming both: `docs/ideen-5.39/README.md`).
+
+- **The recorder notices which panel a video shows** (`PANEL_JS`, `panel_of` in `recorder.py`): every 150 ms while the clip runs (not
+  in its prep) it looks whether the classic panel of something the new panel orders is on the screen (`#props[data-v2kind]`, set by
+  `uiv2ui.js`) or the new panel / its house tree. `<id>.json` gets `"panel"`: `"classic"`, `"v2"`, `"both"` (a clip that switches,
+  like `ui-v2`) or `null` (no panel that differs: live mode, drawing, the roof editor, a phone clip).
+- **A second video with „✨ Neu“** is `<lang>/<id>.v2.*` (its own `.json`); `make_guide.py --site` puts it under `"v2"` in
+  `guide.json` next to `"v"`. Filming it is the next step of the plan.
+- **The page** (`page.html`): the switch „Leiste: Klassisch | ✨ Neu“ (remembered like the language; the add-on's 🎬 Anleitung sends
+  `?ui=v2` / `?ui=classic`, `guide.js`), a sign on every video with a panel, a line under the video. `vidOf()` picks the video: the
+  viewer's language first, then the viewer's panel. The add-on's copy for without internet keeps both videos (`guide.py`).
+
 ## The search (search.js) and the search words (tags.py)
 
 The owner, 2026-11-03: "dass man die besser findet, wenn man oben was sucht … wenn Leute ein anderes Wort verwenden als es ist, dass

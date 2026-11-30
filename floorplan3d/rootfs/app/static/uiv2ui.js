@@ -74,8 +74,11 @@ export function initUiV2(ctx) {
   /* ---- the new panel ---- */
   /** props.js has drawn the fields of selection sel (object it) into body: order them (nothing for several things or other kinds) */
   function decorate(body, sel, it, multi) {
+    const pk = sel && it ? panelKind(sel.kind, it) : null;
+    // the new panel orders this (also with „Klassisch“ on): the video guide's recorder reads it to know a video shows a panel that
+    // looks different in „✨ Neu“ (tools/guide/recorder.py, docs/ideen-5.39); props.js removes it before every new panel
+    if (!multi && V2_KINDS.includes(pk)) $('#props').dataset.v2kind = pk;
     if (!active() || multi || !sel || !it) return;
-    const pk = panelKind(sel.kind, it);
     if (!V2_KINDS.includes(pk)) return;
     const title = $('#propsTitle')?.textContent?.trim() || '';            // what the classic panel calls it (the plot, an area, a cable)
     const kids = [...body.children];
@@ -340,5 +343,6 @@ export function initUiV2(ctx) {
 
   /** props.js draws the panel anew: what we put beside it goes until decorate puts it back */
   function reset() { tools.reset(); }
-  return { decorate, reset, homeSync: () => home.sync(), mode: () => mode, setMode };
+  // shown(): the panel this device really shows (a phone keeps the classic sheet): the video guide gets it (guideui.js, docs/ideen-5.39)
+  return { decorate, reset, homeSync: () => home.sync(), mode: () => mode, shown: () => (active() ? 'v2' : 'classic'), setMode };
 }

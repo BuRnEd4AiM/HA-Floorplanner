@@ -50,6 +50,15 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 .seg { display: inline-flex; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 3px; }
 .seg button { border: 0; background: none; color: rgba(255, 255, 255, .78); padding: 4px 11px; border-radius: 999px; font-size: 14px; font-weight: 600; }
 .seg button[aria-pressed="true"] { background: #fff; color: #121a2e; }
+/* the edit panel (5.39.0, docs/ideen-5.39): „Klassisch“ or „✨ Neu“; the videos follow it (the app says it: ?ui=v2 / ?ui=classic) */
+.segUi { align-items: center; }
+.seg button { white-space: nowrap; }
+.segUi .lbl { color: rgba(255, 255, 255, .62); font-size: 13px; font-weight: 600; padding: 0 6px 0 10px; }
+.segUi button[data-ui="v2"][aria-pressed="true"] { background: linear-gradient(135deg, #c084fc, #8b5cf6); color: #fff; }
+.uiHint { margin-top: 16px; display: inline-block; color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 15px;
+  background: rgba(139, 92, 246, .25); border: 1px solid rgba(192, 132, 252, .55); }
+.uiHint.ask { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); }
+.uiHint[hidden], .uiNote[hidden] { display: none; }
 .iconBtn { border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .08); color: #fff; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
 .iconBtn:hover { background: rgba(255, 255, 255, .16); }
 .pillLink { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .08); white-space: nowrap; }
@@ -98,6 +107,9 @@ main { padding: 26px 0 70px; }
 .card.prev .thumb video { opacity: 1; }
 .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(8, 10, 16, .78); color: #fff; font: 600 12px/1 Inter, system-ui, sans-serif; padding: 5px 7px; border-radius: 6px; }
 .dev { position: absolute; left: 8px; bottom: 8px; background: rgba(8, 10, 16, .78); color: #fff; font-size: 12px; padding: 4px 7px; border-radius: 6px; }
+.uiTag { position: absolute; left: 8px; top: 8px; color: #fff; font: 700 12px/1 Inter, system-ui, sans-serif; padding: 5px 8px; border-radius: 6px; background: rgba(8, 10, 16, .82); }
+.uiTag.v2 { background: linear-gradient(135deg, #c084fc, #8b5cf6); }
+.uiTag.miss { background: #f59e0b; color: #1b1300; }
 .play { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
 .play i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; box-shadow: 0 8px 26px rgba(0, 0, 0, .35); }
 .play i::before { content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #121a2e; }
@@ -155,6 +167,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: s
 .pBtns { display: flex; flex-wrap: wrap; gap: 8px; }
 .pBtns .btn { font-size: 14px; padding: 7px 13px; }
 .pNote { font-size: 13px; color: rgba(255, 255, 255, .55); margin-top: 10px; }
+.uiNote { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: #fff; background: rgba(139, 92, 246, .22); border: 1px solid rgba(192, 132, 252, .55); }
+.uiNote.miss { background: rgba(245, 158, 11, .18); border-color: rgba(245, 158, 11, .7); }
+.uiNote button { border: 0; background: none; padding: 0 0 0 4px; font: inherit; font-weight: 700; color: #d8b4fe; cursor: pointer; }
 .steps { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; padding: 14px; color: #fff; align-self: start; }
 .steps h3 { margin: 2px 4px 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
 .steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; counter-reset: s; }
@@ -178,6 +193,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: s
   .stageBox.ctl .cap { bottom: 20%; }
   .pBtns .btn { font-size: 13px; padding: 6px 11px; }
   .bar .pillLink.demo { display: none; }
+  .bar { flex-wrap: wrap; row-gap: 8px; }
+  .segUi { order: 9; }                          /* a row of its own: the language and the theme stay up right */
   .search kbd { display: none; }
   .lead { font-size: 16px; }
   .grid { grid-template-columns: 1fr; }
@@ -196,6 +213,7 @@ body.embed h1, body.embed .lead, body.embed .kicker { display: none; }
       <a class="brand" href="../"><span class="logo">⌂</span><span>3D Floorplan</span></a>
       <span class="grow"></span>
       <a class="pillLink demo" href="../" data-t="demo"></a>
+      <div class="seg segUi" role="group" aria-label="Leiste / Panel"><span class="lbl" data-t="uiLbl"></span><button type="button" data-ui="classic" data-t="uiClassic"></button><button type="button" data-ui="v2" data-t="uiV2"></button></div>
       <div class="seg" role="group" aria-label="Sprache / Language">
         <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button>
       </div>
@@ -212,6 +230,7 @@ body.embed h1, body.embed .lead, body.embed .kicker { display: none; }
         <kbd>/</kbd>
         <button class="clear" type="button" id="clearQ" hidden aria-label="✕">✕</button>
       </div>
+      <div class="uiHint" id="uiHint" hidden></div>
       <div class="tryList" id="tryList"></div>
       <div class="stats" id="stats"></div>
     </div>
@@ -237,6 +256,7 @@ body.embed h1, body.embed .lead, body.embed .kicker { display: none; }
       </div>
       <div class="pMeta">
         <p id="pDesc"></p>
+        <div class="uiNote" id="pUi" hidden></div>
         <div class="pBtns">
           <button class="btn" type="button" id="speed">1×</button>
           <button class="btn" type="button" id="capBtn"></button>
@@ -270,6 +290,13 @@ const T = {
     onlyOther: 'Dieses Video gibt es nur mit englischer Oberfläche.', phone: '📱 Handy', at: 'bei', foot: (d, v) => `Automatisch aufgenommen in der Demo · Version ${v} · ${d}`,
     tries: ['Licht', 'Etage', 'Wand zeichnen', 'Heizung', 'Szene', 'Handy'], loadErr: 'Die Liste der Videos konnte nicht geladen werden.',
     azTitle: 'Alle Funktionen von A bis Z', azSub: (n, m) => `${n} Funktionen, ${m} davon mit Video. Ein Tipp auf ▶ spielt es ab.`, noVideo: 'ohne Video',
+    uiLbl: 'Leiste', uiClassic: 'Klassisch', uiV2: '✨ Neu', tagMiss: 'Klassisch · ✨ Neu kommt noch',
+    uiFrom: (u) => (u === 'v2' ? '✨ Du bearbeitest mit <b>„✨ Neu“</b>: die Videos zeigen dir die neue Leiste.' : 'Du bearbeitest mit <b>„Klassisch“</b>: die Videos zeigen dir die klassische Leiste.'),
+    uiAsk: '👆 Welche Leiste benutzt du beim Bearbeiten? Oben <b>„Klassisch“</b> oder <b>„✨ Neu“</b> wählen: die Videos passen sich an.',
+    uiSame: (u) => (u === 'v2' ? '✨ Dieses Video zeigt die Leiste <b>„✨ Neu“</b>, wie bei dir.' : 'Dieses Video zeigt die Leiste <b>„Klassisch“</b>, wie bei dir.'),
+    uiOther: (u) => (u === 'v2' ? '▶ Dasselbe mit „✨ Neu“' : '▶ Dasselbe mit „Klassisch“'),
+    uiMiss: '⚠ Dieses Video gibt es noch nicht mit „✨ Neu“: es zeigt die <b>klassische</b> Leiste. Die Einstellungen sind dieselben, nur anders geordnet.',
+    uiOnlyV2: 'Dieses Video zeigt die Leiste <b>„✨ Neu“</b>. Du hast „Klassisch“: beim Bearbeiten oben „✨ Neu“ antippen, dann sieht es bei dir genauso aus.',
   },
   en: {
     kicker: 'Video guide', h1: 'Everything your 3D floorplan can do, in short videos',
@@ -283,6 +310,13 @@ const T = {
     onlyOther: 'This video only exists with the German interface.', phone: '📱 Phone', at: 'at', foot: (d, v) => `Recorded automatically in the demo · version ${v} · ${d}`,
     tries: ['light', 'floor', 'draw a wall', 'heating', 'scene', 'phone'], loadErr: 'The list of videos could not be loaded.',
     azTitle: 'Every feature from A to Z', azSub: (n, m) => `${n} features, ${m} of them with a video. Tap ▶ to play it.`, noVideo: 'no video',
+    uiLbl: 'Panel', uiClassic: 'Classic', uiV2: '✨ New', tagMiss: 'Classic · ✨ New coming',
+    uiFrom: (u) => (u === 'v2' ? '✨ You edit with <b>“✨ New”</b>: the videos show you the new panel.' : 'You edit with <b>“Classic”</b>: the videos show you the classic panel.'),
+    uiAsk: '👆 Which panel do you edit with? Pick <b>“Classic”</b> or <b>“✨ New”</b> at the top: the videos follow.',
+    uiSame: (u) => (u === 'v2' ? '✨ This video shows the <b>“✨ New”</b> panel, like yours.' : 'This video shows the <b>“Classic”</b> panel, like yours.'),
+    uiOther: (u) => (u === 'v2' ? '▶ The same with “✨ New”' : '▶ The same with “Classic”'),
+    uiMiss: '⚠ This video does not exist with “✨ New” yet: it shows the <b>classic</b> panel. The settings are the same, only ordered differently.',
+    uiOnlyV2: 'This video shows the <b>“✨ New”</b> panel. You have “Classic”: tap “✨ New” at the top while editing to see it the same way.',
   },
 };
 const $ = (s) => document.querySelector(s);
@@ -293,12 +327,18 @@ const params = new URLSearchParams(location.search);
 const store = { get(k) { try { return localStorage.getItem('fp3dGuide.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('fp3dGuide.' + k, v); } catch { /* private window */ } } };
 
 const SITE = 'https://burned4aim.github.io/HA-Floorplanner/';
-const file = (v, id) => `${v.lang}/${id}${DATA.local ? '.small' : ''}.mp4`;
+const file = (v, id) => `${v.lang}/${id}${v.suf || ''}${DATA.local ? '.small' : ''}.mp4`;
 let DATA = null, lang = params.get('lang') || store.get('lang') || ((navigator.language || 'de').startsWith('de') ? 'de' : 'en');
 if (!T[lang]) lang = 'en';
 let cat = 'all', query = params.get('q') || '', shown = [], cur = -1, caps = store.get('caps') !== 'off', speedIx = 1;
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 if (params.get('embed')) document.body.classList.add('embed');
+// the edit panel (5.39.0, docs/ideen-5.39): the app says which one it edits with (?ui=v2 / ?ui=classic, guide.js), otherwise the last
+// choice here; nobody said: „Klassisch“ (the add-on's default) and a hint asks. uiHint: 'app' (said by the app), 'ask' or ''
+const uiOf = (v) => { v = String(v || '').toLowerCase(); return ['2', 'v2', 'new', 'neu'].includes(v) ? 'v2' : ['1', 'classic', 'alt', 'klassisch'].includes(v) ? 'classic' : null; };
+const uiAsked = uiOf(params.get('ui'));
+let ui = uiAsked || uiOf(store.get('ui')) || 'classic', uiHint = uiAsked ? 'app' : (uiOf(store.get('ui')) ? '' : 'ask');
+if (uiAsked) store.set('ui', uiAsked);
 
 // ---------- theme ----------
 const theme = store.get('theme');
@@ -323,14 +363,29 @@ function mark(text, hit) {
 }
 
 // ---------- the list ----------
-function vidOf(c) { return c.v[lang] ? { ...c.v[lang], lang } : (c.v.de ? { ...c.v.de, lang: 'de' } : { ...c.v.en, lang: 'en' }); }
+// the video to show: in the viewer's language if there is one, and the one of the viewer's edit panel ("v2": the same clip filmed with
+// „✨ Neu“, <id>.v2.*, 5.39.0) if there is one. suf: the end of its file names; panel: which panel it shows (tools/guide/recorder.py)
+function vidOf(c) {
+  const order = ui === 'v2' ? [['v2', '.v2'], ['v', '']] : [['v', ''], ['v2', '.v2']];
+  for (const l of [lang, lang === 'de' ? 'en' : 'de']) for (const [k, suf] of order) if (c[k]?.[l]) return { ...c[k][l], lang: l, suf };
+  return null;
+}
+/** the same clip in the same language with the other panel, if it was filmed so */
+function altOf(c, v) { const k = v.suf ? 'v' : 'v2'; return c[k]?.[v.lang] ? { ...c[k][v.lang], lang: v.lang, suf: v.suf ? '' : '.v2' } : null; }
+/** the sign on a video that shows a panel: „✨ Neu“, „Klassisch“, or (the viewer has „✨ Neu“) „Klassisch · ✨ Neu kommt noch“ */
+function uiTag(v) {
+  const L = T[lang];
+  if (v.panel === 'v2') return `<span class="uiTag v2">${esc(L.uiV2)}</span>`;
+  if (v.panel !== 'classic') return '';
+  return ui === 'v2' ? `<span class="uiTag miss">${esc(L.tagMiss)}</span>` : `<span class="uiTag">${esc(L.uiClassic)}</span>`;
+}
 function card(c, r, R) {
   const v = c.vid, catName = DATA.cats.find((x) => x.id === c.cat)?.[lang] || '', hit = R.hit, on = R.words.length > 0;
   const steps = on ? r.steps.filter((i) => v.steps[i]).slice(0, 2).map((i) => `<a href="#${c.id}@${v.steps[i].t}" data-t="${v.steps[i].t}"><b>${mmss(v.steps[i].t)}</b><span>${mark(v.steps[i][lang], hit)}</span></a>`).join('') : '';
   const via = on && r.via.length ? `<span class="via">🏷 ${esc(T[lang].via)} ${r.via.slice(0, 4).map((w) => `<b>${esc(w)}</b>`).join(' · ')}</span>` : '';
   return `<article class="card" tabindex="0" role="button" data-id="${c.id}" aria-label="${esc(c.title[lang])}">
-    <div class="thumb"><img loading="lazy" src="${v.lang}/${c.id}.jpg" alt=""><div class="play"><i></i></div>
-      ${c.device === 'phone' ? `<span class="dev">${T[lang].phone}</span>` : ''}<span class="dur">${mmss(v.duration)}</span></div>
+    <div class="thumb"><img loading="lazy" src="${v.lang}/${c.id}${v.suf}.jpg" alt=""><div class="play"><i></i></div>
+      ${c.device === 'phone' ? `<span class="dev">${T[lang].phone}</span>` : ''}${uiTag(v)}<span class="dur">${mmss(v.duration)}</span></div>
     <div class="body"><span class="cat">${esc(catName)}</span><h3>${mark(c.title[lang], hit)}</h3><p>${mark(c.desc[lang], hit)}</p>
       ${via}${steps ? `<div class="found">${steps}</div>` : ''}</div></article>`;
 }
@@ -383,7 +438,11 @@ function texts() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach((e) => { const v = L[e.dataset.t]; if (typeof v === 'string') e.textContent = v; });
   $('#q').placeholder = L.ph;
-  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('.seg button[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('.segUi button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ui === ui));
+  const hint = $('#uiHint');
+  hint.hidden = !uiHint; hint.className = uiHint === 'ask' ? 'uiHint ask' : 'uiHint';
+  hint.innerHTML = uiHint === 'app' ? L.uiFrom(ui) : uiHint === 'ask' ? L.uiAsk : '';
   $('#tryList').innerHTML = L.tries.map((w) => `<button type="button">${esc(w)}</button>`).join('');
   if (DATA) {
     DATA.clips.forEach((c) => { c.vid = vidOf(c); });
@@ -396,7 +455,9 @@ function texts() {
   }
 }
 function setLang(l) { lang = l; store.set('lang', l); texts(); }
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+document.querySelectorAll('.seg button[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+function setUi(u) { ui = u; uiHint = ''; store.set('ui', u); texts(); }
+document.querySelectorAll('.segUi button').forEach((b) => b.addEventListener('click', () => setUi(b.dataset.ui)));
 
 let qTimer = 0;
 $('#q').addEventListener('input', (e) => { query = e.target.value; clearTimeout(qTimer); qTimer = setTimeout(() => { render(); syncUrl(); }, 90); });
@@ -421,7 +482,7 @@ $('#main').addEventListener('mouseover', (e) => {
   prevTimer = setTimeout(() => {
     const clip = DATA.clips.find((x) => x.id === c.dataset.id); if (!clip) return;
     let v = c.querySelector('video');
-    if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = `${clip.vid.lang}/${clip.id}.prev.mp4`; c.querySelector('.thumb').insertBefore(v, c.querySelector('.play')); }
+    if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = `${clip.vid.lang}/${clip.id}${clip.vid.suf}.prev.mp4`; c.querySelector('.thumb').insertBefore(v, c.querySelector('.play')); }
     v.play().then(() => c.classList.add('prev')).catch(() => {});
   }, 220);
 });
@@ -460,10 +521,11 @@ function fillPlayer(load, t = 0) {
   const src = file(v, c.id);
   if (load || !vid.src.endsWith(src)) {
     const wasPaused = vid.paused && !load;
-    vid.poster = `${v.lang}/${c.id}.jpg`; vid.src = src; vid.playbackRate = SPEEDS[speedIx];
+    vid.poster = `${v.lang}/${c.id}${v.suf}.jpg`; vid.src = src; vid.playbackRate = SPEEDS[speedIx];
     vid.addEventListener('loadedmetadata', () => { if (t) vid.currentTime = t; vid.playbackRate = SPEEDS[speedIx]; if (!wasPaused) vid.play().catch(() => {}); }, { once: true });
   }
-  $('#dlBtn').href = src; $('#dlBtn').textContent = L.dl; $('#dlBtn').setAttribute('download', `3d-floorplan-${c.id}-${v.lang}.mp4`);
+  $('#dlBtn').href = src; $('#dlBtn').textContent = L.dl; $('#dlBtn').setAttribute('download', `3d-floorplan-${c.id}${v.suf}-${v.lang}.mp4`);
+  uiNote(c, v);
   $('#copyBtn').textContent = L.copy;
   $('#capBtn').textContent = caps ? L.capOff : L.capOn;
   $('#again').textContent = L.again;
@@ -475,6 +537,17 @@ function fillPlayer(load, t = 0) {
   $('#stepList').innerHTML = v.steps.map((s, i) => `<li data-i="${i}"><button type="button"><span>${esc(s[lang])}</span><time>${mmss(s.t)}</time></button></li>`).join('');
   lastStep = -2; tick();
 }
+// under the video: which panel it shows, „▶ Dasselbe mit …“ when it was filmed with both, or that the viewer's one is still missing
+function uiNote(c, v) {
+  const L = T[lang], box = $('#pUi'), alt = altOf(c, v);
+  box.hidden = v.panel !== 'classic' && v.panel !== 'v2';
+  if (box.hidden) { box.textContent = ''; return; }
+  const other = alt && (alt.panel === 'classic' || alt.panel === 'v2') && alt.panel !== v.panel ? alt.panel : null;
+  box.className = ui === 'v2' && v.panel === 'classic' ? 'uiNote miss' : 'uiNote';
+  box.innerHTML = v.panel === ui ? L.uiSame(ui) + (other ? ` <button type="button" data-ui="${other}">${esc(L.uiOther(other))}</button>` : '')
+    : ui === 'v2' ? L.uiMiss : L.uiOnlyV2;
+}
+$('#pUi').addEventListener('click', (e) => { const b = e.target.closest('button[data-ui]'); if (b) setUi(b.dataset.ui); });
 function closePlayer(back = true) {
   $('#player').classList.remove('open'); vid.pause(); document.body.style.overflow = '';
   cur = -1;

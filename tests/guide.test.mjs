@@ -17,6 +17,18 @@ test('the window shows the saved copy, otherwise the page on the internet', () =
   assert.ok(G.SITE.startsWith('https://') && G.SITE.endsWith('/guide/'));
 });
 
+test('the window says which edit panel this device shows (5.39.0): the guide picks the videos of that panel', () => {
+  assert.equal(G.guideSrc(null, 'de', { ui: 'v2' }), `${G.SITE}?embed=1&lang=de&ui=v2`);
+  assert.equal(G.guideSrc({ local: true }, 'en', { ui: 'classic', clip: 'rooms' }), 'guide/?embed=1&lang=en&ui=classic#rooms');
+  assert.equal(G.guideSrc(null, 'de', { ui: 'other' }), `${G.SITE}?embed=1&lang=de`);         // nothing else goes into the address
+  assert.equal(G.guideSrc(null, 'de', { ui: undefined }), `${G.SITE}?embed=1&lang=de`);
+});
+
+test('the size of the copy: a clip filmed with both panels counts twice', () => {
+  const data = { clips: [{ v: { de: { kb: 1000 } }, v2: { de: { kb: 1000 } } }, { v: { en: { kb: 9000 } }, v2: { de: { kb: 9000 } } }] };
+  assert.equal(G.sizeMb(data, 'de'), Math.round((1060 + 1060) / 1024));       // the second clip has no German main video: not saved
+});
+
 test('the size of the copy: the small videos of the language plus their pictures', () => {
   const data = { clips: [{ v: { de: { kb: 2000 }, en: { kb: 1800 } } }, { v: { de: { kb: 1000 } } }, { v: {} }] };
   assert.equal(G.sizeMb(data, 'de'), Math.round((2000 + 60 + 1000 + 60) / 1024));

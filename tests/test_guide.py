@@ -35,6 +35,23 @@ def test_files_size_and_the_local_list_of_one_language():
     assert loc["clips"][0]["v"] == {"en": DATA["clips"][0]["v"]["en"]}
 
 
+def test_a_clip_filmed_with_both_panels_keeps_both():
+    """5.39.0 (docs/ideen-5.39): a clip that shows the edit panel can be filmed twice; <id>.v2.* is the one with „✨ Neu“. The copy
+    keeps both (the page switches between them), and only in its language"""
+    data = {"clips": [{"id": "window-setup", "cat": "edit", "v": {"de": {"kb": 900, "panel": "classic"}, "en": {"kb": 800}},
+                       "v2": {"de": {"kb": 700, "panel": "v2"}, "en": {"kb": 600}}},
+                      {"id": "light", "cat": "live", "v": {"de": {"kb": 100}}}]}
+    assert vg.allowed("de/window-setup.v2.small.mp4") and vg.allowed("en/window-setup.v2.jpg")
+    for bad in ("de/x.v3.jpg", "de/x.v2.mp4", "de/x.v2.v2.jpg", "de/x.v2.prev.mp4"):
+        assert not vg.allowed(bad), bad
+    assert vg.files_of(data, "de") == ["de/window-setup.small.mp4", "de/window-setup.jpg", "de/window-setup.v2.small.mp4",
+                                       "de/window-setup.v2.jpg", "de/light.small.mp4", "de/light.jpg"]
+    assert vg.size_kb(data, "de") == 900 + 60 + 700 + 60 + 100 + 60
+    loc = vg.local_json(data, "en", now=1)
+    assert [c["id"] for c in loc["clips"]] == ["window-setup"] and loc["clips"][0]["v2"] == {"en": {"kb": 600}} and loc["clips"][0]["v"] == {"en": {"kb": 800}}
+    assert "v2" not in vg.local_json(data, "de", now=1)["clips"][1]
+
+
 def site_app(fail=None):
     """GitHub Pages as the tests see it"""
     async def handle(request):

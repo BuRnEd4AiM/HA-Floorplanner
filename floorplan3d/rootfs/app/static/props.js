@@ -115,7 +115,7 @@ export function initProps(ctx) {
     ctx.renderObjList();
     const box = $('#props'), body = $('#propsBody');
     body.innerHTML = '';
-    box.classList.remove('v2'); ctx.v2Reset?.();
+    box.classList.remove('v2'); delete box.dataset.v2kind; ctx.v2Reset?.();   // v2kind: uiv2ui.js decorate()
     const selection = ctx.selection();
     if (!selection || ctx.isLive()) { ctx.setRoomCtx(null); box.hidden = true; return; }
     const f = ctx.floor();

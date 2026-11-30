@@ -48,6 +48,39 @@ def test_the_site_has_every_recorded_clip(tmp_path):
     assert json.loads((site / "guide.json").read_text())["clips"][0]["title"]["de"]
 
 
+def test_a_clip_filmed_with_both_panels(tmp_path):
+    """5.39.0 (docs/ideen-5.39): the recorder notes which edit panel a video shows ("panel"); a clip may also have <id>.v2.* (filmed
+    with „✨ Neu“). The site keeps both and the page picks the one of the viewer's panel; a .v2 alone is no clip of the site"""
+    vids = tmp_path / "videos"
+    (vids / "de").mkdir(parents=True)
+    for name, panel in (("window-setup", "classic"), ("window-setup.v2", "v2"), ("light", None), ("orbit.v2", "v2")):
+        for ext in mg.EXTS:
+            (vids / "de" / f"{name}{ext}").write_bytes(b"x" * 1024)
+        (vids / "de" / f"{name}.json").write_text(json.dumps({"steps": [], "duration": 3, "panel": panel}))
+    data = mg.build_site(tmp_path / "site", vids)
+    by = {c["id"]: c for c in data["clips"]}
+    assert set(by) == {"window-setup", "light"}
+    assert by["window-setup"]["v"]["de"]["panel"] == "classic" and by["window-setup"]["v2"]["de"]["panel"] == "v2"
+    assert "v2" not in by["light"] and by["light"]["v"]["de"]["panel"] is None
+    assert all((tmp_path / "site" / "de" / f"window-setup.v2{ext}").exists() for ext in mg.EXTS)
+    page = mg.PAGE.read_text()
+    assert 'class="seg segUi"' in page and "params.get('ui')" in page and "c[k]?.[l]" in page     # the switch, the app's ?ui=, the pick
+
+
+def test_the_recorder_tells_which_panel_a_video_shows():
+    """what PANEL_JS saw while the clip ran; the roof editor (always drawn like the new panel) and a phone (the classic sheet for all)
+    count as no panel. uiv2ui.js marks the panels the new one orders (also with „Klassisch“), props.js clears the mark"""
+    import recorder
+    assert recorder.panel_of({"classic": True, "v2": False}) == "classic"
+    assert recorder.panel_of({"classic": False, "v2": True}) == "v2"
+    assert recorder.panel_of({"classic": True, "v2": True}) == "both"                  # e.g. ui-v2: it switches
+    assert recorder.panel_of({"classic": False, "v2": False}) is None and recorder.panel_of(None) is None
+    assert recorder.panel_of({"classic": True, "v2": False}, phone=True) is None
+    static = ROOT / "floorplan3d" / "rootfs" / "app" / "static"
+    assert "dataset.v2kind" in recorder.PANEL_JS and "dataset.v2kind = pk" in (static / "uiv2ui.js").read_text()
+    assert "delete box.dataset.v2kind" in (static / "props.js").read_text()
+
+
 def test_the_page_needs_nothing_from_elsewhere():
     page = mg.PAGE.read_text()
     assert not re.search(r"<script[^>]+src=|<link[^>]+href=\"http", page)       # works offline as the add-on's copy

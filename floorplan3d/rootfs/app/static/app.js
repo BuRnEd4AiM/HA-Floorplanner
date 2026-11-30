@@ -2067,7 +2067,7 @@ function applySettings(prev = {}) {
 initBackups({ t, commitSettings, prepare: async () => { if (!settingsStore.loaded()) await loadSettings(); settingsStore.fill(); },
   onOpen: () => timeline.renderSetDays() });                       // 🗄️ backup dialog in the top bar (backups.js, #321)
 initVersion({ t, active: () => !isLive() && !!settings.updateCheck, auto: () => !isLive() });   // the browser check: not at the start (version.js)
-initGuide({ $, t, lang: () => currentLanguage() });                 // 🎬 video guide in the top bar (guideui.js, only for editors)
+initGuide({ $, t, lang: () => currentLanguage(), ui: () => uiV2?.shown() });   // 🎬 video guide in the top bar (guideui.js, only for editors)
 
 /* ================= Data loading ================= */
 async function loadAreas() { let a; [a, batteryOf, signals] = await Promise.all([fetchAreas(), fetchBatteries(), fetchSignals()]); ({ areas, areaOf } = a); buildingScope.load(); radio.update(); }   // Home Assistant's areas and which entity is in which (livechannel.js)

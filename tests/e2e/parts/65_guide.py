@@ -30,6 +30,15 @@ check("guide: the page is in the window", frame_vg.locator("#gv").inner_text(tim
 pgG.click("dialog.guideDlg .gvClose"); pgG.wait_for_timeout(400)
 check("guide: ✕ closes the window", not pgG.is_visible("dialog.guideDlg[open]"))
 check("guide: api/guide says there is no copy and nothing is loading", (lambda s: s["local"] is False and s["state"] == "idle")(api_admin("api/guide")), api_admin("api/guide"))
+check("guide: it tells the page the edit panel of this device, here „Klassisch“ (5.39.0)", "ui=classic" in src_vg, src_vg)
+pgG.evaluate("localStorage.setItem('fp.ui', 'v2')")                    # „✨ Neu“ on this device: the guide shows its videos
+pgG.reload(); pgG.wait_for_timeout(1500)
+pgG.click("#guideBtn"); pgG.wait_for_timeout(1000)
+src_v2 = pgG.get_attribute("dialog.guideDlg .gvFrame", "src") or ""
+check("guide: with „✨ Neu“ the page is told ui=v2 (5.39.0)", "ui=v2" in src_v2 and "lang=de" in src_v2, src_v2)
+check("guide: ↗ opens the same in a tab of its own", "ui=v2" in (pgG.get_attribute("dialog.guideDlg .gvOut", "href") or ""))
+pgG.click("dialog.guideDlg .gvClose"); pgG.wait_for_timeout(300)
+pgG.evaluate("localStorage.removeItem('fp.ui')")
 check("guide: no page errors", not errs_vg, errs_vg)
 pgG.close()
 pgR = b.new_page(viewport={"width": 1400, "height": 900}, extra_http_headers={"X-Remote-User-Name": "tablet_wz"})

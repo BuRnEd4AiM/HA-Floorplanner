@@ -81,6 +81,27 @@ HOOK = """(() => {
   Object.defineProperty(window, 'fetch', { configurable: true, get: () => (inner ? hooked : real), set: (v) => { inner = v; } });
 })();"""
 
+# Which edit panel the video shows (5.39.0: the guide shows each viewer the video of the panel they use, docs/ideen-5.39), looked at
+# every 150 ms while the clip runs (not in its prep): "classic" when the classic panel of something the new panel orders is on the
+# screen (#props[data-v2kind], uiv2ui.js), "v2" when the new panel (#props.v2 with „✨ Neu“ on) or its house tree is. The roof editor
+# looks the same with both and counts as neither. Rec.stop() reads it; a phone clip shows the classic sheet to everybody: none.
+PANEL_JS = """(() => {
+  const seen = window.__fpPanel = { classic: false, v2: false, on: false };
+  const vis = (e) => !!e && !e.hidden && !!e.offsetParent;
+  setInterval(() => {
+    if (!seen.on) return;
+    const p = document.getElementById('props'), v2 = document.body.classList.contains('uiV2');
+    if (vis(p) && !p.classList.contains('v2') && p.dataset.v2kind) seen.classic = true;
+    if (v2 && ((vis(p) && p.classList.contains('v2')) || vis(document.getElementById('v2Tree')))) seen.v2 = true;
+  }, 150);
+})();"""
+
+
+def panel_of(seen, phone=False):
+    """what PANEL_JS saw: "classic", "v2", "both" (a clip that switches, e.g. ui-v2) or None (no panel that differs)"""
+    c, v = bool((seen or {}).get("classic")), bool((seen or {}).get("v2"))
+    return None if phone or not (c or v) else "both" if c and v else "classic" if c else "v2"
+
 
 def ease(u):
     """slow start, slow end (a hand moving a mouse)"""
@@ -148,6 +169,8 @@ class Rec:
         self.ctx.add_init_script(TIME_JS)
         answers = c.answers() if callable(c.answers) else (c.answers or {})
         self.ctx.add_init_script(HOOK % (json.dumps({**LOOK, "language": self.lang, **c.settings}), json.dumps(answers)))
+        self.ctx.add_init_script(PANEL_JS)
+        self.panel = None
         self.pg = pg = self.ctx.new_page()
         self.prompt = None              # the answer to the page's next prompt() (None: its suggestion)
         pg.on("dialog", lambda d: d.accept(self.prompt if self.prompt is not None and d.type == "prompt" else d.default_value) if d.type != "alert" else d.dismiss())
@@ -166,6 +189,7 @@ class Rec:
         self.cdp.send("Animation.enable")
         self.cdp.send("Animation.setPlaybackRate", {"playbackRate": 1 / self.slow})
         self.pg.evaluate(f"window.__slow({self.slow})")
+        self.pg.evaluate("window.__fpPanel && (window.__fpPanel.on = true)")   # the panel the video shows (PANEL_JS), not the prep's
         self.cdp.on("Page.screencastFrame", self._frame)
         self.t0 = time.time()
         vw, vh = self.view["width"] * self.dsf, self.view["height"] * self.dsf
@@ -185,6 +209,10 @@ class Rec:
     def stop(self):
         self.wait(900)                  # the last picture stays a moment
         self.end = self.now()
+        try:
+            self.panel = panel_of(self.pg.evaluate("window.__fpPanel || null"), self.phone)
+        except Exception:
+            self.panel = None
         try:
             self.cdp.send("Page.stopScreencast")
         except Exception:
@@ -388,7 +416,7 @@ class Rec:
     def result(self):
         return {"frames": self.frames, "moves": self.moves, "clicks": self.clicks, "zooms": self.zooms, "steps": self.steps,
                 "hidden": [(a, b if b is not None else 1e9) for a, b in self.hidden], "end": self.end, "poster": self.poster_t, "ff": [(a, b if b is not None else 1e9, n) for a, b, n in self.ff],
-                "phone": self.phone, "view": self.view, "dsf": self.dsf, "start": self.pos_start}
+                "phone": self.phone, "view": self.view, "dsf": self.dsf, "start": self.pos_start, "panel": self.panel}
 
 
 def record(browser, clip_, lang, slow, workdir):

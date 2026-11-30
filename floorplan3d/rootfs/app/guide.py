@@ -17,31 +17,48 @@ from pathlib import Path
 
 URL = os.environ.get("GUIDE_URL", "https://burned4aim.github.io/HA-Floorplanner/guide/")
 LANGS = ("de", "en")
-# the only files the add-on keeps and serves: the page, its list and per clip the small video and its picture
-_NAME = re.compile(r"^(index\.html|guide\.json|(de|en)/[a-z0-9-]+\.(jpg|small\.mp4))$")
+# the only files the add-on keeps and serves: the page, its list and per clip the small video and its picture; a clip filmed with
+# both edit panels (5.39.0, docs/ideen-5.39) also has them as <id>.v2.*: the one with „✨ Neu“
+_NAME = re.compile(r"^(index\.html|guide\.json|(de|en)/[a-z0-9-]+(\.v2)?\.(jpg|small\.mp4))$")
 
 
 def allowed(name: str) -> bool:
     return bool(_NAME.match(name or ""))
 
 
+def _kept(c: dict, lang: str) -> bool:
+    """a clip of the saved copy: it has a video in this language and a name the add-on may serve"""
+    return lang in (c.get("v") or {}) and allowed(f"{lang}/{c.get('id')}.jpg")
+
+
 def files_of(data: dict, lang: str) -> list:
-    """the files of the saved copy in one language: every clip that has a video in it (small video and picture)"""
+    """the files of the saved copy in one language: every clip that has a video in it (small video and picture), and its video with
+    the other edit panel when it has one (both: the page switches between them)"""
     out = []
     for c in data.get("clips", []):
-        if lang in (c.get("v") or {}) and allowed(f"{lang}/{c.get('id')}.jpg"):
+        if _kept(c, lang):
             out += [f"{lang}/{c['id']}.small.mp4", f"{lang}/{c['id']}.jpg"]
+            if lang in (c.get("v2") or {}):
+                out += [f"{lang}/{c['id']}.v2.small.mp4", f"{lang}/{c['id']}.v2.jpg"]
     return out
 
 
 def size_kb(data: dict, lang: str) -> int:
     """how big the saved copy gets (the small videos; the pictures add a little)"""
-    return sum(int((c.get("v") or {}).get(lang, {}).get("kb") or 0) + 60 for c in data.get("clips", []) if lang in (c.get("v") or {}))
+    def one(v):
+        return int((v or {}).get(lang, {}).get("kb") or 0) + 60 if lang in (v or {}) else 0
+    return sum(one(c.get("v")) + one(c.get("v2")) for c in data.get("clips", []) if lang in (c.get("v") or {}))
 
 
 def local_json(data: dict, lang: str, now: float | None = None) -> dict:
     """guide.json of the saved copy: only this language, marked local (the page then plays the .small.mp4)"""
-    clips = [{**c, "v": {lang: c["v"][lang]}} for c in data.get("clips", []) if lang in (c.get("v") or {}) and allowed(f"{lang}/{c.get('id')}.jpg")]
+    def one(c):
+        out = {**c, "v": {lang: c["v"][lang]}}
+        out.pop("v2", None)
+        if lang in (c.get("v2") or {}):
+            out["v2"] = {lang: c["v2"][lang]}
+        return out
+    clips = [one(c) for c in data.get("clips", []) if _kept(c, lang)]
     return {**data, "clips": clips, "local": True, "lang": lang, "saved": int(now if now is not None else time.time())}
 
 

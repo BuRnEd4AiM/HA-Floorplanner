@@ -117,7 +117,7 @@ def record_all(ids, langs, out, slow, keep_going):
                     res = recorder.record(b, c, lang, slow, tmp)
                     dur = make_video(res, d / f"{cid}.mp4", d / f"{cid}.jpg", d / f"{cid}.prev.mp4", d / f"{cid}.small.mp4")
                     info = {"id": cid, "lang": lang, "steps": res["steps"], "duration": dur, "version": version(),
-                            "date": datetime.date.today().isoformat(), "slow": slow}
+                            "date": datetime.date.today().isoformat(), "slow": slow, "panel": res.get("panel")}
                     (d / f"{cid}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
                     mb = (d / f"{cid}.mp4").stat().st_size / 1e6
                     print(f"[{lang}] {cid}: {dur:.1f} s video, {mb:.1f} MB, {len(res['frames'])} screen pictures, {time.time() - t:.0f} s", flush=True)
@@ -145,19 +145,25 @@ def build_site(site, videos):
     items = []
     more = search_meta(clips)
     for c in sorted(clips.values(), key=lambda c: ([x["id"] for x in CATS].index(c.cat), c.order)):
-        it = {**c.meta(), **more[c.id], "v": {}}
+        it = {**c.meta(), **more[c.id], "v": {}, "v2": {}}
         for lang in LANGS:
-            j = videos / lang / f"{c.id}.json" if videos else None
-            if j and j.exists() and (videos / lang / f"{c.id}.mp4").exists():
+            # "v": the video (with the panel it was filmed with); "v2": the same with „✨ Neu“ (<id>.v2.*, 5.39.0) when the main one
+            # shows the classic panel (docs/ideen-5.39). The page picks the one of the viewer's panel.
+            for key, name in (("v", c.id), ("v2", f"{c.id}.v2")):
+                j = videos / lang / f"{name}.json" if videos else None
+                if not (j and j.exists() and (videos / lang / f"{name}.mp4").exists()) or (key == "v2" and lang not in it["v"]):
+                    continue
                 info = json.loads(j.read_text())
-                small = videos / lang / f"{c.id}.small.mp4"
-                it["v"][lang] = {"steps": info["steps"], "duration": info["duration"], "version": info.get("version"), "date": info.get("date"),
-                                 "kb": round(small.stat().st_size / 1024) if small.exists() else 0}
+                small = videos / lang / f"{name}.small.mp4"
+                it[key][lang] = {"steps": info["steps"], "duration": info["duration"], "version": info.get("version"), "date": info.get("date"),
+                                 "kb": round(small.stat().st_size / 1024) if small.exists() else 0, "panel": info.get("panel")}
                 (site / lang).mkdir(exist_ok=True)
                 for ext in EXTS:
-                    src = videos / lang / f"{c.id}{ext}"
-                    if src.exists() and src.resolve() != (site / lang / f"{c.id}{ext}").resolve():
-                        shutil.copyfile(src, site / lang / f"{c.id}{ext}")
+                    src = videos / lang / f"{name}{ext}"
+                    if src.exists() and src.resolve() != (site / lang / f"{name}{ext}").resolve():
+                        shutil.copyfile(src, site / lang / f"{name}{ext}")
+        if not it["v2"]:
+            del it["v2"]
         if it["v"]:
             items.append(it)
     have = {it["id"] for it in items}
