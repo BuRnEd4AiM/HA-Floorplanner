@@ -67,6 +67,21 @@ def test_a_clip_filmed_with_both_panels(tmp_path):
     assert 'class="seg segUi"' in page and "params.get('ui')" in page and "c[k]?.[l]" in page     # the switch, the app's ?ui=, the pick
 
 
+def test_a_clip_with_both_panels_is_filmed_twice():
+    """5.41.0 (docs/ideen-5.39, step 2): a clip with both=True is filmed with „Klassisch“ and with „✨ Neu“ (<id>.v2.*); its steps ask
+    r.v2 or use r.sec / r.inp where the two differ. The windows and doors first"""
+    clips = mg.load_clips()
+    both = {c.id for c in clips.values() if c.both}
+    assert {"window-setup", "window-tilt", "window-fixed", "window-stacked", "door-shutter", "light-well", "entrance"} <= both, both
+    for cid in both:
+        src = inspect.getsource(clips[cid].fn)
+        assert any(k in src for k in ("r.v2", "r.sec(", "r.inp(", "r.tab(")) or cid == "window-stacked", cid   # (window-stacked: all in „Größe & Lage“, open)
+    c = clips["window-setup"]
+    assert mg.uis_of(c) == ["classic", "v2"] and mg.uis_of(c, "classic") == ["classic"] and mg.uis_of(c, "v2") == ["v2"]
+    plain = clips["light"]
+    assert not plain.both and mg.uis_of(plain) == ["classic"] and mg.uis_of(plain, "v2") == []
+
+
 def test_the_recorder_tells_which_panel_a_video_shows():
     """what PANEL_JS saw while the clip ran; the roof editor (always drawn like the new panel) and a phone (the classic sheet for all)
     count as no panel. uiv2ui.js marks the panels the new one orders (also with „Klassisch“), props.js clears the mark"""

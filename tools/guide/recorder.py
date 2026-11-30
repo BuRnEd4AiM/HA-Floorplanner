@@ -122,8 +122,12 @@ def curve(x0, y0, x1, y1, u):
 
 class Clip:
     """one video: its id, where it is listed, its titles; fn(rec) plays it"""
-    def __init__(self, cid, cat, title, desc, keys, fn, device="desktop", query="mode=live", settings=None, sky="13:00", order=0, answers=None, prep=None):
+    def __init__(self, cid, cat, title, desc, keys, fn, device="desktop", query="mode=live", settings=None, sky="13:00", order=0, answers=None, prep=None,
+                 both=False):
         self.id, self.cat, self.title, self.desc, self.keys, self.fn = cid, cat, title, desc, keys, fn
+        # both: the clip shows the edit panel and is filmed twice, with „Klassisch“ and with „✨ Neu“ (<id>.v2.*, 5.41.0, docs/ideen-5.39);
+        # the clip's steps ask r.v2 where the two differ, r.sec(key) opens a section of the new panel (nothing in the classic one)
+        self.both = both
         self.device, self.query, self.settings, self.sky, self.order = device, query, settings or {}, sky, order
         self.answers = answers          # {api path: JSON} the demo does not have (a path ending in / means every path below it,
         #                                 one with ?… only that address, e.g. api/layout?house=x)
@@ -148,8 +152,10 @@ def clip(cid, cat, title, desc, keys="", **kw):
 class Rec:
     """the browser of one clip and everything it logs for the video"""
 
-    def __init__(self, browser, clip_, lang, slow, frames_dir):
+    def __init__(self, browser, clip_, lang, slow, frames_dir, ui="classic"):
         self.b, self.clip, self.lang, self.slow, self.dir = browser, clip_, lang, slow, Path(frames_dir)
+        self.ui = ui                    # the edit panel it is filmed with: "classic" or "v2" („✨ Neu“, a clip with both=True)
+        self.v2 = ui == "v2"
         self.phone = clip_.device == "phone"
         # a clip may bring its own browser size (the trailer's upright shots: tools/trailer/shots.py upright())
         self.view = getattr(clip_, "view", None) or (PHONE if self.phone else VIEW)
@@ -170,6 +176,8 @@ class Rec:
         answers = c.answers() if callable(c.answers) else (c.answers or {})
         self.ctx.add_init_script(HOOK % (json.dumps({**LOOK, "language": self.lang, **c.settings}), json.dumps(answers)))
         self.ctx.add_init_script(PANEL_JS)
+        # every clip starts with „Klassisch“ (its prep may use the classic panel, e.g. the house list); „✨ Neu“ comes after the prep (record)
+        self.ctx.add_init_script("try { localStorage.setItem('fp.ui', 'classic'); localStorage.removeItem('fp.ui.open'); } catch (e) {}")
         self.panel = None
         self.pg = pg = self.ctx.new_page()
         self.prompt = None              # the answer to the page's next prompt() (None: its suggestion)
@@ -229,6 +237,30 @@ class Rec:
 
     def js(self, expr, arg=None):
         return self.pg.evaluate(expr, arg) if arg is not None else self.pg.evaluate(expr)
+
+    # ---------- the new panel („✨ Neu“, a clip filmed with both panels) ----------
+
+    def sec(self, key, nth=0):
+        """„✨ Neu“: open the section key of the panel (a click on its head, as a person would) when it is shut; nothing with
+        „Klassisch“, where every field is open anyway"""
+        if not self.v2:
+            return self
+        sel = f"#propsBody .v2Sec[data-sec={key}]"
+        if self.pg.locator(sel).count() and "open" not in (self.loc(sel, nth).get_attribute("class") or ""):
+            self.click(f"{sel} > .hd", nth=nth)
+            self.wait(500)
+        return self
+
+    def tab(self, key):
+        """„✨ Neu“: the tab key of a room's panel; nothing with „Klassisch“"""
+        if self.v2:
+            self.click(f"#v2RoomTabs [data-tab={key}]")
+            self.wait(500)
+        return self
+
+    def inp(self, sec, nth=0, cls="entPicker"):
+        """the search field of the nth entity picker: with „Klassisch“ counted over the whole panel, with „✨ Neu“ only in section sec"""
+        return f"#propsBody .v2Sec[data-sec={sec}] .{cls} input[type=search]" if self.v2 else f"#propsBody .{cls} input[type=search]"
 
     # ---------- what the clip says ----------
 
@@ -419,18 +451,21 @@ class Rec:
                 "phone": self.phone, "view": self.view, "dsf": self.dsf, "start": self.pos_start, "panel": self.panel}
 
 
-def record(browser, clip_, lang, slow, workdir):
-    """play one clip, return what the video is made of"""
+def record(browser, clip_, lang, slow, workdir, ui="classic"):
+    """play one clip, return what the video is made of (ui: the edit panel it is filmed with)"""
     fdir = Path(workdir) / "frames"
     if fdir.exists():
         shutil.rmtree(fdir)
     fdir.mkdir(parents=True)
-    r = Rec(browser, clip_, lang, slow, fdir)
+    r = Rec(browser, clip_, lang, slow, fdir, ui)
     r.open()
     if clip_.prep:
         clip_.prep(r)
         r.pg.wait_for_timeout(800)
         r.moves, r.clicks, r.steps = [], [], []
+    if r.v2:                            # „✨ Neu“ from now on (the switch at the top of the edit mode; hidden in the live mode: a click by script)
+        r.pg.evaluate("document.querySelector('#uiSwitch [data-ui=v2]')?.click()")
+        r.pg.wait_for_timeout(800)
     r.pos_start = r.pos
     r.start()
     try:

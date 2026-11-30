@@ -2,6 +2,13 @@
 
 Die deutsche Fassung von [CHANGELOG.md](../CHANGELOG.md), für den Zeitstrahl (`tools/make_timeline.py`). Jede neue Version kommt in beide Dateien, mit denselben Abschnitten und denselben Punkten (Neu = Added, Verbessert = Changed, Repariert = Fixed, Entfernt = Removed); `tests/test_make_timeline.py` prüft das.
 
+## [5.41.0] - 2026-12-01
+### Neu
+- **🎬 Die Fenster- und Tür-Videos der Anleitung auch mit „✨ Neu“** (Schritt 2 des Plans in docs/ideen-5.39; der Besitzer: „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“): „Ein Fenster einstellen“, „Fenster mit zwei Kontakten“, „Fenster mit fester Scheibe“, „Fenster über der Tür“, „Rollladen an der Schiebetür“, „Lichtschacht“ und „Eingang: Außentreppe und Vordach“ werden jetzt zweimal gefilmt, mit „Klassisch“ und mit „✨ Neu“ (dort die Flügel im Bild des Fensters, die Abschnitte aufgeklappt, wie man es selbst tut). Die Anleitung zeigt jedem die Fassung seiner Leiste (5.39.0); das Schild „Klassisch · ✨ Neu kommt noch“ verschwindet bei diesen. Das Film-Werkzeug filmt einen Clip mit `both=True` zweimal (`tools/guide/recorder.py`, `--ui` zum Ausprobieren).
+
+### Repariert
+- **✨ Neu: ein Fenster hatte höchstens 4 Flügel** (gefunden beim Vergleichen beider Leisten für die Videos): „Klassisch“ erlaubt bis 8 („Anzahl Flügel“). Unter „Flügel & Öffnen“ bietet die Anzahl ab 4 jetzt immer einen mehr an, bis 8. Jedes andere Feld der Türen und Fenster gibt es auch in „✨ Neu“ (einzeln verglichen bei 11 Türen und Fenstern der Demo; die Liste in docs/ideen-5.39).
+
 ## [5.40.0] - 2026-11-30
 ### Neu
 - **🧱 Ein Speicher: eine Decke nur über einem Teil des Dachgeschosses** (#786, Mario: „es gibt noch eine Betondecke über dem Dachgeschoß, aber nur auf der einen Seite, wo nicht das Treppenhaus sitzt … sodass der hintere Teil offen bleibt“; die Wahl des Besitzers aus den Beispielbildern in docs/ideen-5.40): ein Raum auf der Dach-Etage (Dachstuhl, Spitzboden) war schon die Decke über dem Geschoss darunter, so weit er gezeichnet ist, aber mit dem Dach auf einem Kniestock lag diese Decke höher als die Schrägen und ragte wie ein Brett aus dem Dach. Jetzt werden die Decke und der Boden des Raums an den Dachschrägen abgeschnitten, wie die Wände unter dem Dach (#260), in jedem Design (auch im Hologramm); was nicht gezeichnet ist, bleibt offen bis unters Dach, eine Luke wird eine „Bodenöffnung“. Das Panel des Raums sagt das („🧱 Ein Raum auf der Dach-Etage ist auch die Decke über dem Geschoss darunter …“), in „✨ Neu“ im ersten Reiter, „🔍 Einstellung suchen“ findet es. Ein Video in der Anleitung: „Speicher: eine Decke nur über einem Teil des Dachgeschosses“.

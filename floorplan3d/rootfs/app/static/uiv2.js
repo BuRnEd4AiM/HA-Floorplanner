@@ -108,6 +108,12 @@ export function setPaneKind(o, i, kind) {
   if (arr.some((h) => h !== base)) o.paneHinges = arr; else delete o.paneHinges;
   return o;
 }
+/** the numbers of panes the new panel offers for a window with n: 1 to 4, and from 4 on always one more, up to MAX_PANES as in the classic
+ *  field „Anzahl Flügel“ (found comparing both panels for the video guide, docs/ideen-5.39: it stopped at 4) */
+export function paneCountChoices(n, max = MAX_PANES) {
+  const k = Math.max(1, Math.min(max, Math.round(+n || 1)));
+  return Array.from({ length: Math.min(max, Math.max(4, k + 1)) }, (_, i) => i + 1);
+}
 /** the number of panes of window o (the field „Anzahl Flügel“ of props.js): the style stays its look, the number overrides its panes */
 export function setPaneCount(o, n) {
   if (o?.type !== 'window' || o.style === 'fixed') return o;

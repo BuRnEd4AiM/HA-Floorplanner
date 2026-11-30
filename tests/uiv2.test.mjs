@@ -244,3 +244,13 @@ test('#753 / #754: a stair, a door and a window have a section „Aussehen“ th
   assert.deepEqual(U.summary('stair', 'look', { rail: '#232528' }), ['v2.sum.ownColors', {}]);
   assert.equal(U.summary('stair', 'look', {}), null);
 });
+
+test('the pane count of the new panel goes up to 8 like the classic field (5.41.0, found comparing both panels)', () => {
+  assert.deepEqual(U.paneCountChoices(1), [1, 2, 3, 4]);
+  assert.deepEqual(U.paneCountChoices(3), [1, 2, 3, 4]);
+  assert.deepEqual(U.paneCountChoices(4), [1, 2, 3, 4, 5]);                 // from 4 on one more each time
+  assert.deepEqual(U.paneCountChoices(6), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(U.paneCountChoices(8), [1, 2, 3, 4, 5, 6, 7, 8]);        // never more than MAX_PANES
+  assert.deepEqual(U.paneCountChoices(99), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(U.paneCountChoices(undefined), [1, 2, 3, 4]);
+});

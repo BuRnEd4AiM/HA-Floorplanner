@@ -559,7 +559,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
 | 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
-| **Zusammen** | **1476** | **2** | **175** | **92** | |
+| 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
+| **Zusammen** | **1477** | **2** | **178** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3670,3 +3671,13 @@ Marios Wunsch (30.11.): eine Betondecke über dem Dachgeschoss nur vorne, neben 
 | 247.2 | Demo: Bearbeiten → Etage „Dach“ → Werkzeug „Raum“ → nur über der vorderen Hälfte einen Raum zeichnen | Rechts steht „🧱 Ein Raum auf der Dach-Etage ist auch die Decke …“ | ❓ |
 | 247.3 | Dann „Ganzes Haus“ von vorne und von der Seite ansehen | Die Decke ragt nicht aus dem Dach, das Dach bleibt zu | ❓ |
 | 247.4 | Video „Speicher: eine Decke nur über einem Teil des Dachgeschosses“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |
+
+## 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“
+Schritt 2 des Plans (`docs/ideen-5.39`), nachts gebaut; dein „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 248.1 | Die 7 Videos mit „✨ Neu“ aufgenommen (`--ui v2`); Felder von 11 Türen und Fenstern der Demo in beiden Leisten verglichen; Browser-Test `79_ui_v2` (8 Flügel) | Alle Videos laufen durch, nur die Flügelzahl fehlte | ✅ (2026-12-01, Claude) |
+| 248.2 | Demo, „✨ Neu“: ein Fenster anklicken → „Flügel & Öffnen“ → „4“, dann „5“ … bis „8“ | 8 Flügel im Bild, kein „9“ | ❓ |
+| 248.3 | Nach dem Merge und den neuen Videos: Anleitung mit „✨ Neu“, „Fenster“ suchen | Die Fenster-Videos tragen das Schild „✨ Neu“ und zeigen die neue Leiste | ❓ |
+| 248.4 | Dasselbe mit „Klassisch“ | Dieselben Videos mit der klassischen Leiste, unten „▶ Dasselbe mit „✨ Neu““ | ❓ |

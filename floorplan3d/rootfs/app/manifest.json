@@ -1,6 +1,6 @@
 {
- "version": "5.40.0",
- "buildHash": "90aa1052b1b211eb6fdc81670d20ec5976dd478e1acd7383238ba9cbd3bf14c4",
+ "version": "5.41.0",
+ "buildHash": "71072b81c684ba0c629ee5290fd9663bc7445888594440610528194e4d4ac567",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -505,11 +505,11 @@
   "static/traincard.js": "25b2fc39e0f56fc2cae6c1b6e04106981dff72ba2cd86cbe7ae5f3ce4a6e5c49",
   "static/trains.js": "ea4447825c2b57bd7d4395a3aa9c1b6248e7d94881518bfe59245a0246237e92",
   "static/tvmount.js": "0430496105a1ff8752f1bb4c94f2bd121c39914d769bc6fc096685759133d6d6",
-  "static/uiv2.js": "d4cbecb45b99532dac20f57078a221ec6c536d1e016a3b797a926dbcb2dd5a58",
+  "static/uiv2.js": "92602f9d0f238c8c040b318777e856ff39a8ea86f64c7dab6d71a23b638ec573",
   "static/uiv2homeui.js": "0a48def24a9ec894f027d3a838c524e77b02c604590444351dc67d477dd957e6",
   "static/uiv2more.js": "27fda4af22e12574bf621043ed72d128b75a8940ca341b328db382bc151f4124",
   "static/uiv2tools.js": "0999add3f4e8c6b1dffbf4232eab26a5f49a914ebd5b33cb966aa369927167d6",
-  "static/uiv2ui.js": "f7de1241fc06cfd2dd4fd78da812c2f0966d58f9ac541f48cf7193e9f115c542",
+  "static/uiv2ui.js": "a6f8c87a1cf7a8233d6450cad3201e69d92e99b90cd6a8dfcb599f9486a52e9e",
   "static/undotoast.js": "2a75c0ccd50b9f4dbfcf25e3fde0397fc3801395412f62155d7191daa042063f",
   "static/usedbyui.js": "7a85bfd58ccf0f485e2b37db0c9043000e198330cfd15f46ff686485f654a885",
   "static/userlocks.js": "5a8e2b6ed8f1a7d573e7137c95022c34eaf9aaae83f4a9c26d6bb4743caa7d19",

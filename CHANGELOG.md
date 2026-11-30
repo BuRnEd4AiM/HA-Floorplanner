@@ -2,6 +2,13 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.41.0] - 2026-12-01
+### Added
+- **🎬 The window and door videos of the guide also with „✨ Neu“** (step 2 of the plan in docs/ideen-5.39; the owner: „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“): „Ein Fenster einstellen“, „Fenster mit zwei Kontakten“, „Fenster mit fester Scheibe“, „Fenster über der Tür“, „Rollladen an der Schiebetür“, „Lichtschacht“ and „Eingang: Außentreppe und Vordach“ are filmed twice now, with „Klassisch“ and with „✨ Neu“ (there the panes in the picture of the window, the sections opened as one would). The guide shows each viewer the one of their panel (5.39.0); the sign „Klassisch · ✨ Neu kommt noch“ goes away for these. The recorder films a clip marked `both=True` twice (`tools/guide/recorder.py`, `--ui` to try one).
+
+### Fixed
+- **✨ Neu: a window had at most 4 panes** (found comparing both panels for the videos): „Klassisch“ allows up to 8 („Anzahl Flügel“). Under „Flügel & Öffnen“ the count now offers one more from 4 on, up to 8. Every other field of the doors and windows is there in „✨ Neu“ too (compared one by one for 11 doors and windows of the demo; the list in docs/ideen-5.39).
+
 ## [5.40.0] - 2026-11-30
 ### Added
 - **🧱 A loft: a ceiling over only part of the attic storey** (#786, Mario: „es gibt noch eine Betondecke über dem Dachgeschoß, aber nur auf der einen Seite, wo nicht das Treppenhaus sitzt … sodass der hintere Teil offen bleibt“; the owner's choice from the example pictures in docs/ideen-5.40): a room drawn on the roof floor (Dachstuhl, the loft) was already the ceiling over the storey below where it is drawn, but with the roof on a knee wall that ceiling lay higher than the slopes and stuck out of the roof like a board. Now the ceiling and the room's floor are cut where they meet the slopes, as the walls under the roof are (#260), in every design (also the hologram); what is not drawn stays open up to the roof, a hatch is a „Bodenöffnung“. The room's panel says so („🧱 Ein Raum auf der Dach-Etage ist auch die Decke über dem Geschoss darunter …“), in „✨ Neu“ in the first tab, found by „🔍 Einstellung suchen“. A video in the guide: „Speicher: eine Decke nur über einem Teil des Dachgeschosses“.

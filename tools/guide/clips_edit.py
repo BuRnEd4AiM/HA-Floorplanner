@@ -287,28 +287,47 @@ def window_room(r):
       {"de": "Ein Fenster anklicken: wie viele Flügel, wo jeder Flügel angeschlagen ist (kippen, links, rechts oder fest), der Kontakt aus Home Assistant (und auf Wunsch ein zweiter für „gekippt“), dazu ein Rollladen oder ein Vorhang, der nach links, rechts oder zur Mitte aufgeht.",
        "en": "Click a window: how many panes, where each pane is hinged (tilt, left, right or fixed), the contact from Home Assistant (and, if you like, a second one for “tilted”), and a roller shutter or a curtain that opens to the left, the right or from the middle."},
       "Fenster Flügel Fensterflügel Anschlag kippen Drehflügel fest Kontakt Fensterkontakt Rollladen Rolladen Vorhang Gardine aufziehen mittig window pane sash hinge tilt turn fixed contact sensor shutter blind curtain",
-      query="mode=edit", prep=window_room)
+      query="mode=edit", prep=window_room, both=True)
 def _(r):
     r.say("Klicke das Fenster an: rechts stehen seine Einstellungen.", "Click the window: its settings are on the right.")
     p = r.js("window.__fp.openingCenter('guideWin')")
     r.click(p["x"], p["y"])
     r.wait(1200)
-    r.say("„Anzahl Flügel“: 2 macht zwei Flügel daraus.", "“Panes”: 2 makes two panes of it.")
-    r.click("#winPanes")
-    r.pg.keyboard.press("Control+A")
-    r.type("2")
-    r.key("Tab")
-    r.wait(1400)
-    r.say("Jeder Flügel hat seinen Anschlag: der linke geht links auf …", "Each pane has its hinge: the left one opens on the left …")
-    r.click("#winHinge1")
-    r.loc("#winHinge1").select_option("left")
-    r.wait(900)
-    r.say("… der rechte rechts. „Fest“ wäre ein Flügel, der nie aufgeht.", "… the right one on the right. “Fixed” would be a pane that never opens.")
-    r.click("#winHinge2")
-    r.loc("#winHinge2").select_option("right")
-    r.wait(1200)
+    if r.v2:                                                           # ✨ Neu: the window as a picture, its panes to tap
+        r.say("„Flügel & Öffnen“: „2“ macht zwei Flügel daraus.", "“Panes & opening”: “2” makes two panes of it.")
+        r.sec("panes")
+        r.click("#v2PaneCount [data-n='2']")
+        r.wait(1400)
+        r.say("Jeder Flügel hat seinen Anschlag: den linken im Bild antippen, „Drehen, Scharnier links“ …",
+              "Each pane has its hinge: tap the left one in the picture, “Turn, hinge left” …")
+        r.click("#v2Window [data-pane='0']")
+        r.wait(700)
+        r.click("#v2PaneMenu [data-kind=left]")
+        r.wait(900)
+        r.say("… den rechten: „Drehen, Scharnier rechts“. „Fest“ wäre ein Flügel, der nie aufgeht.",
+              "… the right one: “Turn, hinge right”. “Fixed” would be a pane that never opens.")
+        r.click("#v2Window [data-pane='1']")
+        r.wait(700)
+        r.click("#v2PaneMenu [data-kind=right]")
+        r.wait(1200)
+    else:
+        r.say("„Anzahl Flügel“: 2 macht zwei Flügel daraus.", "“Panes”: 2 makes two panes of it.")
+        r.click("#winPanes")
+        r.pg.keyboard.press("Control+A")
+        r.type("2")
+        r.key("Tab")
+        r.wait(1400)
+        r.say("Jeder Flügel hat seinen Anschlag: der linke geht links auf …", "Each pane has its hinge: the left one opens on the left …")
+        r.click("#winHinge1")
+        r.loc("#winHinge1").select_option("left")
+        r.wait(900)
+        r.say("… der rechte rechts. „Fest“ wäre ein Flügel, der nie aufgeht.", "… the right one on the right. “Fixed” would be a pane that never opens.")
+        r.click("#winHinge2")
+        r.loc("#winHinge2").select_option("right")
+        r.wait(1200)
     r.say("Der Kontakt aus Home Assistant: ist er offen, steht das Fenster auch im Bild offen.", "The contact from Home Assistant: when it is open, the window is open in the picture too.")
-    r.click("#propsBody .entPicker input[type=search]", nth=0)
+    r.sec("contact")
+    r.click(r.inp("contact"), nth=0)
     r.type("fenster wohn" if r.lang == "de" else "fenster wohn")
     r.wait(500)
     r.click("#propsBody .entItem[data-id='binary_sensor.fenster_wohnzimmer']")
@@ -317,6 +336,7 @@ def _(r):
     r.move("#tiltContact")
     r.wait(1600)
     r.say("„Vorhang / Rollladen“ anhaken.", "Tick “Curtain / roller shutter”.")
+    r.sec("shutter")
     r.click("#openShutter")
     r.wait(1200)
     r.say("„Vorhangart“: ein Rollladen, ein Vorhang nach links oder rechts, oder einer, der sich in der Mitte teilt.",
@@ -325,14 +345,14 @@ def _(r):
     r.loc("#curtainStyle").select_option("split")
     r.wait(1800)
     r.say("Darunter der Rollladen oder Vorhang aus Home Assistant: er steht im Bild, wie er wirklich steht.", "Below it the cover from Home Assistant: it stands in the picture as it really does.")
-    r.click("#propsBody .entPicker input[type=search]", nth=2)          # after the contact and the tilt contact (#624)
+    r.click(r.inp("shutter"), nth=0 if r.v2 else 2)                   # classic: after the contact and the tilt contact (#624)
     r.type("rollladen wohn")
     r.wait(500)
     r.click("#propsBody .entItem[data-id='cover.wohnzimmer']")
     r.wait(2400)
     r.poster()
     r.say("Unter „Einzelne Flügel“ bekommt auf Wunsch jeder Flügel seinen eigenen Kontakt.", "Under “Individual panes” each pane can get a contact of its own.")
-    r.move("#propsBody .entPicker input[type=search]", nth=3)
+    r.move(r.inp("contact"), nth=2 if r.v2 else 3)                    # ✨ Neu: in „Home Assistant“ after the contact and the tilt contact
     r.wait(2200)
 
 
@@ -341,18 +361,26 @@ def _(r):
       {"de": "Ein Dreh-Kipp-Fenster mit einem Flügel bekommt zwei Kontakte: „Kontakt“ meldet offen, „Kontakt gekippt“ meldet gekippt. Gekippt wird das Fenster gelb und kippt nach innen (wie weit: „Kippwinkel“), offen wird es rot und geht auf, zu hat es einen grünen Rahmen.",
        "en": "A tilt-and-turn window with one pane gets two contacts: “Contact” reports open, “Tilt contact” reports tilted. Tilted, the window turns yellow and tilts in (how far: “Tilt angle”); open, it turns red and swings open; shut, it has a green frame."},
       "Fenster gekippt kippen Kipp Dreh-Kipp Drehkipp zwei Kontakte zweiter Kontakt Fensterkontakt offen geschlossen gelb Griff Fenstergriff Kippwinkel Winkel Grad window tilted tilt turn two contacts second contact handle sensor open closed yellow tilt angle degrees",
-      query="mode=edit", prep=window_room)
+      query="mode=edit", prep=window_room, both=True)
 def _(r):
     r.say("Klicke das Fenster an: es hat einen Flügel.", "Click the window: it has one pane.")
     p = r.js("window.__fp.openingCenter('guideWin')")
     r.click(p["x"], p["y"])
     r.wait(1200)
-    r.say("Es geht links auf: „Fenster öffnet“ auf „Links angeschlagen“.", "It opens on the left: “Window opens” to “Left hinged”.")
-    r.click("#winHinge")
-    r.loc("#winHinge").select_option("left")
+    if r.v2:                                                           # ✨ Neu: the pane in the picture
+        r.say("Es geht links auf: den Flügel im Bild antippen, „Drehen, Scharnier links“.", "It opens on the left: tap the pane in the picture, “Turn, hinge left”.")
+        r.sec("panes")
+        r.click("#v2Window [data-pane='0']")
+        r.wait(700)
+        r.click("#v2PaneMenu [data-kind=left]")
+    else:
+        r.say("Es geht links auf: „Fenster öffnet“ auf „Links angeschlagen“.", "It opens on the left: “Window opens” to “Left hinged”.")
+        r.click("#winHinge")
+        r.loc("#winHinge").select_option("left")
     r.wait(1000)
     r.say("„Kontakt“: der Sensor, der „offen“ meldet.", "“Contact”: the sensor that reports “open”.")
-    r.click("#propsBody .entPicker input[type=search]", nth=0)
+    r.sec("contact")
+    r.click(r.inp("contact"), nth=0)
     r.type("terrasse")
     r.wait(500)
     r.click("#propsBody .entItem[data-id='binary_sensor.fenster_wz_offen']")
@@ -375,6 +403,7 @@ def _(r):
     r.poster()
     r.say("Zu wenig zu sehen? „Kippwinkel (°)“ sagt, wie weit der Flügel im Bild kippt: normal 14°, hier 35°.",
           "Hard to see? “Tilt angle (°)” says how far the pane tilts in the picture: 14° normally, 35° here.")
+    r.sec("more")                                                      # ✨ Neu: under „Mehr“
     r.click("#tiltDeg")
     r.pg.keyboard.press("Control+A")
     r.type("35")
@@ -420,13 +449,14 @@ def tall_window_room(r):
       {"de": "Ein bodentiefes Fenster, das nur oben aufgeht: „Feste Scheibe unten“ macht den unteren Teil fest (z. B. bis 1,10 m), der Flügel darüber hat den Kontakt, kippt und geht auf. Nur er wird gelb oder rot, die feste Scheibe bleibt klar. „Feste Scheibe oben“ ist ein festes Oberlicht. Neu einsetzen: „Bodentief, unten fest“.",
        "en": "A floor-length window that only opens at the top: “Fixed glass below” makes the lower part fixed (e.g. up to 1.10 m); the pane above has the contact, tilts and opens. Only it turns yellow or red, the fixed glass stays clear. “Fixed glass above” is a fixed transom. To put one in: “Floor-length, fixed below”."},
       "Fenster feste Scheibe unten oben Unterlicht Oberlicht bodentief fest verglast Festverglasung Kämpfer Flügel oben window fixed glass below above transom floor-length fixed glazing pane at the top",
-      query="mode=edit", prep=tall_window_room)
+      query="mode=edit", prep=tall_window_room, both=True)
 def _(r):
     r.say("Klicke das Fenster an: es geht vom Boden bis 2,20 m.", "Click the window: it goes from the floor up to 2.20 m.")
     p = r.js("window.__fp.openingCenter('guideWin')")
     r.click(p["x"], p["y"])
     r.wait(1200)
     r.say("Nur oben geht es auf: „Feste Scheibe unten“ auf 1,1 m.", "Only the top opens: “Fixed glass below” to 1.1 m.")
+    r.sec("fixed")                                                     # ✨ Neu: the section „Feste Scheibe“
     r.click("#fixedBelow")
     r.pg.keyboard.press("Control+A")
     r.type("1.1")
@@ -436,11 +466,18 @@ def _(r):
           "Below there is fixed glass now, above it a bar and the pane that tilts and opens.")
     r.wait(1800)
     r.say("Der Flügel geht links auf, wie ein Dreh-Kipp-Fenster.", "The pane opens on the left, like a tilt-and-turn window.")
-    r.click("#winHinge")
-    r.loc("#winHinge").select_option("left")
+    if r.v2:                                                           # ✨ Neu: the pane in the picture
+        r.sec("panes")
+        r.click("#v2Window [data-pane='0']")
+        r.wait(700)
+        r.click("#v2PaneMenu [data-kind=left]")
+    else:
+        r.click("#winHinge")
+        r.loc("#winHinge").select_option("left")
     r.wait(1000)
     r.say("Der Kontakt gehört zum Flügel, darunter der Kontakt „gekippt“.", "The contact belongs to the pane, below it the tilt contact.")
-    r.click("#propsBody .entPicker input[type=search]", nth=0)
+    r.sec("contact")
+    r.click(r.inp("contact"), nth=0)
     r.type("terrasse")
     r.wait(500)
     r.click("#propsBody .entItem[data-id='binary_sensor.fenster_wz_offen']")
@@ -458,6 +495,7 @@ def _(r):
     r.js("""clearInterval(window.__guideHold); window.__guideHold = setInterval(() => window.__fp.fakeState('binary_sensor.fenster_wz_offen', 'on'), 150)""")
     r.wait(3000)
     r.say("„Feste Scheibe oben“ ist ein festes Oberlicht über dem Flügel, zum Beispiel 0,4 m.", "“Fixed glass above” is a fixed transom over the pane, for example 0.4 m.")
+    r.sec("fixed")
     r.click("#fixedAbove")
     r.pg.keyboard.press("Control+A")
     r.type("0.4")
@@ -496,7 +534,7 @@ def high_door_room(r):
       {"de": "In einer hohen Wand sitzt über der Terrassentür ein eigenes Fenster, mit Wand dazwischen: „＋ Fenster darüber“ setzt es in gleicher Breite darüber. Jedes hat seinen eigenen Kontakt und Rollladen. „⇅ Darüber“ / „⇅ Darunter“ wählt das andere; im 2D-Plan ist das obere gestrichelt, ein zweiter Klick wählt das andere. Auch im Import: gleiches „at“, die Höhen dürfen sich nicht überschneiden.",
        "en": "In a high wall a window of its own sits over the terrace door, with wall in between: “＋ Window above” puts it there in the same width. Each has its own contact and roller shutter. “⇅ Above” / “⇅ Below” selects the other one; in the 2D plan the upper one is dashed, a second click picks the other. In the import too: the same “at”, the heights must not overlap."},
       "Fenster über Tür Oberlicht Fenster darüber übereinander zwei Öffnungen gleiche Stelle hohe Wand window above door stacked two openings same place high wall clerestory",
-      query="mode=edit", prep=high_door_room)
+      query="mode=edit", prep=high_door_room, both=True)
 def _(r):
     r.say("Die Wände sind hier 3,80 m hoch. Klicke die Terrassentür an.", "The walls are 3.80 m high here. Click the terrace door.")
     p = r.js("window.__fp.openingCenter('guideDoor')")
@@ -560,13 +598,14 @@ def door_floor(r):
        "en": "Click a door: “Curtain / roller shutter” is there for doors too now. “Number of roller shutters (motors)”: a wide sliding door often has "
              "two side by side, each with its own entity. In 3D each one moves by itself; its card has “All · 1 · 2” on top."},
       "Schiebetür Terrassentür Tür zwei Motoren nebeneinander links rechts Alle sliding door patio door two motors side by side left right all",
-      query="mode=edit", prep=door_floor)
+      query="mode=edit", prep=door_floor, both=True)
 def _(r):
     r.say("Klicke die Schiebetür zur Terrasse an.", "Click the sliding door to the terrace.")
     p = r.js("window.__fp.openingCenter('u7')")
     r.click(p["x"], p["y"])
     r.wait(1200)
     r.say("„Vorhang / Rollladen“ gibt es jetzt auch bei Türen.", "“Curtain / roller shutter” is there for doors too now.")
+    r.sec("shutter")                                                   # ✨ Neu: the section „Rollladen / Vorhang“
     r.move("#openShutter")
     r.wait(1600)
     r.say("„Anzahl Rollläden (Motoren)“: 2, für zwei Rollläden nebeneinander.", "“Number of roller shutters (motors)”: 2, for two side by side.")
@@ -2344,7 +2383,7 @@ def well_view(r):
       {"de": "Ein Kellerfenster unter dem Rasen bekommt von selbst einen Lichtschacht: ein Schacht aus Beton mit Gitterrost, 10 cm über dem Boden; Rasen, Wege und Plateau sind darüber ausgeschnitten. Beim Fenster „🔆 Lichtschacht“: an oder aus, Breite und Tiefe. Liegt das Fenster über dem Boden (Gelände tiefer), braucht es keinen.",
        "en": "A basement window under the lawn gets a light well by itself: a concrete well with a grating, 10 cm over the ground; lawn, paths and plateau are cut open over it. At the window “🔆 Light well”: on or off, width and depth. A window over the ground (terrain lower) needs none."},
       "Lichtschacht Kellerfenster Kellerschacht Gitterrost Schacht Keller Fenster unter der Erde light well basement window window well area well grating cellar window",
-      query="mode=edit", prep=well_view)
+      query="mode=edit", prep=well_view, both=True)
 def _(r):
     r.say("Im Keller liegt das Fenster hinten unter dem Rasen. Davor zeichnet der Plan den Lichtschacht mit seinem Gitter.",
           "In the basement the window at the back lies under the lawn. In front of it the plan draws the light well with its grating.")
@@ -2354,6 +2393,7 @@ def _(r):
     x, y = r.pg.evaluate("window.__fp.plan().toClient(3, 7)")
     r.click(x, y)
     r.wait(1200)
+    r.sec("well")                                                      # ✨ Neu: the section „Lichtschacht“
     r.loc("#wellBox").scroll_into_view_if_needed()
     r.move("#wellOn")
     r.wait(1800)
@@ -2499,7 +2539,7 @@ def _(r):
              "stainless with bars. At the front door: “＋ Canopy over the door”, a wooden shed roof on two posts (tiles, metal or glass)."},
       "Außentreppe Eingang Haustür Stufen Stufenzahl Treppenstufen Geländer links rechts Handlauf Edelstahl Vordach Pultdach Pfosten Podest "
       "Reihenhaus outdoor steps entrance front door steps number of steps railing left right handrail stainless steel canopy porch roof posts landing terraced house",
-      query="mode=edit", prep=terraced_house())
+      query="mode=edit", prep=terraced_house(), both=True)
 def _(r):
     r.say("Ein Reihenhaus: vorne liegt der Boden 65 cm tiefer als das Erdgeschoss (⛰ Gelände).",
           "A terraced house: in front the ground lies 65 cm lower than the ground floor (⛰ Terrain).")
@@ -2528,6 +2568,7 @@ def _(r):
     r.wait(600)
     r.js("window.__fp.select('opening', 'tDoor')")
     r.wait(1000)
+    r.sec("porch")                                                     # ✨ Neu: the section „Vordach“
     r.loc("#porchAdd").scroll_into_view_if_needed()
     r.click("#porchAdd")
     r.wait(1600)
