@@ -179,11 +179,16 @@ def png(w, h):
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
 Path(f"{S}/bg.png").write_bytes(png(200, 100))
 pg2.click("#bgPanel > summary"); pg2.wait_for_timeout(200)
-pg2.set_input_files("#bgFile", f"{S}/bg.png"); pg2.wait_for_timeout(900)
+pg2.set_input_files("#bgFile", f"{S}/bg.png")
+try:                                                  # the upload, then the plan: on a slow runner more than the 900 ms waited before (#826)
+    pg2.wait_for_function("window.__fp.layout.floors[0].bg && document.querySelectorAll('#plan2d image').length === 1", timeout=15000)
+except Exception:
+    pass
+pg2.wait_for_timeout(300)
 bg = pg2.evaluate("window.__fp.layout.floors[0].bg")
 check("background image uploaded and stored on the floor", bg and bg["ar"] == 0.5 and bg["w"] == 12, bg)
 check("background image is drawn in the 2D plan", pg2.locator("#plan2d image").count() == 1)
-check("background file is served", pg2.evaluate(f"fetch('api/backgrounds/{bg['img']}').then(r => r.headers.get('content-type'))") == "image/png")
+check("background file is served", bool(bg) and pg2.evaluate(f"fetch('api/backgrounds/{bg['img']}').then(r => r.headers.get('content-type'))") == "image/png")
 pg2.once("dialog", lambda d: d.accept("13.1234"))   # units are imperial here: 13.1234 ft = 4 m
 pg2.click("#bgCalib"); pg2.wait_for_timeout(200)
 for (x, z) in [(0, 0), (2, 0)]:

@@ -1837,7 +1837,7 @@ function renderFloorPanel() { floorPanel.render(); }
 const roofEdit = initRoofEdit({ t, layout: () => layout, floorIdx: () => floorIdx, roofBox: (i) => roofBox(i), roofInto: (box, f, r) => floorPanel.roofInto(box, f, r),
   fields: { inp, lenInput }, snapshot: () => snapshot(), changed: () => changed(), preview: () => build(), settings: () => settings, saveSettings: () => commitSettings(),
   uid: () => uid(), fmtLen: (m) => fmtLen(m), select: (sel) => { selection = sel; lockedSel = false; refreshSelection(); }, houseName: () => hs.current()?.name || '',
-  setStatus: (x) => setStatus(x) });
+  setStatus: (x) => setStatus(x), deleteRoof: (id) => { snapshot(); deleteItem({ kind: 'roof', id }); } });
 const addFloorOf = (kind) => floorPanel.addFloorOf(kind);
 const moveFloor = (dir) => floorPanel.moveFloor(dir);
 /* Automatic rooms (#17): one room for every closed loop of walls that is not a room yet */

@@ -68,6 +68,7 @@ FINISHES = {
 }
 COVERINGS = tuple(k for k, on in FINISHES.items() if "floor" in on)
 ROOF_COVERS = ("tiles", "beaver", "slate", "metal")              # static/rooflook.js COVER_KEYS (#752)
+CHEEKS = ("facade", "metal")                                      # static/rooflook.js CHEEKS: a dormer's front and cheeks (#823)
 FACADE_FINISHES = tuple(k for k, on in FINISHES.items() if "facade" in on)
 _HEX6 = re.compile(r"#[0-9a-fA-F]{6}")
 
@@ -1212,6 +1213,10 @@ def _roof(rep, path, spec, part=False):
             roof["cover"] = spec["cover"]
         elif spec.get("cover") is not None:
             rep.warn(f"{path}.cover", f"cover must be one of {', '.join(ROOF_COVERS)}, ignored (smooth)")
+        dl = _dormer_look(rep, f"{path}.dormerLook", spec.get("dormerLook"))   # all dormers on their own (#823)
+        if dl is not None:
+            roof["dormerLook"] = dl
+        roof.update(_cheeks(rep, path, spec, "dormerCheeks", "dormerCheekColor", one=False))
     if typ == "shed":                                     # a shed roof (#628): the edge of its base box that is high
         high = spec.get("high", "z0")
         if high not in SHED_HIGH:
@@ -1317,9 +1322,49 @@ DORMER_TYPES = {"gable", "flat", "shed"}
 MAX_DORMERS = 20
 
 
+def _dormer_look(rep, path, v):
+    """the own look of dormer roofs (#823, static/rooflook.js dormerRoof): {color, cover}, only what is valid (color without it: the main
+    roof's a little darker; cover without it: smooth); None when not given"""
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        rep.warn(path, "must be an object {\"color\": \"#rrggbb\", \"cover\": ...}, ignored")
+        return None
+    o = {}
+    if isinstance(v.get("color"), str) and _HEX6.fullmatch(v["color"]):
+        o["color"] = v["color"].lower()
+    elif v.get("color") is not None:
+        rep.warn(f"{path}.color", "color must be a colour '#rrggbb', ignored (the main roof's, a little darker)")
+    if v.get("cover") in ROOF_COVERS:
+        o["cover"] = v["cover"]
+    elif v.get("cover") is not None:
+        rep.warn(f"{path}.cover", f"cover must be one of {', '.join(ROOF_COVERS)}, ignored (smooth)")
+    return o
+
+
+def _cheeks(rep, path, spec, kkey, ckey, one):
+    """the front and cheeks of dormers (#823): kkey "facade" | "metal" (for all dormers only "metal" is kept, "facade" is how they are
+    anyway; one dormer keeps both, before the one for all), ckey the colour of the sheet metal; returns what to store"""
+    out, k, c = {}, spec.get(kkey), spec.get(ckey)
+    if k in CHEEKS:
+        if one or k == "metal":
+            out[kkey] = k
+    elif k is not None:
+        rep.warn(f"{path}.{kkey}", f"{kkey} must be one of {', '.join(CHEEKS)}, ignored")
+    if c is not None:
+        if out.get(kkey) != "metal":
+            rep.warn(f"{path}.{ckey}", f"{ckey} only goes with {kkey} metal, ignored")
+        elif isinstance(c, str) and _HEX6.fullmatch(c):
+            out[ckey] = c.lower()
+        else:
+            rep.warn(f"{path}.{ckey}", f"{ckey} must be a colour '#rrggbb', ignored")
+    return out
+
+
 def _dormers(rep, path, raw):
     """Roof dormers (Gauben): side 0|1 (or "a"|"b"), pos 0..1 along the ridge, w/hw/eave in metres, type gable|flat|shed, win bool;
-    a shed dormer (Schleppgaube, #339) also has sp, a gable dormer gp (#621), the pitch of its roof in degrees. Up to 30 m wide."""
+    a shed dormer (Schleppgaube, #339) also has sp, a gable dormer gp (#621), the pitch of its roof in degrees. Up to 30 m wide.
+    Its own look (#823): look {color, cover}, cheeks facade|metal, cheekColor."""
     if raw is None:
         return []
     if not isinstance(raw, list):
@@ -1341,6 +1386,10 @@ def _dormers(rep, path, raw):
             rep.warn(f"{dp}.type", f"unknown dormer type '{typ}', using gable")
             typ = "gable"
         item = {"id": f"dm{i + 1}", "side": side, "type": typ, "win": d.get("win") is not False}
+        dl = _dormer_look(rep, f"{dp}.look", d.get("look"))        # its own look and cheeks (#823)
+        if dl is not None:
+            item["look"] = dl
+        item.update(_cheeks(rep, dp, d, "cheeks", "cheekColor", one=True))
         nums = (("pos", 0, 1, 0.5), ("w", 0.6, 30, 1.6), ("hw", 0.4, 3, 1.2), ("eave", 0.2, 10, 0.8)) + ((("sp", 2, 60, 15),) if typ == "shed" else ()) + ((("gp", 5, 60, 28),) if typ == "gable" and "gp" in d else ())
         for key, lo, hi, default in nums:
             if key in d and not _num(d[key], lo, hi):

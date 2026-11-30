@@ -184,7 +184,7 @@ f("guide", "settings", "🎬 Video-Anleitung im Add-on, für ohne Internet speic
   why="das ist diese Anleitung selbst", since="4.52.0")
 f("roofwing", "edit", "L-förmiges Dach: ein weiteres Dach wie das Hauptdach, auch auf dem Kniestock", "L-shaped roof: a further roof like the main roof, on the knee wall too",
   ["roof-wing"], since="4.54.0")
-f("roofgable", "edit", "Giebelwand, Überstand am Giebel, Pultdach und Vordach", "Gable wall, overhang at the gables, shed roof and canopy",
+f("roofgable", "edit", "Giebelwand, Überstand am Giebel, Pultdach und Vordach (auch wieder löschen, #824)", "Gable wall, overhang at the gables, shed roof and canopy (deleting it again too, #824)",
   ["roof-gable"], since="4.55.0")
 f("phonerooms", "phone", "📱 Am Handy auf Start: Räume anheften, jeder Raum mit Licht an, Kachel in der Farbe des Lichts, runder Knopf mit alles an/aus und Szenen, Chips in Zeilen, 📷",
   "📱 On the phone on home: pin rooms, every room with a light on, the tile in the colour of its light, round button with all on/off and scenes, chips in lines, 📷", ["phone-rooms"], since="5.36.0")
@@ -256,6 +256,8 @@ f("alarmcards", "settings", "„Warnungen & Alarm“ in drei Karten mit Zustand 
 f("phonefloors", "phone", "Am Handy: ein Knopf für Etage und Zimmer, der Alarm als 🛡", "On the phone: one button for the floor and the room, the alarm as 🛡", ["phone-floors"], since="5.8.0")
 f("looks", "edit", "Farben: Dach (jede Farbe, Dachziegel, Biberschwanz, Schiefer, Blech), Treppe (Belag wie ein Raum, Setzstufen, Geländer der Wendeltreppe), Türblatt, Zarge und Fensterrahmen je Tür und für das ganze Haus",
   "Colours: roof (any colour, roof tiles, beaver tails, slate, metal), stairs (covering like a room, risers, the spiral stair's rail), door leaf, frame and window frames per door and for the whole house", ["house-looks"], since="5.11.0")
+f("dormerlooks", "edit", "Gauben mit eigener Farbe und Deckung (z. B. Blech bei rotem Ziegeldach), Wangen und Front wie die Fassade oder aus Blech; für alle Gauben oder je Gaube",
+  "Dormers with their own colour and cover (e.g. sheet metal on a red tiled roof), cheeks and front like the facade or in sheet metal; for all dormers or one by one", ["dormer-looks"], since="5.38.0")
 f("doorshutter", "edit", "🎚 Rollläden an Türen (Schiebetür, Terrassentür), auch zwei oder drei nebeneinander mit eigenem Motor; die Karte mit „Alle · 1 · 2“",
   "🎚 Roller shutters on doors (sliding door, patio door), also two or three side by side with a motor each; the card with “All · 1 · 2”", ["door-shutter"], since="5.27.0")
 f("nowatch", "live", "🔕 Nicht überwachen: Geräte, Türen, Fenster oder eine ganze Etage nur gezeichnet (fremde Wohnung), nie offline, keine Batterie-Warnung",

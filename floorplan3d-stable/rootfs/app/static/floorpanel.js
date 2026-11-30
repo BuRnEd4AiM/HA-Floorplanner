@@ -14,6 +14,7 @@ import { initSkylightUi } from './skylightui.js';
 import { storeyHeight, setStoreyHeight, STOREY_MIN } from './housefloors.js';
 import { roofLook, setRoofLook, ROOF_RED, ROOF_COLORS, COVER_KEYS } from './rooflook.js';
 import { colorFields } from './colorrow.js';
+import { initDormerLookUi } from './dormerlookui.js';
 import { noWatchField } from './nowatchui.js';
 
 export const ROOF_DEFAULT = { type: 'gable', pitch: 35, overhang: 0.4 };
@@ -145,6 +146,7 @@ export function initFloorPanel(ctx) {
   const selectOf = (...a) => select(...a);                       // (select is defined below)
   const skylights = initSkylightUi({ t, field, inp, lenInput, select: selectOf, snapshot: () => ctx.snapshot(), redo, render: () => render(), uid: () => ctx.uid(),
     roofBox: () => ctx.roofBox(ctx.layout().floors.indexOf(ctx.floor())), knee: () => ctx.floor()?.roof?.knee || 0 });
+  const dormerLook = initDormerLookUi({ t, field, select: selectOf, snapshot: () => ctx.snapshot(), redo });   // the dormers on their own (#823)
   function addFloorOf(kind) {
     const layout = ctx.layout();
     const name = prompt(t('floor.namePrompt'), floorLabel(kind, layout.floors.length, t));
@@ -321,7 +323,8 @@ export function initFloorPanel(ctx) {
     skylights.render(box, f, r); group('skylights');               // roof windows without a dormer (#643)
     renderRoofParts(box, r); group('parts');
   }
-  /** the colour and the cover of the roof (#752, rooflook.js): every roof of the floor takes them, the dormers' roofs a little darker */
+  /** the colour and the cover of the roof (#752, rooflook.js): every roof of the floor takes them, the dormers' roofs a little darker unless
+   *  they have their own (#823, dormerlookui.js) */
   function lookFields(box, r) {
     const head = document.createElement('h4'); head.id = 'roofLookHead'; head.textContent = t('roof.look'); box.append(head);
     const look = roofLook(r);
@@ -331,6 +334,7 @@ export function initFloorPanel(ctx) {
     cs.id = 'roofCover';
     box.append(field(t('roof.cover'), cs));
     const help = document.createElement('p'); help.className = 'sub'; help.id = 'roofLookHelp'; help.textContent = t('roof.lookHelp'); box.append(help);
+    if ((r.dormers || []).length && r.type !== 'flat' && r.type !== 'shed') dormerLook.allFields(box, r);   // the dormers' roofs and cheeks (#823)
   }
   /** steps in the eaves (#342): a house that is narrower at the front and wider at the back; one card per step */
   function renderSteps(box, f, r) {
@@ -462,6 +466,7 @@ export function initFloorPanel(ctx) {
           card.append(onto);
         }
       }
+      dormerLook.oneFields(card, r, d, i);                         // its own colour, cover and cheeks (#823)
       const del = document.createElement('button'); del.type = 'button'; del.textContent = '×'; del.title = t('dormer.remove');
       del.addEventListener('click', () => { ctx.snapshot(); r.dormers.splice(i, 1); redo(); });
       card.append(del);

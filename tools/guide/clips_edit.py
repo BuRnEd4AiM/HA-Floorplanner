@@ -715,8 +715,8 @@ def v2_on(r):
 
 @clip("house-looks", "edit",
       {"de": "Farben: Dach, Treppe, Türen und Fenster", "en": "Colours: roof, stairs, doors and windows"},
-      {"de": "Das Dach in jeder Farbe, mit Dachziegeln, Biberschwanz, Schiefer oder Blech (die Gauben etwas dunkler); die Treppe mit Parkett, Fliesen oder Stein wie ein Raum („Wie der Boden von …“), die Setzstufen in eigener Farbe; Türblatt und Zarge, Fensterrahmen je Tür und Fenster oder für das ganze Haus (⚙ Einstellungen → Haus außen).",
-       "en": "The roof in any colour, with roof tiles, beaver tails, slate or metal (the dormers a little darker); the stairs with parquet, tiles or stone like a room (“Like the floor of …”), the risers in their own colour; door leaf and frame, window frames per door and window or for the whole house (⚙ Settings → Outside)."},
+      {"de": "Das Dach in jeder Farbe, mit Dachziegeln, Biberschwanz, Schiefer oder Blech (die Gauben etwas dunkler oder mit eigener Farbe, eigenes Video); die Treppe mit Parkett, Fliesen oder Stein wie ein Raum („Wie der Boden von …“), die Setzstufen in eigener Farbe; Türblatt und Zarge, Fensterrahmen je Tür und Fenster oder für das ganze Haus (⚙ Einstellungen → Haus außen).",
+       "en": "The roof in any colour, with roof tiles, beaver tails, slate or metal (the dormers a little darker or in their own colour, a video of its own); the stairs with parquet, tiles or stone like a room (“Like the floor of …”), the risers in their own colour; door leaf and frame, window frames per door and window or for the whole house (⚙ Settings → Outside)."},
       "Dachfarbe Dachziegel anthrazit dunkelgrau Schiefer Blech Treppe Belag Parkett Setzstufen Türfarbe Türblatt Zarge Fensterrahmen roof colour tiles anthracite dark grey slate metal stairs covering parquet risers door colour leaf frame window frame",
       query="mode=edit")
 def _(r):
@@ -759,6 +759,53 @@ def _(r):
     r.wait(600)
     r.click(*p)
     r.wait(2200)
+
+
+@clip("dormer-looks", "edit",
+      {"de": "Gauben mit eigener Farbe (z. B. Blech)", "en": "Dormers in their own colour (e.g. sheet metal)"},
+      {"de": "Die Gaubendächer mit eigener Farbe und Deckung, nicht wie das Hauptdach; ihre Wangen und die Front wie die Fassade oder aus Blech (Zinkgrau, Silber, Anthrazit, Kupfer …). Für alle Gauben unter „Farbe & Deckung“, für eine einzelne Gaube unter „Auf dem Dach“.",
+       "en": "The dormer roofs in their own colour and cover, not like the main roof; their cheeks and front like the facade or in sheet metal (zinc grey, silver, anthracite, copper …). For all dormers under “Colour & cover”, for one dormer under “On the roof”."},
+      "Gaube Gauben Gaubendach Blech Zink Wangen Gaubenwangen Verkleidung eigene Farbe dormer dormers sheet metal zinc cheeks cladding own colour",
+      query="mode=edit")
+def _(r):
+    r.say("Die Etage „Dach“ öffnen und aufs Dach klicken.", "Open the floor “Roof” and click the roof.")
+    r.js("window.__fp.switchFloor(4)")
+    r.wait(1500)
+    r.js("window.__fp.camAt(1.0, 11.5, -7.5, 5.0, 2.0)")
+    r.wait(1200)
+    r.click(*screen3d(r, 4.5, 7.6, -0.2))
+    r.wait(1800)
+    r.say("„Farbe & Deckung“: Haken bei „Gaubendächer mit eigener Farbe & Deckung“.", "“Colour & cover”: tick “Dormer roofs with their own colour & cover”.")
+    r.click(*spot(r, ".roofEd .v2Sec[data-sec=look] > .hd"))
+    r.wait(800)
+    r.click(*spot(r, "#re-dormerLookOwn", center=True))
+    r.wait(1500)
+    r.say("Zum Beispiel Zinkgrau mit Blech (Stehfalz). Das Hauptdach bleibt, wie es ist.", "For example zinc grey with sheet metal (standing seam). The main roof stays as it is.")
+    r.click(*spot(r, "#re-dormerLookSwatches [data-key=zinc]", center=True))
+    r.wait(1400)
+    r.click(*spot(r, "#re-dormerCover", center=True))
+    r.loc("#re-dormerCover").select_option("metal")
+    r.wait(2000)
+    r.say("„Wangen & Front der Gauben“: Blech statt wie die Fassade.", "“Dormer cheeks & front”: sheet metal instead of like the facade.")
+    r.click(*spot(r, "#re-dormerCheeks", center=True))
+    r.loc("#re-dormerCheeks").select_option("metal")
+    r.wait(2600)
+    r.poster()
+    r.say("Eine einzelne Gaube anders: „Auf dem Dach“, die Gaube antippen.", "One dormer different: “On the roof”, tap the dormer.")
+    r.click(*spot(r, "#roofTabs [data-tab=top]", center=True))
+    r.wait(1200)
+    r.click(*spot(r, ".rfPartBox[data-part=dormer][data-i='1'] .rfPart", center=True))
+    r.wait(1400)
+    r.say("„Eigene Farbe & Deckung (nur diese Gaube)“, zum Beispiel Kupfer.", "“Own colour & cover (this dormer only)”, for example copper.")
+    r.click(*spot(r, ".rfPartBox[data-part=dormer][data-i='1'] .dormerOwn", center=True))
+    r.wait(1400)
+    r.click(*spot(r, ".rfPartBox[data-part=dormer][data-i='1'] [data-key=copper]", center=True))
+    r.wait(1600)
+    r.click(*spot(r, ".rfPartBox[data-part=dormer][data-i='1'] .dormerCheeksSel", center=True))
+    r.loc(".rfPartBox[data-part=dormer][data-i='1'] .dormerCheeksSel").select_option("metal")
+    r.wait(1400)
+    r.say("Das Blech nimmt die Farbe der Gaube. Ohne Haken: wie bisher, das Hauptdach etwas dunkler.", "The metal takes the dormer's colour. Without the tick: as before, the main roof a little darker.")
+    r.wait(2600)
 
 
 @clip("roof-editor", "edit",
@@ -1315,9 +1362,9 @@ def gable_house(r):
 
 @clip("roof-gable", "edit",
       {"de": "Giebelwand, Pultdach und Vordach", "en": "Gable wall, shed roof and canopy"},
-      {"de": "Unter dem Giebel geht die Wand bis unters Dach; „Überstand am Giebel“ sagt, wie weit das Dach dort übersteht. „＋ Vordach“ setzt ein Pultdach vor das Haus, und auch das ganze Dach kann ein Pultdach sein, mit seiner hohen Seite.",
-       "en": "Under the gable the wall goes on up to the roof; “Overhang at the gables” says how far the roof sticks out there. “+ Canopy” puts a shed roof in front of the house, and the whole roof can be a shed roof too, with its high side."},
-      "Giebel Giebelwand Ortgang Überstand Pultdach Vordach Terrassendach Überdachung schräges Flachdach Anbau gable gable wall verge overhang shed roof lean-to canopy porch roof terrace roof one slope annex",
+      {"de": "Unter dem Giebel geht die Wand bis unters Dach; „Überstand am Giebel“ sagt, wie weit das Dach dort übersteht. „＋ Vordach“ setzt ein Pultdach vor das Haus (wieder weg: anklicken und Entf oder „🗑 Dieses Dach löschen“), und auch das ganze Dach kann ein Pultdach sein, mit seiner hohen Seite.",
+       "en": "Under the gable the wall goes on up to the roof; “Overhang at the gables” says how far the roof sticks out there. “+ Canopy” puts a shed roof in front of the house (gone again: click it and press Del or “🗑 Delete this roof”), and the whole roof can be a shed roof too, with its high side."},
+      "Giebel Giebelwand Ortgang Überstand Pultdach Vordach Terrassendach Überdachung schräges Flachdach Anbau Dach löschen gable gable wall verge overhang shed roof lean-to canopy porch roof terrace roof one slope annex delete roof",
       query="mode=edit", prep=gable_house)
 def _(r):
     r.say("Die Giebelwand: die Wand geht bis unters Dach, in der Farbe der Wände.", "The gable wall: the wall goes on up to the roof, in the colour of the walls.")
@@ -1337,6 +1384,12 @@ def _(r):
     r.loc(".roofPartCard .roofPartDy").scroll_into_view_if_needed()
     r.move(".roofPartCard .roofPartDy")
     r.wait(2200)
+    r.say("Wieder weg: das Vordach anklicken, dann Entf oder „🗑 Dieses Dach löschen“.", "Gone again: click the canopy, then Del or “🗑 Delete this roof”.")
+    r.pg.evaluate("() => window.__fp.select('roof', window.__fp.layout.floors.at(-1).roof.parts.at(-1).id)")   # #824
+    r.wait(1200)
+    r.loc("#roofPartDelete").scroll_into_view_if_needed()
+    r.click("#roofPartDelete")
+    r.wait(1800)
     r.say("Auch das ganze Dach kann ein Pultdach sein: „Dachform“ → „Pultdach“.", "The whole roof can be a shed roof too: “Roof shape” → “Shed roof”.")
     r.loc("#roofType").scroll_into_view_if_needed()
     r.click("#roofType")
