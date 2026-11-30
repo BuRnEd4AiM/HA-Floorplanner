@@ -247,6 +247,9 @@ class Rec:
             return self
         sel = f"#propsBody .v2Sec[data-sec={key}]"
         if self.pg.locator(sel).count() and "open" not in (self.loc(sel, nth).get_attribute("class") or ""):
+            # its head into the middle of the panel first (a head at the bottom edge took the scroll of a click ~15 s on a busy machine)
+            self.pg.evaluate("([s, n]) => document.querySelectorAll(s)[n]?.scrollIntoView({ block: 'center', behavior: 'instant' })", [f"{sel} > .hd", nth])
+            self.wait(250)
             self.click(f"{sel} > .hd", nth=nth)
             self.wait(500)
         return self
