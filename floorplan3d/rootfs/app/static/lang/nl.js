@@ -2680,4 +2680,6 @@ export default {
   'fs.place.text1': 'Home Assistant kent 1 apparaat in je ruimtes. De add-on zet het in zijn kamer – daarna schuif je het naar de juiste plek.',
   'fs.placed1': '1 apparaat geplaatst', 'fs.place.all1': 'Automatisch plaatsen',
   'nw.noBattery': 'Het meldt ook geen lege batterij („batterij vervangen”).',
+  'roof.partDelete': 'Dit dak verwijderen',
+  'roof.mainNoDelete': 'Het hoofddak hoort bij de verdieping „Dak”: het verdwijnt alleen met de verdieping (Verdieping beheren → Verdieping verwijderen). Del verwijdert andere daken en luifels.',
 };

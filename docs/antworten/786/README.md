@@ -31,3 +31,13 @@ Seine Antwort mit Fotos (Eingang mit 3 Stufen und Geländer links, Vordach, Balk
     NODE_PATH=$(npm root -g) node docs/antworten/786/2/make_pictures.js <Ordner>
 
 (PNG, danach mit Pillow als JPG, halbe Größe, Qualität 80).
+
+## Dritte Antwort (2026-11-30, Version 5.37.6): `3/`
+
+Marios Frage: er hat ein Vordach als weiteres Dach gebaut (Etage „Dachstuhl“ → „+ Vordach (Pultdach vor dem Haus)“), tiefer gesetzt und bekam es nicht mehr weg; ist das „Vordach“ unter „Gerät“ dasselbe? Das Löschen war ein Fehler (#824: Entf und „Löschen“ sagten „Gelöscht“, das Dach blieb), repariert in 5.37.6.
+
+- `1-vordach-loeschen.jpg`: das angeklickte Vordach, rechts seine Karte in „Mehr Dächer“: (1) das „×“ (geht schon in 5.37.5), (2) „🗑 Dieses Dach löschen“ (neu in 5.37.6, dazu Entf)
+- `2-zwei-vordaecher.jpg`: A das weitere Dach über die ganze Seite, B das Gerät „Vordach“ = „＋ Vordach über die Tür“
+
+    NODE_PATH=$(npm root -g) node docs/antworten/786/3/make_pictures.js <Ordner>
+    python3 docs/antworten/786/3/to_jpg.py <Ordner>
