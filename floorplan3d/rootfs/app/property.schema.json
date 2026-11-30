@@ -143,6 +143,15 @@
  },
  "$defs": {
   "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+  "dormerLook": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The own look of dormer roofs (#823): colour (without it the main roof's a little darker) and cover (without it smooth).",
+   "properties": {
+    "color": { "$ref": "#/$defs/hex" },
+    "cover": { "enum": ["tiles", "beaver", "slate", "metal"] }
+   }
+  },
   "look": {
    "type": "object",
    "properties": {
@@ -409,6 +418,18 @@
      "enum": ["tiles", "beaver", "slate", "metal"],
      "description": "What the roof is covered with (#752): roof tiles, beaver tail tiles, slate or metal with standing seams, drawn as a pattern in its colour. Without it one smooth colour."
     },
+    "dormerLook": {
+     "$ref": "#/$defs/dormerLook",
+     "description": "All dormers of the floor's roofs get their own roof look (#823), not the main roof's a little darker: {\"color\": \"#9aa1a8\", \"cover\": \"metal\"}. A dormer's own look goes before it."
+    },
+    "dormerCheeks": {
+     "enum": ["facade", "metal"],
+     "description": "The front and cheeks of all dormers (#823): like the facade (default) or sheet metal with standing seams. A dormer's own cheeks go before it."
+    },
+    "dormerCheekColor": {
+     "$ref": "#/$defs/hex",
+     "description": "Only with dormerCheeks metal: the colour of the sheet metal. Without it the colour of the dormers' own roof look, else zinc grey."
+    },
     "ridge": {
      "enum": [
       "x",
@@ -519,6 +540,18 @@
         "maximum": 60,
         "default": 28,
         "description": "Only for a gable dormer: pitch of its little roof in degrees (flatter by itself when the dormer is too wide for it)."
+       },
+       "look": {
+        "$ref": "#/$defs/dormerLook",
+        "description": "This dormer's own roof look (#823), before the roof's dormerLook: e.g. {\"color\": \"#a9aeb3\", \"cover\": \"metal\"}."
+       },
+       "cheeks": {
+        "enum": ["facade", "metal"],
+        "description": "This dormer's front and cheeks (#823): like the facade or sheet metal. Without it: as the roof's dormerCheeks."
+       },
+       "cheekColor": {
+        "$ref": "#/$defs/hex",
+        "description": "Only with cheeks metal: the colour of the sheet metal. Without it the colour of its own roof look, else zinc grey."
        },
        "win": {
         "type": "boolean",

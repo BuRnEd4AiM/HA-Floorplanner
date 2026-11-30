@@ -1,0 +1,20 @@
+{
+ "session": "session_018pwcmw2SEmPt3gpae63pJo",
+ "start": "2026-11-30",
+ "updated": "2026-11-30T14:33:28Z",
+ "branch": "claude/funny-euler-tmqi7h",
+ "source": "counted",
+ "input": 265,
+ "cache_write": 304184,
+ "cache_read": 34813632,
+ "output": 106896,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 265,
+   "cache_write": 304184,
+   "cache_read": 34813632,
+   "output": 106896,
+   "requests": 133
+  }
+ }
+}

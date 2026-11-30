@@ -2751,4 +2751,11 @@ export default {
   'fs.place.text1': 'Home Assistant connaît 1 appareil dans tes zones. Le module le place dans sa pièce – tu le déplaces ensuite au bon endroit.',
   'fs.placed1': '1 appareil placé', 'fs.place.all1': 'Le placer automatiquement',
   'nw.noBattery': 'Il ne signale pas non plus de pile vide (« changer la pile »).',
+  'roof.dormerLook': 'Lucarnes', 'roof.dormerOwn': 'Toits des lucarnes avec leur propre couleur et couverture',
+  'roof.dormerColor': 'Couleur des toits des lucarnes', 'roof.dormerCover': 'Couverture des toits des lucarnes', 'roof.cheeks': 'Joues et façade des lucarnes',
+  'roof.cheeks.facade': 'Comme la façade', 'roof.cheeks.metal': 'Tôle', 'roof.cheekColor': 'Couleur de la tôle',
+  'roof.dormerHelp': 'Sans la coche, les toits des lucarnes prennent la couleur et la couverture du toit principal, un peu plus foncées. Une seule lucarne reçoit sa propre couleur et son habillage sous « Sur le toit » (toucher la lucarne).',
+  'dormer.own': 'Couleur et couverture propres (cette lucarne seulement)', 'dormer.color': 'Couleur de son toit', 'dormer.cover': 'Couverture de son toit',
+  'dormer.cheeks': 'Joues et façade', 'dormer.cheeks.all': 'Comme toutes les lucarnes ({x})', 'look.roof.silver': 'Argent', 'look.roof.copper': 'Cuivre',
+  'roof.lookDormers': 'Lucarnes : {x}',
 };

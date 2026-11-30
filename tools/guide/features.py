@@ -256,6 +256,8 @@ f("alarmcards", "settings", "„Warnungen & Alarm“ in drei Karten mit Zustand 
 f("phonefloors", "phone", "Am Handy: ein Knopf für Etage und Zimmer, der Alarm als 🛡", "On the phone: one button for the floor and the room, the alarm as 🛡", ["phone-floors"], since="5.8.0")
 f("looks", "edit", "Farben: Dach (jede Farbe, Dachziegel, Biberschwanz, Schiefer, Blech), Treppe (Belag wie ein Raum, Setzstufen, Geländer der Wendeltreppe), Türblatt, Zarge und Fensterrahmen je Tür und für das ganze Haus",
   "Colours: roof (any colour, roof tiles, beaver tails, slate, metal), stairs (covering like a room, risers, the spiral stair's rail), door leaf, frame and window frames per door and for the whole house", ["house-looks"], since="5.11.0")
+f("dormerlooks", "edit", "Gauben mit eigener Farbe und Deckung (z. B. Blech bei rotem Ziegeldach), Wangen und Front wie die Fassade oder aus Blech; für alle Gauben oder je Gaube",
+  "Dormers with their own colour and cover (e.g. sheet metal on a red tiled roof), cheeks and front like the facade or in sheet metal; for all dormers or one by one", ["dormer-looks"], since="5.38.0")
 f("doorshutter", "edit", "🎚 Rollläden an Türen (Schiebetür, Terrassentür), auch zwei oder drei nebeneinander mit eigenem Motor; die Karte mit „Alle · 1 · 2“",
   "🎚 Roller shutters on doors (sliding door, patio door), also two or three side by side with a motor each; the card with “All · 1 · 2”", ["door-shutter"], since="5.27.0")
 f("nowatch", "live", "🔕 Nicht überwachen: Geräte, Türen, Fenster oder eine ganze Etage nur gezeichnet (fremde Wohnung), nie offline, keine Batterie-Warnung",

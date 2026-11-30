@@ -2724,4 +2724,12 @@ export default {
   'fs.place.text1': 'Home Assistant conoce 1 dispositivo en tus áreas. El complemento lo pone en su habitación; luego lo mueves al sitio correcto.',
   'fs.placed1': '1 dispositivo colocado', 'fs.place.all1': 'Colocarlo automáticamente',
   'nw.noBattery': 'Tampoco avisa de una batería vacía («cambiar la batería»).',
+  'roof.dormerLook': 'Buhardillas', 'roof.dormerOwn': 'Tejados de las buhardillas con color y cubierta propios',
+  'roof.dormerColor': 'Color de los tejados de las buhardillas', 'roof.dormerCover': 'Cubierta de los tejados de las buhardillas',
+  'roof.cheeks': 'Laterales y frente de las buhardillas', 'roof.cheeks.facade': 'Como la fachada', 'roof.cheeks.metal': 'Chapa',
+  'roof.cheekColor': 'Color de la chapa',
+  'roof.dormerHelp': 'Sin la marca, los tejados de las buhardillas toman el color y la cubierta del tejado principal, algo más oscuros. Una sola buhardilla recibe su propio color y revestimiento en «En el tejado» (toca la buhardilla).',
+  'dormer.own': 'Color y cubierta propios (solo esta buhardilla)', 'dormer.color': 'Color de su tejado', 'dormer.cover': 'Cubierta de su tejado',
+  'dormer.cheeks': 'Laterales y frente', 'dormer.cheeks.all': 'Como todas las buhardillas ({x})', 'look.roof.silver': 'Plata', 'look.roof.copper': 'Cobre',
+  'roof.lookDormers': 'Buhardillas: {x}',
 };

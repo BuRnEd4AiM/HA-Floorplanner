@@ -2714,4 +2714,11 @@ export default {
   'fs.place.text1': 'Home Assistant conosce 1 dispositivo nelle tue aree. L’add-on lo mette nella sua stanza; poi lo sposti nel punto giusto.',
   'fs.placed1': '1 dispositivo posizionato', 'fs.place.all1': 'Posizionalo automaticamente',
   'nw.noBattery': 'Non segnala nemmeno una batteria scarica («cambia la batteria»).',
+  'roof.dormerLook': 'Abbaini', 'roof.dormerOwn': 'Tetti degli abbaini con colore e copertura propri', 'roof.dormerColor': 'Colore dei tetti degli abbaini',
+  'roof.dormerCover': 'Copertura dei tetti degli abbaini', 'roof.cheeks': 'Fianchi e fronte degli abbaini', 'roof.cheeks.facade': 'Come la facciata',
+  'roof.cheeks.metal': 'Lamiera', 'roof.cheekColor': 'Colore della lamiera',
+  'roof.dormerHelp': 'Senza la spunta i tetti degli abbaini prendono il colore e la copertura del tetto principale, un po\' più scuri. Un singolo abbaino riceve colore e rivestimento propri in «Sul tetto» (tocca l\'abbaino).',
+  'dormer.own': 'Colore e copertura propri (solo questo abbaino)', 'dormer.color': 'Colore del suo tetto', 'dormer.cover': 'Copertura del suo tetto',
+  'dormer.cheeks': 'Fianchi e fronte', 'dormer.cheeks.all': 'Come tutti gli abbaini ({x})', 'look.roof.silver': 'Argento', 'look.roof.copper': 'Rame',
+  'roof.lookDormers': 'Abbaini: {x}',
 };

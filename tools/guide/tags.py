@@ -812,6 +812,13 @@ t("house-looks",
   "change roof colour roof color dark grey tiles grey roof tiles black roof red roof pantiles beaver tail slate roof metal roof "
   "standing seam zinc roof roofing stair covering steps parquet stairs tiles stone stairs wooden stairs treads risers stringer "
   "rail colour handrail stainless steel door colour white doors door leaf door frame front door anthracite window frames wooden windows")
+t("dormer-looks",
+  "Gaube Blech Gaube verkleidet Gaubenverkleidung Gaubenwangen Wangen verkleiden Seitenwangen Gaubendach andere Farbe Gaube grau "
+  "Zinkblech Titanzink Rheinzink Kupferblech Aluminium silber Schleppgaube Blech Flachdachgaube Blech Schiefer Gaube Gaube eigene Farbe "
+  "warum hat die Gaube die Farbe vom Dach Gaube anders als Dach",
+  "dormer sheet metal clad dormer dormer cladding dormer cheeks side cheeks dormer roof other colour grey dormer zinc titanium zinc "
+  "copper aluminium silver shed dormer metal flat dormer metal slate dormer own colour why does the dormer have the roof colour dormer "
+  "different from roof")
 t("roof-editor",
   "Dach ändern Dach einstellen wie ändere ich das Dach Dachneigung steiler flacher Dachschräge Firsthöhe Drempel Kniestock Dachüberstand "
   "Stehhöhe wo kann ich stehen Gaube verschieben Dachgaube bewegen Dachfenster verschieben Velux Roto Dachform ändern Walmdach Pultdach "

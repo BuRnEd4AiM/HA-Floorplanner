@@ -18,7 +18,7 @@ import { wallUV, resolve } from './finishes.js';
 import { polyUniforms, clipToPoly } from './atticclip.js';
 import { wallPieces } from './roomclip.js';
 import { roofSolids, liftSolids, cutTris } from './roofcut.js';
-import { roofHex, dormerHex, roofFinish, slopeUVs } from './rooflook.js';
+import { roofHex, roofFinish, slopeUVs, dormerRoof, coverFinish, dormerCheeks, cheekFinish } from './rooflook.js';
 
 /** footprint (bounding box) of everything under a roof floor */
 export function roofBoxOf(floors, i) {
@@ -79,14 +79,23 @@ export function initRoofs(ctx) {
     geo.computeVertexNormals();
     return geo;
   }
-  /** the material of a roof's surface: its cover (tiles, slate, metal …) as a texture, else one colour (#752); dormer: its little roof */
-  function coverMat(look, ghost, dormer = false) {
-    const fin = !ghost ? roofFinish(look, dormer) : null;
-    if (!fin) return { m: mat(dormer ? dormerHex(look) : roofHex(look), ghost, { side: THREE.DoubleSide }), fin: null };
+  /** the material of finish fin (both sides; sheet metal shines a little: metal, less on an upright face, where it would mirror the dark
+   *  ground and look much darker than its colour), or one colour hex when there is none (ghost: always) */
+  function finMat(fin, hex, ghost, metal = 0.35) {
+    if (!fin || ghost) return { m: mat(hex, ghost, { side: THREE.DoubleSide }), fin: null, hex };
     const m = finishMaterial(fin, ctx.fast?.());
     m.side = THREE.DoubleSide;
-    if (fin.kind === 'seams') { m.metalness = 0.35; m.roughness = 0.4; }   // a metal roof shines a little
-    return { m, fin };
+    if (fin.kind === 'seams') { m.metalness = metal; m.roughness = 0.4; }   // a metal roof shines a little
+    return { m, fin, hex: fin.color };
+  }
+  /** the material of a roof's surface: its cover (tiles, slate, metal …) as a texture, else one colour (#752) */
+  const coverMat = (look, ghost) => finMat(roofFinish(look), roofHex(look), ghost);
+  /** dormer d's little roof: the main roof's look a little darker, or its own (#823, rooflook.js dormerRoof) */
+  const dormerRoofMat = (look, d, ghost) => { const L = dormerRoof(look, d); return finMat(coverFinish(L.cover, L.color), L.color, ghost); };
+  /** dormer d's front and cheeks: like the facade (its colour and finish, as the gable walls) or sheet metal (#823) */
+  function cheekMat(look, d, ghost) {
+    const ck = dormerCheeks(look, d), st = ctx.settings();
+    return ck ? finMat(cheekFinish(ck.color), ck.color, ghost, 0.1) : finMat(resolve(facadeFinish(st)), facadeOf(st).wall, ghost);
   }
   /** one roof (the main one, or a further one of the house): `spec` has type / pitch / overhang / dormers, `bb` is its base, `y0` lifts it onto the floor it sits on;
    *  look: the main roof of the floor, whose colour and cover every roof of the floor takes (#752) */
@@ -122,22 +131,25 @@ export function initRoofs(ctx) {
       if (!tris.length) return;
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(), 3));
-      if (fin) geo.setAttribute('uv', new THREE.Float32BufferAttribute(slopeUVs(tris.flat(), fin), 2));   // the cover of the roof on the dormer's roof too (#752)
+      if (fin) geo.setAttribute('uv', new THREE.Float32BufferAttribute(slopeUVs(tris.flat(), fin), 2));   // the cover on the dormer's roof too (#752), its cladding (#823)
       geo.computeVertexNormals();
       const pm = new THREE.Mesh(geo, material), ms = [material];
       if (holo) { const em = new THREE.LineBasicMaterial({ color: HOLO.edge, transparent: true, opacity: 0.9 }); pm.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, edgeAngle), em)); ms.push(em); }
       pm.position.y = y0; pm.userData.roofPart = tag; pm.userData[key] = name;
       if (idx != null) pm.userData[key === 'dormerPart' ? 'dormerIdx' : 'skyIdx'] = idx;
       g.add(pm); fade(pm, ms);
+      return pm;
     };
     const hm = (opacity) => new THREE.MeshBasicMaterial({ color: 0x123f96, transparent: true, opacity: ghost ? 0.15 : opacity, side: THREE.DoubleSide, depthWrite: false });
     const glassMat = () => new THREE.MeshBasicMaterial({ color: holo ? 0x3df2ff : 0x9fd4ff, transparent: true, opacity: ghost ? 0.2 : 0.75, side: THREE.DoubleSide, depthWrite: false });
     (spec.dormers || []).forEach((d, i) => {                              // dormers (Gauben): wall, little roof and window out of one slope
       const parts = dormerParts(bb, spec, d, holesOf(d));
       if (!parts) return;
-      part(parts.wall, holo ? hm(0.5) : mat('#d9d3c6', ghost, { side: THREE.DoubleSide }), 20, 'wall', 'dormerPart', i);
-      const dc = holo ? null : coverMat(look, ghost, true);
-      part(parts.roof, holo ? hm(0.45) : dc.m, 20, 'roof', 'dormerPart', i, dc?.fin);
+      const wc = holo ? null : cheekMat(look, d, ghost), dc = holo ? null : dormerRoofMat(look, d, ghost);
+      const wm = part(parts.wall, holo ? hm(0.5) : wc.m, 20, 'wall', 'dormerPart', i, wc?.fin);
+      const rm = part(parts.roof, holo ? hm(0.45) : dc.m, 20, 'roof', 'dormerPart', i, dc?.fin);
+      if (wm && wc) Object.assign(wm.userData, { hex: wc.hex, finish: wc.fin?.key || null });   // what it shows (a texture is drawn white + picture)
+      if (rm && dc) Object.assign(rm.userData, { hex: dc.hex, finish: dc.fin?.key || null });
       if (!d.window || d.hostWall) part(parts.glass, glassMat(), 90, 'glass', 'dormerPart', i);
     });
     (skylightsAllowed(spec) ? spec.skylights || [] : []).forEach((s, i) => {   // roof windows (#643): the flashing round the hole in the slope

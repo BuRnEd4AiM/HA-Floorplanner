@@ -4145,4 +4145,9 @@ export default {
   'tp.cam.count1': '1 个摄像头', 'app.cams1': '1 个摄像头', 'fs.place.text1': 'Home Assistant 在你的区域中有 1 个设备。加载项会把它放进它的房间——之后你再移到正确位置。', 'fs.placed1': '已放置 1 个设备',
   'fs.place.all1': '自动放置',
   'nw.noBattery': '也不会提示电池电量低（“更换电池”）。',
+  'roof.dormerLook': '老虎窗', 'roof.dormerOwn': '老虎窗屋顶使用自己的颜色和屋面', 'roof.dormerColor': '老虎窗屋顶颜色', 'roof.dormerCover': '老虎窗屋面', 'roof.cheeks': '老虎窗侧面和正面',
+  'roof.cheeks.facade': '与外墙相同', 'roof.cheeks.metal': '金属板', 'roof.cheekColor': '金属板颜色',
+  'roof.dormerHelp': '不勾选时，老虎窗屋顶采用主屋顶的颜色和屋面，稍深一些。单个老虎窗可在“屋顶上”设置自己的颜色和外饰（点按该老虎窗）。', 'dormer.own': '自己的颜色和屋面（仅此老虎窗）', 'dormer.color': '其屋顶颜色',
+  'dormer.cover': '其屋面', 'dormer.cheeks': '侧面和正面', 'dormer.cheeks.all': '与所有老虎窗相同（{x}）', 'look.roof.silver': '银色', 'look.roof.copper': '铜色',
+  'roof.lookDormers': '老虎窗：{x}',
 };

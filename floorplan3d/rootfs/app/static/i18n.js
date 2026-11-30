@@ -1630,6 +1630,13 @@ const DICT = {
     'fs.place.text1': 'Home Assistant kennt 1 Gerät in deinen Bereichen. Das Add-on stellt es in seinen Raum – du schiebst es danach an die richtige Stelle.',
     'fs.placed1': '1 Gerät gesetzt', 'fs.place.all1': 'Automatisch setzen',
     'nw.noBattery': 'Es meldet auch keine leere Batterie („Batterie wechseln“).',
+    'roof.dormerLook': 'Gauben', 'roof.dormerOwn': 'Gaubendächer mit eigener Farbe & Deckung', 'roof.dormerColor': 'Farbe der Gaubendächer',
+    'roof.dormerCover': 'Deckung der Gaubendächer', 'roof.cheeks': 'Wangen & Front der Gauben', 'roof.cheeks.facade': 'Wie Fassade',
+    'roof.cheeks.metal': 'Blech', 'roof.cheekColor': 'Farbe des Blechs',
+    'roof.dormerHelp': 'Ohne Haken haben die Gaubendächer die Farbe und Deckung des Hauptdachs, etwas dunkler. Eine einzelne Gaube bekommt ihre eigene Farbe und Verkleidung unter „Auf dem Dach“ (Gaube antippen).',
+    'dormer.own': 'Eigene Farbe & Deckung (nur diese Gaube)', 'dormer.color': 'Farbe des Gaubendachs', 'dormer.cover': 'Deckung des Gaubendachs',
+    'dormer.cheeks': 'Wangen & Front', 'dormer.cheeks.all': 'Wie alle Gauben ({x})', 'look.roof.silver': 'Silber', 'look.roof.copper': 'Kupfer',
+    'roof.lookDormers': 'Gauben: {x}',
   },
   en: {
     'prop.barCeiling': 'From the ceiling', 'prop.barCeilingHint': 'Hangs from the ceiling over the counter (made for a 2.6 m high room) and follows its shape, straight or round the corner. Its light can get a light of its own below under “Link the LEDs one by one” as “Ceiling part”.', 'var.none': 'Nothing', 'var.rack': 'Glass rack with hanging glasses', 'var.canopy': 'Ceiling panel with LED', 'var.pendants': 'Pendant lamps', 'led.ceiling': 'Ceiling part',
@@ -3201,6 +3208,13 @@ const DICT = {
     'fs.place.text1': 'Home Assistant knows 1 device in your areas. The add-on puts it into its room – you move it to the right spot afterwards.',
     'fs.placed1': '1 device placed', 'fs.place.all1': 'Place it automatically',
     'nw.noBattery': 'It never reports an empty battery (“change the battery”) either.',
+    'roof.dormerLook': 'Dormers', 'roof.dormerOwn': 'Dormer roofs with their own colour & cover', 'roof.dormerColor': 'Colour of the dormer roofs',
+    'roof.dormerCover': 'Cover of the dormer roofs', 'roof.cheeks': 'Dormer cheeks & front', 'roof.cheeks.facade': 'Like the facade',
+    'roof.cheeks.metal': 'Sheet metal', 'roof.cheekColor': 'Colour of the metal',
+    'roof.dormerHelp': 'Without the tick the dormer roofs take the colour and cover of the main roof, a little darker. A single dormer gets its own colour and cladding under “On the roof” (tap the dormer).',
+    'dormer.own': 'Own colour & cover (this dormer only)', 'dormer.color': 'Colour of its roof', 'dormer.cover': 'Cover of its roof',
+    'dormer.cheeks': 'Cheeks & front', 'dormer.cheeks.all': 'Like all dormers ({x})', 'look.roof.silver': 'Silver', 'look.roof.copper': 'Copper',
+    'roof.lookDormers': 'Dormers: {x}',
   },
 };
 

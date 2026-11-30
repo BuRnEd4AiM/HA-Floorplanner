@@ -9,7 +9,7 @@ import { profileOf, pitchAt, kneeAt, overAt, pitchForRise, roofMap, solarOn, alo
 import { TEMPLATES, applyTemplate, ownRoof, applyOwn, cleanOwn, MAX_OWN } from './rooftemplates.js';
 import { clampPitch, setDormerType } from './floorpanel.js';
 import { DORMER_TYPES } from './dormer.js';
-import { roofLook, roofHex, ROOF_COLORS } from './rooflook.js';
+import { roofLook, roofHex, ROOF_COLORS, dormerRoof, dormerRoofFrom } from './rooflook.js';
 
 const COL = { wall: '#ece5d8', side: '#cbc1b0', roof: '#c2583e', roofD: '#8f3b28', flat: '#7d8996', flatD: '#5b6672', edge: 'rgba(0,0,0,.3)' };
 const P = (pts, fill, extra = '') => `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${fill}" stroke="${COL.edge}" stroke-width="1" stroke-linejoin="round" ${extra}/>`;
@@ -179,8 +179,12 @@ export function initRoofEdit(ctx) {
 
   /** „Farbe & Deckung“ (#752): the colour (a dot and its name in the head) and the cover; the fields are the classic ones (group look) */
   function lookSection(r, grp) {
-    const look = roofLook(r), named = ROOF_COLORS.find(([, c]) => c === roofHex(r));
-    const line = `${named ? t(`look.roof.${named[0]}`) : roofHex(r)} · ${t(look.cover ? `roof.cover.${look.cover}` : 'roof.cover.none')}`;
+    const look = roofLook(r), colorName = (hex) => { const n = ROOF_COLORS.find(([, c]) => c === hex); return n ? t(`look.roof.${n[0]}`) : hex; };
+    let line = `${colorName(roofHex(r))} · ${t(look.cover ? `roof.cover.${look.cover}` : 'roof.cover.none')}`;
+    const dl = [];                                                 // the dormers on their own (#823)
+    if (r.dormerLook && (r.dormers || []).length) { const L = dormerRoof(r, null); dl.push(`${colorName(L.color)} ${t(L.cover ? `roof.cover.${L.cover}` : 'roof.cover.none')}`); }
+    if (r.dormerCheeks === 'metal' && (r.dormers || []).length) dl.push(t('roof.cheeks.metal'));
+    if (dl.length) line += ` · ${t('roof.lookDormers', { x: dl.join(', ') })}`;
     const sec = section('look', '🎨', t('roof.look'), line, grp('look').filter((e) => e.id !== 're-roofLookHead'));
     const dot = el('i', 'rfDot'); dot.style.background = roofHex(r);
     sec.querySelector('.hd .sum')?.prepend(dot);
@@ -335,7 +339,8 @@ export function initRoofEdit(ctx) {
     if (!m) { body.append(el('p', 'sub', t('rf.noBox'))); return; }
     const sol = solarOn(f.devices, m.outline);
     const pic = el('div', 'rfMap'); pic.id = 'roofMap';
-    const draw = () => { (document.getElementById('roofMap') || pic).innerHTML = mapSvg(roofMap(bb, r), sol); };   // the one shown now
+    const own = (i) => (dormerRoofFrom(r, r.dormers?.[i]) !== 'roof' ? dormerRoof(r, r.dormers[i]).color : null);   // a dormer in its own colour (#823)
+    const draw = () => { (document.getElementById('roofMap') || pic).innerHTML = mapSvg(roofMap(bb, r), sol, own); };   // the one shown now
     draw();
     body.append(pic);
     pic.addEventListener('pointerdown', (e) => {
@@ -400,7 +405,7 @@ export function initRoofEdit(ctx) {
     const d = kind === 'dormer' ? r.dormers[i] : r.skylights[i], mm = kind === 'dormer' ? m.dormers[i] : m.skylights[i];
     const name = card.querySelector('.dormerCap')?.textContent || '';
     const line = kind === 'dormer'
-      ? `${t(`dormer.${DORMER_TYPES.includes(d?.type) ? d.type : 'gable'}`)} · ${ctx.fmtLen(mm?.w ?? d?.w ?? 1.6)} · ${t(mm?.side === 1 ? 'dormer.sideB' : 'dormer.sideA')}`
+      ? `${t(`dormer.${DORMER_TYPES.includes(d?.type) ? d.type : 'gable'}`)} · ${ctx.fmtLen(mm?.w ?? d?.w ?? 1.6)} · ${t(mm?.side === 1 ? 'dormer.sideB' : 'dormer.sideA')}${d?.look || d?.cheeks ? ' · 🎨' : ''}`
       : `${Math.round((d?.w ?? 0.78) * 100)} × ${Math.round((d?.h ?? 1.18) * 100)} cm · ${t(mm?.side === 1 ? 'dormer.sideB' : 'dormer.sideA')}`;
     const row = btn(`rfPart${isOpen ? ' hi' : ''}`, null, () => { open = isOpen ? null : { kind, i }; rerender(); });
     row.append(el('span', 'ic', kind === 'dormer' ? '🏠' : '🪟'), el('b', '', name), el('span', 'sum', mm?.fit === false ? `⚠ ${t('rf.noFit')}` : line), el('span', 'eye', isOpen ? '▴' : '▾'));
@@ -426,7 +431,7 @@ export function initRoofEdit(ctx) {
     return wrap;
   }
   /** the map: plan x / z (z down, as the 2D plan), scaled to the panel */
-  function mapSvg(m, sol) {
+  function mapSvg(m, sol, own = () => null) {
     const o = m.outline, Wm = o.x1 - o.x0, Hm = o.z1 - o.z0, pad = 26;
     const s = Math.min(330 / Wm, 250 / Hm), W = Math.round(Wm * s + pad * 2), H = Math.round(Hm * s + pad * 2);
     const X = (x) => +(pad + (x - o.x0) * s).toFixed(1), Z = (z) => +(pad + (z - o.z0) * s).toFixed(1);
@@ -460,7 +465,7 @@ export function initRoofEdit(ctx) {
     });
     m.dormers.forEach((q) => {
       if (q.fit === false) return;
-      const on = open?.kind === 'dormer' && open.i === q.i, fill = q.type === 'flat' ? COL.flat : q.type === 'shed' ? '#7b3322' : '#9b3f2b';
+      const on = open?.kind === 'dormer' && open.i === q.i, fill = own(q.i) || (q.type === 'flat' ? COL.flat : q.type === 'shed' ? '#7b3322' : '#9b3f2b');
       g += `<g data-part="dormer" data-i="${q.i}" style="cursor:grab">${R(q.rect, `fill="${fill}" stroke="${on ? HI : 'rgba(0,0,0,.35)'}" stroke-width="${on ? 3.5 : 1}"`)}`;
       if (q.type === 'gable') { const c = m.alongX ? [[(q.rect.x0 + q.rect.x1) / 2, q.rect.z0], [(q.rect.x0 + q.rect.x1) / 2, q.rect.z1]] : [[q.rect.x0, (q.rect.z0 + q.rect.z1) / 2], [q.rect.x1, (q.rect.z0 + q.rect.z1) / 2]]; g += `<line x1="${X(c[0][0])}" y1="${Z(c[0][1])}" x2="${X(c[1][0])}" y2="${Z(c[1][1])}" stroke="#4a1b11" stroke-width="2"/>`; }
       g += `<line x1="${X(q.front[0][0])}" y1="${Z(q.front[0][1])}" x2="${X(q.front[1][0])}" y2="${Z(q.front[1][1])}" stroke="#9fd3ff" stroke-width="4"/></g>`;

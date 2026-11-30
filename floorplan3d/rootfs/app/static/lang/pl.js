@@ -2665,4 +2665,11 @@ export default {
   'fs.place.text1': 'Home Assistant zna 1 urządzenie w twoich obszarach. Dodatek ustawi je w jego pokoju – potem przesuniesz je na właściwe miejsce.',
   'fs.placed1': 'Rozmieszczono urządzenia: 1', 'fs.place.all1': 'Rozmieść automatycznie',
   'nw.noBattery': 'Nie zgłasza też pustej baterii („wymień baterię”).',
+  'roof.dormerLook': 'Lukarny', 'roof.dormerOwn': 'Dachy lukarn z własnym kolorem i pokryciem', 'roof.dormerColor': 'Kolor dachów lukarn',
+  'roof.dormerCover': 'Pokrycie dachów lukarn', 'roof.cheeks': 'Boki i front lukarn', 'roof.cheeks.facade': 'Jak elewacja', 'roof.cheeks.metal': 'Blacha',
+  'roof.cheekColor': 'Kolor blachy',
+  'roof.dormerHelp': 'Bez zaznaczenia dachy lukarn mają kolor i pokrycie dachu głównego, nieco ciemniejsze. Pojedyncza lukarna dostaje własny kolor i okładzinę w „Na dachu” (dotknij lukarny).',
+  'dormer.own': 'Własny kolor i pokrycie (tylko ta lukarna)', 'dormer.color': 'Kolor jej dachu', 'dormer.cover': 'Pokrycie jej dachu',
+  'dormer.cheeks': 'Boki i front', 'dormer.cheeks.all': 'Jak wszystkie lukarny ({x})', 'look.roof.silver': 'Srebrny', 'look.roof.copper': 'Miedziany',
+  'roof.lookDormers': 'Lukarny: {x}',
 };
