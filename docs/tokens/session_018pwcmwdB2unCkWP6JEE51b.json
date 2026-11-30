@@ -1,0 +1,20 @@
+{
+ "session": "session_018pwcmwdB2unCkWP6JEE51b",
+ "start": "2026-11-30",
+ "updated": "2026-11-30T14:53:24Z",
+ "branch": "claude/blissful-heisenberg-kl9hg8",
+ "source": "counted",
+ "input": 97,
+ "cache_write": 155724,
+ "cache_read": 7626488,
+ "output": 45455,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 97,
+   "cache_write": 155724,
+   "cache_read": 7626488,
+   "output": 45455,
+   "requests": 49
+  }
+ }
+}
