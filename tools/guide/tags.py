@@ -467,6 +467,13 @@ t("entrance",
   "house entrance entrance steps stairs in front of the front door steps in front of the house entry steps number of steps fewer steps "
   "step height handrail railing on one side only one railing stainless railing door canopy front door canopy entrance roof porch "
   "wooden posts posts landing terraced house entrance area ground floor higher than the path")
+t("loft-ceiling",
+  "Speicher Spitzboden Dachboden Speicherboden Bühne Decke über dem Dachgeschoss Betondecke halbe Decke Teildecke Decke nur teilweise "
+  "Zwischendecke Kehlbalken Kehlbalkenlage Decke ragt durchs Dach Decke schaut aus dem Dach Luftraum Galerie offen bis zum First Luke "
+  "Dachluke Bodenluke Stauraum unterm Dach wie zeichne ich den Speicher",
+  "loft attic loft storage loft ceiling over the attic storey concrete ceiling partial ceiling half ceiling ceiling only partly "
+  "intermediate ceiling collar beams ceiling sticks out of the roof ceiling pokes through the roof open to the ridge gallery void "
+  "hatch loft hatch storage under the roof how do I draw the loft")
 t("balcony-roof",
   "Balkon überdacht Dach über dem Balkon Balkondach Traufe über dem Balkon Dachüberstand Balkon unter dem Dach Loggia Regenschutz "
   "Dach ausgespart Dach fehlt über Balkon Balkon hinten Obergeschoss Holzbalkon",

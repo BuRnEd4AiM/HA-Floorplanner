@@ -2,6 +2,10 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.40.0] - 2026-11-30
+### Added
+- **🧱 A loft: a ceiling over only part of the attic storey** (#786, Mario: „es gibt noch eine Betondecke über dem Dachgeschoß, aber nur auf der einen Seite, wo nicht das Treppenhaus sitzt … sodass der hintere Teil offen bleibt“; the owner's choice from the example pictures in docs/ideen-5.40): a room drawn on the roof floor (Dachstuhl, the loft) was already the ceiling over the storey below where it is drawn, but with the roof on a knee wall that ceiling lay higher than the slopes and stuck out of the roof like a board. Now the ceiling and the room's floor are cut where they meet the slopes, as the walls under the roof are (#260), in every design (also the hologram); what is not drawn stays open up to the roof, a hatch is a „Bodenöffnung“. The room's panel says so („🧱 Ein Raum auf der Dach-Etage ist auch die Decke über dem Geschoss darunter …“), in „✨ Neu“ in the first tab, found by „🔍 Einstellung suchen“. A video in the guide: „Speicher: eine Decke nur über einem Teil des Dachgeschosses“.
+
 ## [5.39.1] - 2026-11-30
 ### Fixed
 - **📱 „Benutzer & Tablets“ in the settings was empty on a phone** (#829, the owner on his iPhone as admin: „Eigentlich sollte doch dann dort was drin sein, oder? Weil ich bin Admin“): since #299 (3.63.0, „Handy: nur anzeigen“) the group was hidden on phones, but the phone's list of the settings (5.23.0) kept its button, and a tap opened an empty page with only „‹ Einstellungen“ and „Schließen“. Now an admin sets up users and tablets on a phone as on a PC. On a phone every user is four lines (the user with ⚙ and ×, then the room, the view and the start, each as wide as the screen; before, „Nur 3D“ was cut to „Nu…“), a line between two users, and the guest's fields stand under their label instead of sticking out on the right.

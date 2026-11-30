@@ -585,7 +585,7 @@ function build() {
     }
     const roofsHere = f.kind === 'roof' ? roofList(i) : null;
 
-    const part = { holo, ghost, iso, labels: labelsHere, holes, stack, i };   // rooms, floor opening rims and blocks: floorbuild.js
+    const part = { holo, ghost, iso, labels: labelsHere, holes, stack, i, roofClip: f.kind === 'roof' ? roofsUi.wallClip(i) : null };   // rooms, floor opening rims and blocks: floorbuild.js; the loft ends at the slopes (#786)
     floorBuild.slab(g, f, i, { ...part, edge: edgeMaterial });
     floorBuild.rooms(g, f, part);
     floorBuild.holeRims(g, f, part);

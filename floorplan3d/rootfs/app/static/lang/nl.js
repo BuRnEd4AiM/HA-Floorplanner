@@ -2690,4 +2690,5 @@ export default {
   'roof.lookDormers': 'Dakkapellen: {x}',
   'roof.partDelete': 'Dit dak verwijderen',
   'roof.mainNoDelete': 'Het hoofddak hoort bij de verdieping „Dak”: het verdwijnt alleen met de verdieping (Verdieping beheren → Verdieping verwijderen). Del verwijdert andere daken en luifels.',
+  'room.loftCeiling': '🧱 Een ruimte op de dakverdieping is ook het plafond van de verdieping eronder (bijv. een vliering boven de zolderverdieping): ze wordt afgesneden waar ze de dakschuinte raakt. Wat je niet tekent blijft open tot onder het dak; een luik: „Vloeropening”.',
 };

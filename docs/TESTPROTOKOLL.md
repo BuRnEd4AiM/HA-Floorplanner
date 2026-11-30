@@ -558,7 +558,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
 | 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
-| **Zusammen** | **1475** | **2** | **172** | **92** | |
+| 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
+| **Zusammen** | **1476** | **2** | **175** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3659,3 +3660,13 @@ Deine Funde (30.11.) am iPhone: ⚙ Einstellungen → „Benutzer & Tablets“ z
 | 246.3 | Dort bei einem Benutzer Raum oder Ansicht ändern, dann am PC nachsehen | Die Änderung ist auch am PC da | ❓ |
 | 246.4 | Browser-Test Teil `101_phone_app` (neue Prüfung #830, ohne die Reparatur rot); alle Seiten der Handy-App in der Demo am nachgebauten iPhone 13 gemessen, normal und Glas | Keine Seite lässt sich seitlich schieben | ✅ (2026-11-30, Claude) |
 | 246.5 | Am iPhone: Mehr → 🌡️ Klima, mit dem Finger nach links und rechts wischen, auch in Heiz-Regeln und Heizplan | Die Seite bleibt stehen, die Knöpfe oben stehen in zwei Reihen | ❓ |
+
+## 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786)
+Marios Wunsch (30.11.): eine Betondecke über dem Dachgeschoss nur vorne, neben dem Treppenhaus je 1 m, hinten offen; deine Wahl: „So bauen“ (Bilder in `docs/ideen-5.40`).
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 247.1 | Browser-Test Teil `118_loft_ceiling` (neu, auch Hologramm und „✨ Neu“), dazu `10_roofs`; Marios Haus in der Demo nachgebaut und von vorne, oben und im Hologramm angesehen | Alles grün, nichts ragt aus dem Dach | ✅ (2026-11-30, Claude) |
+| 247.2 | Demo: Bearbeiten → Etage „Dach“ → Werkzeug „Raum“ → nur über der vorderen Hälfte einen Raum zeichnen | Rechts steht „🧱 Ein Raum auf der Dach-Etage ist auch die Decke …“ | ❓ |
+| 247.3 | Dann „Ganzes Haus“ von vorne und von der Seite ansehen | Die Decke ragt nicht aus dem Dach, das Dach bleibt zu | ❓ |
+| 247.4 | Video „Speicher: eine Decke nur über einem Teil des Dachgeschosses“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |

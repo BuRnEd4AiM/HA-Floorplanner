@@ -2417,6 +2417,78 @@ def terraced_house(balcony=False):
     return prep
 
 
+def loft_house(r):
+    """prep: the terraced house of #786 with a Dachgeschoss under the slopes (knee wall 1 m) and the floor „Dachstuhl“ above it (the
+    loft), still empty; the Dachstuhl open in the 2D plan"""
+    terraced_house()(r)
+    r.pg.evaluate("""() => {
+      const fp = window.__fp, L = fp.layout, de = document.documentElement.lang !== 'en';
+      const wall = (id, a, b) => ({ id, a, b, thickness: 0.3, height: 2.6, openings: [] });
+      const ring = [wall('tdg1', [0, 0], [6, 0]), wall('tdg2', [6, 0], [6, 11]), wall('tdg3', [6, 11], [0, 11]), wall('tdg4', [0, 11], [0, 0])];
+      const room = (id, name, z0, z1) => ({ id, name, color: '#d8c3a5', points: [[0, z0], [6, z0], [6, z1], [0, z1]] });
+      const roof = L.floors.pop();
+      L.floors.push({ id: 'tDG', name: de ? 'Dachgeschoss' : 'Attic storey', kind: 'floor', holes: [], walls: ring, devices: [], blocks: [], stairs: [],
+        rooms: [room('tr5', de ? 'Büro' : 'Office', 0, 5), room('tr6', de ? 'Kinder' : 'Kids', 5, 11)] });
+      roof.name = de ? 'Dachstuhl' : 'Roof'; roof.roof.knee = 1.0;
+      L.floors.push(roof);
+      fp.rebuild(); fp.switchFloor(L.floors.length - 1);
+    }""")
+    r.pg.wait_for_timeout(1500)
+
+
+@clip("loft-ceiling", "edit",
+      {"de": "Speicher: eine Decke nur über einem Teil des Dachgeschosses", "en": "A loft: a ceiling over only part of the attic storey"},
+      {"de": "Auf der Etage des Dachs (Dachstuhl, Spitzboden) ist ein Raum auch die Decke über dem Geschoss darunter: nur so weit gezeichnet, "
+             "wie die Betondecke wirklich geht, z. B. vorne. Sie liegt auf dem Dachgeschoss und wird an den Dachschrägen abgeschnitten, "
+             "der Rest bleibt offen bis unters Dach; eine Luke wird eine „Bodenöffnung“.",
+       "en": "On the roof floor (the loft) a room is also the ceiling over the storey below: drawn only as far as the concrete ceiling really "
+             "goes, e.g. at the front. It lies on the attic storey and is cut where it meets the slopes, the rest stays open up to the roof; "
+             "a hatch is a “Floor opening”."},
+      "Speicher Spitzboden Dachboden Decke Betondecke Zwischendecke Kehlbalkenlage Dachstuhl Dachgeschoss offen Galerie Luke "
+      "loft attic floor ceiling concrete ceiling collar beams roof storey open gallery hatch",
+      query="mode=edit", prep=loft_house)
+def _(r):
+    r.say("Die Etage „Dachstuhl“ über dem Dachgeschoss. Werkzeug „Raum“: hier zeichnest du die Decke ein.",
+          "The floor “Roof” over the attic storey. Tool “Room”: here you draw the ceiling.")
+    r.click("#tools [data-tool=room]")
+    r.wait(900)
+    r.say("Nur so weit, wie die Betondecke geht, z. B. vorne: die vier Ecken, dann wieder die erste.",
+          "Only as far as the concrete ceiling goes, e.g. at the front: the four corners, then the first again.")
+    at = lambda x, z: r.js(f"window.__fp.plan().toClient({x}, {z})")      # a point of the plan (metres) on the screen
+    for x, z in ((0, 0), (6, 0), (6, 6), (0, 6), (0, 0)):
+        p = at(x, z)
+        r.click(p[0], p[1])
+        r.wait(500)
+    r.wait(800)
+    r.click("#tools [data-tool=select]")
+    r.wait(500)
+    r.say("Der Raum sagt rechts, was er ist: die Decke über dem Dachgeschoss, an den Dachschrägen abgeschnitten.",
+          "The room says on the right what it is: the ceiling over the attic storey, cut at the slopes.")
+    p = at(3, 3)
+    r.click(p[0], p[1])
+    r.wait(900)
+    name = r.loc("#propsBody input[type=text]")
+    r.click(name)
+    r.pg.keyboard.press("Control+A")
+    r.type("Speicher" if r.lang == "de" else "Loft")
+    r.key("Enter")
+    r.move("#loftCeilingHint")
+    r.wait(2200)
+    r.say("Im 3D-Bild von der Seite: die Decke liegt auf dem Dachgeschoss, zwischen den Dachschrägen.",
+          "In 3D from the side: the ceiling lies on the attic storey, between the slopes.")
+    r.key("Escape")
+    r.js("(() => { const s = window.__fp.settings(); s.houseFloors = 'stacked'; s.seeThrough = false; s.cutaway = true; })()")
+    r.click("#view3d")
+    r.js("window.__fp.setHouseMode(true)")
+    r.wait(1600)
+    r.js("window.__fp.camAt(17, 9, 5.5, 3, 5.5)")
+    r.wait(3200)
+    r.poster()
+    r.say("Von vorne bleibt das Dach zu: nichts ragt hinaus.", "From the front the roof stays closed: nothing sticks out.")
+    r.js("window.__fp.camAt(-6, 6.5, -9, 3, 3)")
+    r.wait(3000)
+
+
 @clip("entrance", "edit",
       {"de": "Eingang: Außentreppe und Vordach", "en": "Entrance: outdoor steps and a canopy"},
       {"de": "Liegt der Boden vor der Haustür tiefer, setzt „⛰ Gelände“ → „＋ Außentreppe an die Haustür“ eine Treppe davor, genau so hoch. "

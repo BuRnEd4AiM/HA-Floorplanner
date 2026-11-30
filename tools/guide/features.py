@@ -182,6 +182,8 @@ f("phonespin", "phone", "📱 Am Handy auf Start: das ganze gewählte Gebäude d
 # ---------- added by a version (since=) ----------
 f("guide", "settings", "🎬 Video-Anleitung im Add-on, für ohne Internet speichern", "🎬 Video guide in the add-on, saved for without internet",
   why="das ist diese Anleitung selbst", since="4.52.0")
+f("loftceiling", "edit", "Speicher: eine Decke nur über einem Teil des Dachgeschosses, an den Dachschrägen abgeschnitten",
+  "A loft: a ceiling over only part of the attic storey, cut at the slopes", ["loft-ceiling"], since="5.40.0")
 f("guide-panel", "settings", "🎬 Die Anleitung zeigt die Videos deiner Leiste (Klassisch / ✨ Neu), mit Schild an jedem Video",
   "🎬 The guide shows the videos of your panel (Classic / ✨ New), with a sign on every video",
   why="das ist diese Anleitung selbst: oben „Leiste: Klassisch | ✨ Neu“", since="5.39.0")
