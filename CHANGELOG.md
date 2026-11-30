@@ -2,6 +2,13 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.39.2] - 2026-11-30
+### Fixed
+- **▲ Two plateaus on top of each other: a house on its plateau on a raised plot** (#833, the owner: two plots side by side, the second 40 cm higher and a lawn as well; on it the second house on a plateau of its own, the garages beside it only on the raised lawn: „der nimmt nicht das Plateau mit hoch und er geht auch in Räume rein“):
+  - **The smaller plateau always lies on the bigger one**, whichever was drawn first. Before, the last drawn lay on top: the raised lawn drawn after the plateau of the house covered it, the house went up only 40 cm and the slabs of its plateau lay in the middle of its rooms. In the 2D plan the smaller plateau is drawn over the bigger one too, so it can be tapped. „Höhe über dem Rasen“ still counts from the lowest lawn (the house 30 cm over the raised lawn: 0.70 m).
+  - **Lawn, paths and plateaus no longer show through the floors of the rooms**: the areas of the plot lay under the rooms as well, and seen from the side they won over the floor (the garage on the raised lawn was green inside, a room on a plateau showed its slabs). Now they have a hole under the rooms of the ground floor, as over a light well.
+  - **„＋ Außentreppe an die Haustür“ starts on the raised lawn**: on a plateau standing on a lower one the steps began down on the lowest lawn and their lower steps were buried; now they stand on the lower plateau and are only as high as the step between the two (here 30 cm, 2 steps). Outdoor steps that lead from a lower plateau up to a higher one stand on the lower one; everywhere else as before.
+
 ## [5.39.1] - 2026-11-30
 ### Fixed
 - **📱 „Benutzer & Tablets“ in the settings was empty on a phone** (#829, the owner on his iPhone as admin: „Eigentlich sollte doch dann dort was drin sein, oder? Weil ich bin Admin“): since #299 (3.63.0, „Handy: nur anzeigen“) the group was hidden on phones, but the phone's list of the settings (5.23.0) kept its button, and a tap opened an empty page with only „‹ Einstellungen“ and „Schließen“. Now an admin sets up users and tablets on a phone as on a PC. On a phone every user is four lines (the user with ⚙ and ×, then the room, the view and the start, each as wide as the screen; before, „Nur 3D“ was cut to „Nu…“), a line between two users, and the guest's fields stand under their label instead of sticking out on the right.

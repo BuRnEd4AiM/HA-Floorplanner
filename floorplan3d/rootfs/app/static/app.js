@@ -559,7 +559,8 @@ function build() {
   }
   if ((houseMode || floorIdx >= groundIdx()) && !iso && shownAreas().length) {   // the areas of the plot (#538): yard, terrace, drive ... on the ground
     const hf = terrainHere(), shown = shownAreas();              // on a slope they lie on the ground, a plateau stays level (#629); one building: its plateau
-    buildYards(world, shown, { y: withEarth ? -0.014 : -0.034, holo, low: perfParam === 'low', clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings() });
+    const gf = houseMode || floorIdx === groundIdx() ? shownLayout().floors[groundIdx()] : null;   // its rooms drawn (not dimmed): no area under their floors
+    buildYards(world, shown, { y: withEarth ? -0.014 : -0.034, holo, low: perfParam === 'low', clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings(), rooms: (gf?.rooms || []).map((r) => r.points) });
     buildPlateaus(world, shown, { y: withEarth ? -0.014 : -0.034, holo, clip: earth.cut() ? earth.plane : null, hf });   // their walls or banks (#566)
   }
   if (tool === 'plot') plotUi.render();

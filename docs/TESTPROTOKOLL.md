@@ -558,7 +558,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
 | 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
-| **Zusammen** | **1475** | **2** | **172** | **92** | |
+| 248. Repariert in 5.39.2: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
+| **Zusammen** | **1476** | **2** | **175** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3659,3 +3660,13 @@ Deine Funde (30.11.) am iPhone: ⚙ Einstellungen → „Benutzer & Tablets“ z
 | 246.3 | Dort bei einem Benutzer Raum oder Ansicht ändern, dann am PC nachsehen | Die Änderung ist auch am PC da | ❓ |
 | 246.4 | Browser-Test Teil `101_phone_app` (neue Prüfung #830, ohne die Reparatur rot); alle Seiten der Handy-App in der Demo am nachgebauten iPhone 13 gemessen, normal und Glas | Keine Seite lässt sich seitlich schieben | ✅ (2026-11-30, Claude) |
 | 246.5 | Am iPhone: Mehr → 🌡️ Klima, mit dem Finger nach links und rechts wischen, auch in Heiz-Regeln und Heizplan | Die Seite bleibt stehen, die Knöpfe oben stehen in zwei Reihen | ❓ |
+
+## 248. Repariert in 5.39.2: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833)
+Dein Fund (30.11.): das zweite Grundstück 40 cm höher (oben Rasen), darauf das zweite Haus auf einem eigenen Plateau, die Garagen daneben auf dem erhöhten Rasen. Der Rasen deckte das Plateau des Hauses zu und schien in die Räume.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 248.1 | Unit-Test `levels.test.mjs` (zwei neue Tests), Browser-Test Teil `118_stacked_plateaus` (neu, auch in ✨ Neu) | Alles grün | ✅ (2026-11-30, Claude) |
+| 248.2 | Werkzeug „Grundstück“: Belag 🌱 Rasen, eine Fläche über das ganze zweite Grundstück, „Höhe über dem Rasen“ 0,40, Rand 🧱 Mauer; danach (oder vorher) eine Fläche nur unter Haus 2, Höhe z. B. 0,70 | Haus 1 unten, Haus 2 auf seinem Plateau, die Garagen auf dem erhöhten Rasen; egal in welcher Reihenfolge gezeichnet | ❓ |
+| 248.3 | Im 3D-Bild flach von der Seite in die Garage und in Haus 2 schauen | Der Boden der Räume ist zu sehen, kein Rasen und keine Platten darin | ❓ |
+| 248.4 | Das Plateau von Haus 2 antippen, „＋ Außentreppe an die Haustür“ | Die Treppe steht auf dem erhöhten Rasen und geht nur die Stufe zum Haus hoch (bei 0,40 und 0,70: 2 Stufen) | ❓ |
