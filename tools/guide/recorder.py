@@ -292,12 +292,14 @@ class Rec:
     BOX_JS = """(e) => { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
       const r = e.getBoundingClientRect(); return r.width || r.height ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; }"""
 
-    def _box(self, loc, sel, wait=10.0):
-        """the box of loc in view (CSS px); a thing that is not there yet or not shown (a menu still opening) is waited for up to wait s"""
+    def _box(self, loc, sel, wait=30.0):
+        """the box of loc in view (CSS px); a thing that is not there yet or not shown (a list still loading, a menu still opening) is
+        waited for up to wait s, in short tries (as long as the old Playwright scroll with its retries waited: the English „flow“ found
+        its shutter list only after more than 10 s, 2026-12-01)"""
         end, bb = time.time() + wait, None
         while True:
             try:
-                bb = loc.evaluate(self.BOX_JS, timeout=10000)
+                bb = loc.evaluate(self.BOX_JS, timeout=4000)
             except Exception:
                 if time.time() > end:
                     raise
