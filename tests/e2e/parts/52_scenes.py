@@ -41,6 +41,15 @@ check("scenes (#564): the picker shows one kind of device at a time",
       pgS.locator(".scDlg .scPickRow").count() >= 1 and all(e.startswith("cover.") for e in pgS.eval_on_selector_all(".scDlg .scPickRow", "els => els.map(e => e.dataset.entity)")))
 pgS.click(".scDlg .scKinds [data-kind=all]"); pgS.wait_for_timeout(300)
 n_pick = pgS.locator(".scDlg .scPickRow").count()
+# 5.41.2 (#842): the editor draws itself anew after every change: the list of devices stays where it was scrolled to (a light ticked
+# far down jumped out of view). A lower window, so that the list scrolls
+pgS.set_viewport_size({"width": 1400, "height": 420}); pgS.wait_for_timeout(300)
+pick_sc = pgS.evaluate("(() => { const l = document.querySelector('.scDlg .scPickList'); l.scrollTop = l.scrollHeight; return l.scrollTop; })()")
+pgS.evaluate("document.querySelector('.scDlg .scKinds [data-kind=all]').click()"); pgS.wait_for_timeout(300)   # drawn anew, the same list
+pick2_sc = pgS.evaluate("document.querySelector('.scDlg .scPickList').scrollTop")
+check("scenes: drawn anew, the list of devices stays where it was scrolled to (#842)", pick_sc > 20 and abs(pick2_sc - pick_sc) < 2, (pick_sc, pick2_sc, n_pick,
+      pgS.evaluate("(() => { const l = document.querySelector('.scDlg .scPickList'); return [l.scrollHeight, l.clientHeight]; })()")))
+pgS.set_viewport_size({"width": 1400, "height": 900}); pgS.wait_for_timeout(300)
 pgS.click(".scDlg [data-act=scAddAll]"); pgS.wait_for_timeout(300)
 check("scenes (#564): '＋ Alle dazunehmen' puts every device of the list into the scene at once",
       n_pick > 1 and pgS.locator(".scDlg .scDev").count() == n_pick and pgS.locator(".scDlg [data-act=scUndo]").count() == 1, n_pick)

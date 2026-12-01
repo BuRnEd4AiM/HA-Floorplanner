@@ -10,12 +10,13 @@
 import { SWATCHES, WHITES, KINDS, MAX_ENTS, hex, fromHex, kelvinRgb, fromStates, deviceNow, deviceWords, sceneReady, pickable, applyToAll, allTargets } from './scenes.js';
 import { lightRange } from './kelvin.js';
 import { kelvinSlider } from './kelvinui.js';
+import { keepScroll } from './scrollkeep.js';
 
 /** ctx: t, entities() ([{ entity_id, name }]), states(), nameOf(entity), canEdit(), locked(), saved() (a scene was saved or deleted:
  *  draw the cards again), manage (hamanage.js: deleting with "↶ Wiederherstellen") */
 export function initSceneEdit(ctx) {
   const { t } = ctx;
-  let dlg = null, draft = null, cid = null, theirs = false, kept = 0, dirty = false, flash = '', search = '', kind = 'all', busy = false, undo = null;
+  let dlg = null, draft = null, cid = null, theirs = false, kept = 0, dirty = false, flash = '', search = '', kind = 'all', busy = false, undo = null, drawnKind = 'all';
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (cls, text, on, title) => { const b = make('button', cls, text); b.type = 'button'; if (title) b.title = title; b.addEventListener('click', on); return b; };
   const change = (fn) => { undo = null; fn(); dirty = true; draw(); };
@@ -154,7 +155,12 @@ export function initSceneEdit(ctx) {
     keys.forEach((e) => devs.append(device(e)));
     body.append(devs, picker());
     parts.push(body);
+    // the lists stay where they were scrolled to (#842): a device taken far down leaves the list, the ones below move up one; the list
+    // of devices to pick only for the same kind (another kind starts at the top)
+    const scrolled = keepScroll(dlg, ['.scDevs', '.scBody', ...(kind === drawnKind ? ['.scPickList'] : [])]);
+    drawnKind = kind;
     dlg.replaceChildren(...parts);
+    scrolled();
     if (keep != null) { const i = dlg.querySelector('input[type=search]'); if (i) { i.focus(); try { i.setSelectionRange(keep, keep); } catch { /* not every input */ } } }
   }
 
@@ -203,6 +209,7 @@ export function initSceneEdit(ctx) {
       cid = scene.cid; theirs = !r.ours; kept = r.kept || 0;
     } else dirty = true;
     if (!dlg.open) dlg.showModal();
+    dlg.replaceChildren();                            // another scene starts at the top, not where the last one was scrolled to
     draw();
   }
   return { open, isOpen: () => !!dlg?.open };
