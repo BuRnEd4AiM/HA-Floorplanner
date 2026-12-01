@@ -6,12 +6,14 @@
  * Pure (no three.js, no DOM; tests/lightwell.test.mjs). lightwell3d.js builds it, lightwell2d.js draws it in the plan, lightwellui.js has
  * the fields of the window. */
 import { pointInPoly } from './rooms.js';
-import { besideOpening, plateausOf, groundAt as plateauAt } from './levels.js';
+import { besideOpening, plateausOf, groundAt as plateauAt, cleanRise, offsetPoly } from './levels.js';
+import polygonClipping from './vendor/polygon-clipping.js';
 
 /** sizes in m: d out from the wall (default), side how much wider than the window on each side, the limits, wall the thickness of the
  *  well's walls, rim how far its top stands over the ground, below how far its floor lies under the sill, free how far the sill must lie
- *  under the ground before a well is needed */
-export const WELL = { d: 0.5, side: 0.15, dMin: 0.25, dMax: 1.5, wMin: 0.4, wMax: 4, wall: 0.06, rim: 0.1, below: 0.2, free: 0.05 };
+ *  under the ground before a well is needed, front where the ground in front of the window is looked at (out from the wall face), grow how
+ *  far the wall of a plateau goes round a well that reaches out beyond it (outside the well's own walls) */
+export const WELL = { d: 0.5, side: 0.15, dMin: 0.25, dMax: 1.5, wMin: 0.4, wMax: 4, wall: 0.06, rim: 0.1, below: 0.2, free: 0.05, front: 0.05, grow: 0.02 };
 
 const num = (v, d) => (Number.isFinite(+v) && v !== '' && v !== null ? +v : d);
 const r3 = (v) => Math.round(v * 1000) / 1000;
@@ -63,10 +65,13 @@ export function wellPlace(floors, fi, gi, w, op) {
   return { x: r3(x), z: r3(z), ux, uz, nx, nz, face, w: ww, d, ring: [P(-ww / 2, -0.01), P(ww / 2, -0.01), P(ww / 2, d), P(-ww / 2, d)] };
 }
 
-/** the light wells of floor fi (below the ground floor gi): [{ ...wellPlace, op, wall, rim, bottom, deep }] with the heights over the floor
- *  of fi: rim (the top of the well, WELL.rim over the highest ground around it; a plateau counts under its middle), bottom (its floor, WELL.below under the sill); deep: how
- *  far the sill lies under the ground. elev: the height of floor fi over the ground floor (negative); ground(x, z): groundFn's result.
- *  A window gets one when its sill lies more than WELL.free under the ground outside and it has no `noWell` */
+/** the light wells of floor fi (below the ground floor gi): [{ ...wellPlace, op, wall, rim, bottom, deep, top }] with the heights over the
+ *  floor of fi: rim (the top of the well, WELL.rim over the highest ground around it), bottom (its floor, WELL.below under the sill); deep:
+ *  how far the sill lies under the ground; top: that highest ground, over the floor of the ground floor (a plateau it reaches up to:
+ *  plateauOutline). A plateau counts when it lies in front of the window (just outside the wall) or under the middle of the well: a plateau
+ *  under the house reaches only 21 cm past the wall (plateauRing), the well 50 cm; its middle on the lawn left the well down there and the
+ *  plateau's top cut open over it (#844, Mario's pictures in #786: „ein Loch“). elev: the height of floor fi over the ground floor (negative);
+ *  ground(x, z): groundFn's result. A window gets one when its sill lies more than WELL.free under the ground outside and it has no `noWell` */
 export function lightWells(floors, fi, gi, elev, ground = () => 0) {
   const f = floors?.[fi];
   if (!f || !(fi < gi)) return [];
@@ -75,13 +80,15 @@ export function lightWells(floors, fi, gi, elev, ground = () => 0) {
     if (op?.noWell) return;
     const p = wellPlace(floors, fi, gi, w, op);
     if (!p) return;
-    const sill = num(op.sill, 0.9), base = ground.base || ground;
-    const mid = num(ground(p.x + p.nx * (p.d / 2), p.z + p.nz * (p.d / 2)), 0), deep = r3(mid - (elev + sill));
+    const sill = num(op.sill, 0.9), base = ground.base || ground, fx = p.x + p.nx * WELL.front, fz = p.z + p.nz * WELL.front;
+    const front = num(ground(fx, fz), 0), onPlateau = front > num(base(fx, fz), 0) + 1e-9;   // a plateau right in front of the window
+    const half = num(ground(p.x + p.nx * (p.d / 2), p.z + p.nz * (p.d / 2)), 0);
+    const mid = onPlateau ? Math.max(half, front) : half, deep = r3(mid - (elev + sill));
     if (!(deep > WELL.free)) return;                                 // the sill lies over the ground there: the window is free
-    const top = Math.max(mid, ...p.ring.map(([x, z]) => num(base(x, z), 0)));   // the highest ground round it (a plateau only under its middle)
+    const top = Math.max(mid, ...p.ring.map(([x, z]) => num(base(x, z), 0)));   // the highest ground round it (a plateau only there)
     const rim = r3(top + WELL.rim - elev), bottom = r3(Math.max(-0.3, sill - WELL.below));
     if (rim - bottom < 0.15) return;
-    out.push({ ...p, op, wall: w, rim, bottom, deep });
+    out.push({ ...p, op, wall: w, rim, bottom, deep, top: r3(top) });
   }));
   return out;
 }
@@ -95,3 +102,30 @@ export function wellState(floors, fi, gi, elev, ground, w, op) {
   const only = floors.map((f, i) => (i === fi ? { ...f, walls: [{ ...w, openings: [op] }] } : f));   // this window alone
   return lightWells(only, fi, gi, elev, ground).length ? 'on' : 'free';
 }
+
+/** the light wells that reach up through a plateau of height rise (over the floor of the ground floor) with the points pts: those of rings
+ *  (lightwell3d.js rings(): [[x, z] × 4] with .top, lightWells' top) that reach its top and touch it */
+export function wellsThrough(pts, rise, rings) {
+  const h = cleanRise(rise);
+  if (!h || !Array.isArray(pts) || pts.length < 3) return [];
+  return (rings || []).filter((r) => Array.isArray(r) && r.length >= 3 && num(r.top, -Infinity) >= h - 0.01 && r.some(([x, z]) => pointInPoly(x, z, pts)));
+}
+/** a plateau with the light wells that reach up through it (wellsThrough): { outline (its edge: the plateau with the wells that reach out
+ *  beyond it, WELL.grow round them: its wall and cover stones go round them), holes (the wells: no cover stones over them) }. Without
+ *  such wells: its own points, no holes */
+export function plateauOutline(pts, rise, rings) {
+  const on = wellsThrough(pts, rise, rings);
+  if (!on.length) return { outline: pts, holes: [] };
+  const closed = (r) => [[...r.map((p) => [p[0], p[1]]), [r[0][0], r[0][1]]]];
+  const out = on.filter((r) => r.some(([x, z]) => !pointInPoly(x, z, pts)));
+  let outline = pts;
+  if (out.length) {
+    try {
+      const u = polygonClipping.union(closed(pts), ...out.map((r) => closed(offsetPoly(r, WELL.grow))));
+      const big = u.map((poly) => poly[0].slice(0, -1)).sort((a, b) => ringArea(b) - ringArea(a))[0];
+      if (big && big.length >= 3) outline = big.map(([x, z]) => [r3(x), r3(z)]);
+    } catch { /* keep the plateau's own edge */ }
+  }
+  return { outline, holes: on.map((r) => r.map(([x, z]) => [x, z])) };
+}
+const ringArea = (r) => Math.abs(r.reduce((a, p, k) => { const q = r[(k + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);

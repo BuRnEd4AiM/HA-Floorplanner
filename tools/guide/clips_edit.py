@@ -2380,8 +2380,8 @@ def well_view(r):
 
 @clip("light-well", "edit",
       {"de": "Lichtschacht vor dem Kellerfenster", "en": "Light well in front of a basement window"},
-      {"de": "Ein Kellerfenster unter dem Rasen bekommt von selbst einen Lichtschacht: ein Schacht aus Beton mit Gitterrost, 10 cm über dem Boden; Rasen, Wege und Plateau sind darüber ausgeschnitten. Beim Fenster „🔆 Lichtschacht“: an oder aus, Breite und Tiefe. Liegt das Fenster über dem Boden (Gelände tiefer), braucht es keinen.",
-       "en": "A basement window under the lawn gets a light well by itself: a concrete well with a grating, 10 cm over the ground; lawn, paths and plateau are cut open over it. At the window “🔆 Light well”: on or off, width and depth. A window over the ground (terrain lower) needs none."},
+      {"de": "Ein Kellerfenster unter dem Rasen bekommt von selbst einen Lichtschacht: ein Schacht aus Beton mit Gitterrost, 10 cm über dem Boden; Rasen, Wege und Plateau sind darüber ausgeschnitten. Unter einem Plateau reicht er bis über dessen Oberseite, und die Mauer des Plateaus geht um ihn herum. Beim Fenster „🔆 Lichtschacht“: an oder aus, Breite und Tiefe. Liegt das Fenster über dem Boden (Gelände tiefer), braucht es keinen.",
+       "en": "A basement window under the lawn gets a light well by itself: a concrete well with a grating, 10 cm over the ground; lawn, paths and plateau are cut open over it. Under a plateau it reaches up over its top, and the plateau's wall goes round it. At the window “🔆 Light well”: on or off, width and depth. A window over the ground (terrain lower) needs none."},
       "Lichtschacht Kellerfenster Kellerschacht Gitterrost Schacht Keller Fenster unter der Erde light well basement window window well area well grating cellar window",
       query="mode=edit", prep=well_view, both=True)
 def _(r):

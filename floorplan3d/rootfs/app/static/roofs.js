@@ -19,6 +19,8 @@ import { polyUniforms, clipToPoly } from './atticclip.js';
 import { wallPieces } from './roomclip.js';
 import { roofSolids, liftSolids, cutTris } from './roofcut.js';
 import { roofHex, roofFinish, slopeUVs, dormerRoof, coverFinish, dormerCheeks, cheekFinish } from './rooflook.js';
+import { edgeBand, EDGE } from './roofedge.js';
+import { mixHex } from './finishes.js';
 
 /** footprint (bounding box) of everything under a roof floor */
 export function roofBoxOf(floors, i) {
@@ -97,6 +99,22 @@ export function initRoofs(ctx) {
     const ck = dormerCheeks(look, d), st = ctx.settings();
     return ck ? finMat(cheekFinish(ck.color), ck.color, ghost, 0.1) : finMat(resolve(facadeFinish(st)), facadeOf(st).wall, ghost);
   }
+  /** the band under the outer edge of a roof surface geo (roofedge.js: its thickness, so it is no line from the side), in the roof's colour
+   *  a little darker (hex; null: the hologram), as its own mesh of the roof `tag` (userData.roofEdge); returns it or null */
+  function edge(g, geo, depth, hex, y0, tag, holo, ghost, fade) {
+    const tris = [], p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) tris.push([p.getX(i), p.getY(i), p.getZ(i)]);
+    const band = edgeBand(tris, depth);
+    if (!band.length) return null;
+    const bg = new THREE.BufferGeometry();
+    bg.setAttribute('position', new THREE.Float32BufferAttribute(band.flat(), 3));
+    bg.computeVertexNormals();
+    const bm = new THREE.Mesh(bg, holo ? new THREE.MeshBasicMaterial({ color: 0x123f96, transparent: true, opacity: ghost ? 0.15 : 0.5, side: THREE.DoubleSide, depthWrite: false })
+      : mat(mixHex(hex, '#000000', 0.3), ghost, { side: THREE.DoubleSide, roughness: 0.85 }));
+    bm.position.y = y0; bm.userData.roofPart = tag; bm.userData.roofEdge = true;
+    g.add(bm); fade(bm, [bm.material]);
+    return bm;
+  }
   /** one roof (the main one, or a further one of the house): `spec` has type / pitch / overhang / dormers, `bb` is its base, `y0` lifts it onto the floor it sits on;
    *  look: the main roof of the floor, whose colour and cover every roof of the floor takes (#752) */
   function drawRoof(g, bb, spec, y0, tag, holo, ghost, holesOf = () => [], gable = null, cut = [], look = spec) {
@@ -111,6 +129,7 @@ export function initRoofs(ctx) {
     g.add(m);
     const fade = (mesh, ms) => { if (!ghost) roofs.push({ mesh, mats: ms.map((x) => ({ x, base: x.opacity, transparent: x.transparent, depthWrite: x.depthWrite })), box: null }); };
     fade(m, mats);
+    edge(g, geo, spec.type === 'flat' ? EDGE.flat : EDGE.depth, holo ? null : roofHex(look), y0, tag, holo, ghost, fade);
     const walls = gable ? gableWalls(bb, spec, gable) : [];               // the gables are walls on the house (#628), in the walls' colour or the facade's finish
     if (walls.length) {
       const fin = !holo && !ghost ? resolve(facadeFinish(ctx.settings())) : null, pos = [], uv = [];
@@ -148,6 +167,8 @@ export function initRoofs(ctx) {
       const wc = holo ? null : cheekMat(look, d, ghost), dc = holo ? null : dormerRoofMat(look, d, ghost);
       const wm = part(parts.wall, holo ? hm(0.5) : wc.m, 20, 'wall', 'dormerPart', i, wc?.fin);
       const rm = part(parts.roof, holo ? hm(0.45) : dc.m, 20, 'roof', 'dormerPart', i, dc?.fin);
+      const em = rm && edge(g, rm.geometry, EDGE.dormer, holo ? null : dc.hex, y0, tag, holo, ghost, fade);   // its little roof has a thickness too
+      if (em) Object.assign(em.userData, { dormerPart: 'edge', dormerIdx: i });
       if (wm && wc) Object.assign(wm.userData, { hex: wc.hex, finish: wc.fin?.key || null });   // what it shows (a texture is drawn white + picture)
       if (rm && dc) Object.assign(rm.userData, { hex: dc.hex, finish: dc.fin?.key || null });
       if (!d.window || d.hostWall) part(parts.glass, glassMat(), 90, 'glass', 'dormerPart', i);

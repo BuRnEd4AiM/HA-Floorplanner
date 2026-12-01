@@ -123,7 +123,7 @@ shed_from = len(sol_errs)                                     # only the errors 
 pgSol.evaluate("""() => { const fp = window.__fp, L = fp.layout.floors, ri = L.length - 1; Object.assign(L[ri].roof, { type: 'gable', pitch: 35, overhang: 0.4, knee: 1 });
   delete L[ri].roof.dormers; delete L[ri].roof.ridge; delete L[ri].roof.box; /* dragged above: back on the walls */ fp.rebuild(); fp.switchFloor(ri - 1); fp.switchFloor(ri); document.querySelector('#floorPanel').open = true; }""")
 pgSol.wait_for_timeout(500)
-main_tris = lambda: pgSol.evaluate("window.__fp.roofMeshes().filter((m) => m.tag === 'main' && m.part !== 'gablewall').map((m) => m.tris)")   # not the gable walls (#628)
+main_tris = lambda: pgSol.evaluate("window.__fp.roofMeshes().filter((m) => m.tag === 'main' && m.part !== 'gablewall' && m.part !== 'edge').map((m) => m.tris)")   # not the gable walls (#628), not the edge (5.41.3)
 t0 = main_tris()
 pgSol.click("#addDormer"); pgSol.wait_for_timeout(300)
 pgSol.locator(".dormerCard .dormerType").last.select_option("shed"); pgSol.wait_for_timeout(400)

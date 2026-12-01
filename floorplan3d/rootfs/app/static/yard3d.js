@@ -6,6 +6,7 @@ import { SURFACES, cleanAreas, surfaceFinish, surfaceColor } from './yard.js';
 import { finishMaterial } from './finishtex.js';
 import { floorUVs } from './floortex.js';
 import { cleanRise } from './levels.js';
+import { wellsThrough } from './lightwell.js';
 import { drapeGeometry } from './terrain3d.js';
 import polygonClipping from './vendor/polygon-clipping.js';
 
@@ -34,9 +35,10 @@ function shapesOf(points, wells) {
  *  there (else a lawn or the top of a plateau under a room showed through its floor from the side, the owner 2026-11-30: „er geht auch in
  *  Räume rein“). Returns the meshes */
 export function buildYards(parent, areas, { y = 0, holo = false, low = false, clip = null, hf = null, wells = [], rooms = [] } = {}) {
-  const cut = [...wells, ...rooms.filter((r) => Array.isArray(r) && r.length > 2)];
+  const inner = rooms.filter((r) => Array.isArray(r) && r.length > 2), cut = [...wells, ...inner];
   return cleanAreas(areas).map((a, i) => {
-    let geo = new THREE.ShapeGeometry(shapesOf(a.points, cut)).rotateX(-Math.PI / 2);
+    const here = cleanRise(a.rise) ? [...wellsThrough(a.points, a.rise, wells), ...inner] : cut;   // a plateau only where a well reaches up through it (#844)
+    let geo = new THREE.ShapeGeometry(shapesOf(a.points, here)).rotateX(-Math.PI / 2);
     if (hf && !cleanRise(a.rise)) { const flat = geo; geo = drapeGeometry(flat, hf); flat.dispose(); }
     const s = SURFACES[a.surface], fin = holo ? null : surfaceFinish(a.surface);
     let m;
