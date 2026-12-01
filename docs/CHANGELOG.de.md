@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](../CHANGELOG.md), für den Zeitstrahl (`tools/make_timeline.py`). Jede neue Version kommt in beide Dateien, mit denselben Abschnitten und denselben Punkten (Neu = Added, Verbessert = Changed, Repariert = Fixed, Entfernt = Removed); `tests/test_make_timeline.py` prüft das.
 
+## [5.41.2] - 2026-12-01
+### Repariert
+- **Die Listen im Ablauf-Editor und im Szenen-Editor sprangen nach oben** (#842, gefunden, als das englische Video „flow“ der Anleitung den falschen Baustein angeklickt hat): Beide Editoren zeichnen nach jeder Änderung ihren ganzen Inhalt neu, der Ablauf-Editor auch alle 20 Sekunden. Jede Liste fing dann wieder oben an: die Bausteine links (nach unten gescrollt zu „Rollladen“ unter „Dann …“), die Einstellungen und die Geräteliste rechts, ein weit unten angehaktes Licht in einer Szene. Jetzt bleibt jede Liste da stehen, wo sie war (`scrollkeep.js`); die Einstellungen rechts nur, solange derselbe Baustein gewählt ist, ein anderer Baustein beginnt oben in seinen Einstellungen, ein anderer Ablauf oder eine andere Szene oben.
+
 ## [5.41.0] - 2026-12-01
 ### Neu
 - **🎬 Die Fenster- und Tür-Videos der Anleitung auch mit „✨ Neu“** (Schritt 2 des Plans in docs/ideen-5.39; der Besitzer: „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“): „Ein Fenster einstellen“, „Fenster mit zwei Kontakten“, „Fenster mit fester Scheibe“, „Fenster über der Tür“, „Rollladen an der Schiebetür“, „Lichtschacht“ und „Eingang: Außentreppe und Vordach“ werden jetzt zweimal gefilmt, mit „Klassisch“ und mit „✨ Neu“ (dort die Flügel im Bild des Fensters, die Abschnitte aufgeklappt, wie man es selbst tut). Die Anleitung zeigt jedem die Fassung seiner Leiste (5.39.0); das Schild „Klassisch · ✨ Neu kommt noch“ verschwindet bei diesen. Das Film-Werkzeug filmt einen Clip mit `both=True` zweimal (`tools/guide/recorder.py`, `--ui` zum Ausprobieren).

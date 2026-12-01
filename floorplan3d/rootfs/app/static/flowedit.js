@@ -12,6 +12,7 @@
 import { blockWords, laneWords, laneLayout, newBlock, newId, flowReady, blockReady, groupOf, TRIGGERS, duration, hhmm, autoId, syncWords, haEditUrl, LIGHT_LEVELS, seasonAnchor, seasonOffset } from './rules.js';
 import { splitLane, dayName, dayIcon, which } from './specialdays.js';
 import { sunNow as skySun } from './sky.js';
+import { keepScroll as keepScrollOf } from './scrollkeep.js';
 
 const PALETTE = [
   ['when', [['state', { to: 'open' }, '🪟', 'fe.p.open'], ['state', { to: 'on' }, '🏃', 'fe.p.on'], ['time', null, '🕐', 'fe.p.time'], ['sun', null, '🌇', 'fe.p.sun'], ['light', null, '🌗', 'fe.p.light'],
@@ -426,9 +427,20 @@ export function initFlowEdit(ctx) {
     draft.lanes.forEach((l) => words.append(make('p', '', laneWords(l, wctx()))));
     if (!draft.lanes.length) words.append(make('p', 'tpSub', t('fe.empty')));
     if (draft.ha) words.append(make('p', 'feHaNote', `🏠 ${t('fe.ha.note')}`));
+    const scrolled = keepScroll();
     dlg.replaceChildren(...[top, line, body, words].filter(Boolean));
+    scrolled();
     if (keep) { const i = dlg.querySelector(`input[type=search][data-field="${keep.field}"]`); if (i) { i.focus(); try { i.setSelectionRange(keep.pos, keep.pos); } catch { /* not every input */ } } }
     drawnSig = sig();
+  }
+  /** draw() makes everything anew (after every change and every 20 s): the blocks on the left, the lanes and the settings on the right
+   *  stay where they were scrolled to (scrollkeep.js, #842). The settings and a device list only while the same block is chosen:
+   *  another block starts at the top of its settings */
+  let scrollSel = '';
+  function keepScroll() {
+    const same = JSON.stringify(sel) === scrollSel;
+    const back = keepScrollOf(dlg, ['.fePal', '.feCanvas', '.feBody', ...(same ? ['.feProps', '.fePickList'] : [])]);
+    return () => { back(); scrollSel = JSON.stringify(sel); };
   }
   const sig = () => JSON.stringify([draft?.id ? (draft.lanes || []).map((l) => ctx.rules.lane(`${draft.id}/${l.id}`)) : null, Math.floor(Date.now() / 20000)]);
 
@@ -497,6 +509,7 @@ export function initFlowEdit(ctx) {
     draft = { ...base, id: base.id || newId(), on: base.on !== false, ha: ha && (base.id ? base.ha === true : base.ha !== false) };
     dirty = !flow?.id; sel = draft.lanes.length ? { l: 0, i: 0 } : null; flash = ''; search = ''; sync = null; splitIds = [];
     if (!dlg.open) dlg.showModal();
+    dlg.replaceChildren();                            // another routine starts at the top, not where the last one was scrolled to
     draw();
     clearInterval(timer);
     timer = setInterval(() => {                      // the ticks of what ran: drawn again, not while a field is being typed in

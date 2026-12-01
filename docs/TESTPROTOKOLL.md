@@ -560,7 +560,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
 | 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
 | 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
-| **Zusammen** | **1477** | **2** | **178** | **92** | |
+| 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 3 | 0 | 250.2 bis 250.4 |
+| **Zusammen** | **1478** | **2** | **181** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3681,3 +3682,13 @@ Schritt 2 des Plans (`docs/ideen-5.39`), nachts gebaut; dein „konzentrier dich
 | 248.2 | Demo, „✨ Neu“: ein Fenster anklicken → „Flügel & Öffnen“ → „4“, dann „5“ … bis „8“ | 8 Flügel im Bild, kein „9“ | ❓ |
 | 248.3 | Nach dem Merge und den neuen Videos: Anleitung mit „✨ Neu“, „Fenster“ suchen | Die Fenster-Videos tragen das Schild „✨ Neu“ und zeigen die neue Leiste | ❓ |
 | 248.4 | Dasselbe mit „Klassisch“ | Dieselben Videos mit der klassischen Leiste, unten „▶ Dasselbe mit „✨ Neu““ | ❓ |
+
+## 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842)
+Gefunden, als das englische Video „flow“ der Anleitung den falschen Baustein angeklickt hat. (249 ist 5.41.1 aus dem anderen Chat.)
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 250.1 | Browser-Test Teile `50_rules` und `52_scenes` (je eine neue Prüfung, ohne die Reparatur rot) | Alles grün | ✅ (2026-12-01, Claude) |
+| 250.2 | Demo: ▶ Abläufe → „＋ Neuer Ablauf“ → links nach unten scrollen → „🪟 Rollladen“ antippen | Die Liste links bleibt unten stehen, springt nicht nach oben | ❓ |
+| 250.3 | Dort rechts in der Geräteliste nach unten scrollen und etwa eine halbe Minute warten | Die Liste bleibt stehen | ❓ |
+| 250.4 | Demo: ▶ Abläufe → bei „Szenen“ „＋ Neue Szene“ → in der Geräteliste rechts weit nach unten scrollen und ein Gerät antippen | Die Liste bleibt da, wo das Gerät war | ❓ |

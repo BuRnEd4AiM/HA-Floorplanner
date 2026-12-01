@@ -2,6 +2,10 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.41.2] - 2026-12-01
+### Fixed
+- **The lists of the routine editor and the scene editor jumped back to the top** (#842, found when the English video „flow“ of the guide clicked the wrong block): both editors draw their whole content anew after every change, the routine editor also every 20 seconds. Every list started at the top again: the blocks on the left (scrolled down to „Rollladen“ under „Dann …“), the settings and the device list on the right, a light ticked far down in a scene. Now each list stays where it was scrolled to (`scrollkeep.js`); the settings on the right only while the same block is chosen, another block starts at the top of its settings, another routine or scene at the top.
+
 ## [5.41.0] - 2026-12-01
 ### Added
 - **🎬 The window and door videos of the guide also with „✨ Neu“** (step 2 of the plan in docs/ideen-5.39; the owner: „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“): „Ein Fenster einstellen“, „Fenster mit zwei Kontakten“, „Fenster mit fester Scheibe“, „Fenster über der Tür“, „Rollladen an der Schiebetür“, „Lichtschacht“ and „Eingang: Außentreppe und Vordach“ are filmed twice now, with „Klassisch“ and with „✨ Neu“ (there the panes in the picture of the window, the sections opened as one would). The guide shows each viewer the one of their panel (5.39.0); the sign „Klassisch · ✨ Neu kommt noch“ goes away for these. The recorder films a clip marked `both=True` twice (`tools/guide/recorder.py`, `--ui` to try one).

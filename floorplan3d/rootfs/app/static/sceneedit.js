@@ -10,6 +10,7 @@
 import { SWATCHES, WHITES, KINDS, MAX_ENTS, hex, fromHex, kelvinRgb, fromStates, deviceNow, deviceWords, sceneReady, pickable, applyToAll, allTargets } from './scenes.js';
 import { lightRange } from './kelvin.js';
 import { kelvinSlider } from './kelvinui.js';
+import { keepScroll } from './scrollkeep.js';
 
 /** ctx: t, entities() ([{ entity_id, name }]), states(), nameOf(entity), canEdit(), locked(), saved() (a scene was saved or deleted:
  *  draw the cards again), manage (hamanage.js: deleting with "↶ Wiederherstellen") */
@@ -154,7 +155,9 @@ export function initSceneEdit(ctx) {
     keys.forEach((e) => devs.append(device(e)));
     body.append(devs, picker());
     parts.push(body);
+    const scrolled = keepScroll(dlg, ['.scDevs', '.scPickList', '.scBody']);   // a light ticked far down stays in view (#842)
     dlg.replaceChildren(...parts);
+    scrolled();
     if (keep != null) { const i = dlg.querySelector('input[type=search]'); if (i) { i.focus(); try { i.setSelectionRange(keep, keep); } catch { /* not every input */ } } }
   }
 
@@ -203,6 +206,7 @@ export function initSceneEdit(ctx) {
       cid = scene.cid; theirs = !r.ours; kept = r.kept || 0;
     } else dirty = true;
     if (!dlg.open) dlg.showModal();
+    dlg.replaceChildren();                            // another scene starts at the top, not where the last one was scrolled to
     draw();
   }
   return { open, isOpen: () => !!dlg?.open };
