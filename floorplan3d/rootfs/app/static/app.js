@@ -481,7 +481,7 @@ const roofsUi = initRoofs({
 });
 const roofBox = (i) => roofsUi.box(i), autoRoofBox = (i) => roofsUi.autoBox(i), roofList = (i) => roofsUi.list(i);
 /* moving roofs on the open roof floor (#255); the code lives in roofmove.js */
-const roofRectsHere = () => roofRects(floor(), autoRoofBox(floorIdx));
+const roofRectsHere = () => roofRects(floor(), autoRoofBox(floorIdx), roofsUi.spec(floorIdx));
 const roofRectOf = (id) => roofRectsHere().find((r) => r.id === id) || null;
 function moveRoofBy(id, dx, dz) { return moveRoof(floor(), id, dx, dz, autoRoofBox(floorIdx)); }
 const roofParts = new Map();          // roof id -> its drawn meshes (the roof and its dormers) on the open roof floor
@@ -2314,7 +2314,7 @@ if (params.get('debug')) {
     shutterScales: (id) => [].concat(registry.get(id)?.userData.shutter || []).map((p) => +p.userData.target.toFixed(4)),   // every part of a door's / window's roller shutters (#779), for tests
     liveOk: () => liveChan.ok(),
     underFloors: (id) => { let ok = false; registry.get(id)?.traverse((o) => { if (o.isMesh) ok = o.renderOrder < 0 && [].concat(o.material).every((m) => !m.depthWrite); }); return ok; },
-    bounds: () => floorBounds(), roofBox: (i) => roofBox(i),
+    bounds: () => floorBounds(), roofBox: (i) => roofBox(i), roofSpec: (i) => roofsUi.spec(i),
     switchFloor: (i) => switchFloor(i),
     blockOpen: (id) => { const sh = [].concat(registry.get(id)?.geometry?.parameters?.shapes || []); return sh.length > 1 || sh.some((x) => x.holes.length > 0); },
     solidShape: (id) => { let ok = false; registry.get(id)?.traverse((o) => { if (o.isMesh && [].concat(o.material).some((m) => !m.transparent || m.opacity > 0.3)) ok = true; }); return ok; },

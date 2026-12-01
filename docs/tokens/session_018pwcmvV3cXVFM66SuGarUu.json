@@ -1,0 +1,20 @@
+{
+ "session": "session_018pwcmvV3cXVFM66SuGarUu",
+ "start": "2026-12-01",
+ "updated": "2026-12-01T13:20:22Z",
+ "branch": "claude/modest-ritchie-ftx99k",
+ "source": "counted",
+ "input": 292,
+ "cache_write": 337300,
+ "cache_read": 38447011,
+ "output": 127557,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 292,
+   "cache_write": 337300,
+   "cache_read": 38447011,
+   "output": 127557,
+   "requests": 144
+  }
+ }
+}

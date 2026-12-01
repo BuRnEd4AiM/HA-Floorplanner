@@ -66,3 +66,17 @@ Der Besitzer sah auf Marios Bildern (23.11. Bild 2, 30.11. Bilder 1 und 2; jetzt
     NODE_PATH=$(npm root -g) node docs/antworten/786/5/make_pictures.js demo/floorplan3d-demo.html <Ordner> vorher
     NODE_PATH=$(npm root -g) node docs/antworten/786/5/make_pictures.js <neu gebaute Demo> <Ordner> nachher
     python3 docs/antworten/786/5/to_jpg.py <Ordner>
+
+## Sechste Antwort (2026-12-01, Version 5.41.4): `6/`
+
+Marios Antwort vom 01.12. mit dem Bild „Abstand KG zu EG“: der First lag nicht über der Mitte des Hauses, er hat das Dach von Hand verschoben, jetzt reicht es vorne über das Vordach (#848: „Hausdach reicht darüber“ machte das Dach um den Balkon breiter, der First rückte zum Balkon); von der Seite eine Lücke zwischen Keller und Erdgeschoss (#849: ohne „Aufeinander“ um die Höhe des Plateaus größer) und unten eine Steinmauer, die es bei ihm nicht gibt (der Rand des Plateaus aus der ersten Antwort; auf seinem Foto kein Plateau). Dazu seine Frage, wie er das Haus als Datei schickt. Die Bilder zeigen sein Reihenhaus nachgebaut (wie in `5/`, Balkon mit „Hausdach reicht darüber“, Kniestock 1 m), links die Demo vor der Reparatur, rechts mit ihr:
+
+- `1-first.jpg`: genau von der Seite, die gelbe Linie ist die Mitte des Hauses: vorher der First zum Balkon gerückt, nachher in der Mitte
+- `2-luecke.jpg`: „Ganzes Haus“ von der Seite, Etagen wie gebaut, Wände hoch (wie sein Bild): vorher die Lücke, nachher der Sockel in Fassadenfarbe
+- `3-groesse.jpg`: Etage „Dachstuhl“, Dach angetippt: „Größe selbst festlegen“ (1)
+- `4-gelaende.jpg`: sein Haus ohne Plateau, der Boden vorne 65 cm tiefer, „Aufeinander“: keine Steinmauer, die Wand geht bis unten durch
+- `5-aufeinander.jpg`: unten „Ansicht“ (1) → „Aufeinander“ (2)
+
+    NODE_PATH=$(npm root -g) node docs/antworten/786/6/make_pictures.js <Demo von main> <Ordner> vorher
+    NODE_PATH=$(npm root -g) node docs/antworten/786/6/make_pictures.js <neu gebaute Demo> <Ordner> nachher
+    python3 docs/antworten/786/6/to_jpg.py <Ordner>

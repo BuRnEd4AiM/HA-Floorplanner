@@ -1,6 +1,6 @@
 """5.32.0, Mario's terraced house (#786): the outdoor steps at the front door also on lowered ground („⛰ Gelände“ → „＋ Außentreppe an die
 Haustür“), their number of steps, the hand rail left / right / both / none and stainless with bars; „＋ Vordach über die Tür“ at the front door
-(a canopy on two posts, its fields); a balcony under the house's roof („Hausdach reicht darüber“: the roof box reaches over it); the whole-house
+(a canopy on two posts, its fields); a balcony under the house's roof („Hausdach reicht darüber“: the eave reaches over it, the ridge stays over the house); the whole-house
 view on a plot as narrow as the house (#794: the earth at the side was not cut open); the same in „✨ Neu“.
 """
 saved_en = api_admin("api/layout")              # put back at the end
@@ -87,8 +87,10 @@ check("balcony under the roof: the open room has „Hausdach reicht darüber“,
 pgE.check("#roomRoofOver"); pgE.wait_for_timeout(800)
 bal = next(r for r in pgE.evaluate("window.__fp.layout.floors[2].rooms") if r["id"] == "enBal")
 box1 = pgE.evaluate("window.__fp.roofBox(3)")
-check("balcony under the roof: stored, the roof reaches over it (its box to z 12.5, before 11)",
-      bal.get("roofOver") is True and abs(box0["z1"] - 11) < 0.01 and abs(box1["z1"] - 12.5) < 0.01, (box0, box1))
+spec1 = pgE.evaluate("window.__fp.roofSpec(3)")
+check("balcony under the roof: stored, the roof reaches over it: its eave at the back goes out 1.5 m, its box (and so its ridge) stays on the house (Mario, 2026-12-01)",
+      bal.get("roofOver") is True and abs(box0["z1"] - 11) < 0.01 and abs(box1["z1"] - 11) < 0.01
+      and spec1.get("steps") == [{"side": 1, "at": 0, "out": 1.5}], (box0, box1, spec1.get("steps")))
 
 # the whole-house view on a plot as narrow as the house (#794): seen from the side the earth there is cut open too
 pgE.evaluate("window.__fp.setHouseMode(true)"); pgE.wait_for_timeout(900)
