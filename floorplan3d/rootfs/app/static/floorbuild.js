@@ -9,7 +9,7 @@ import { stairLocal, polyToWorld, stairFloors, storeysShown, storeyH, cleanStair
 import { inIso, deviceInIso, clipWallToRoom, wallPieces } from './roomclip.js';
 import { buildWall, wallLength } from './walls.js';
 import { miterEnds } from './wallmiter.js';
-import { atticUniforms, cutAtRoof } from './atticclip.js';
+import { atticUniforms, cutAtRoof, cutAnyAtRoof } from './atticclip.js';
 import { roomsOfWall } from './attic.js';
 import { solarPose, groundFn } from './solarroof.js';
 import { addPickProxy, underFloors, holoify } from './modelfx.js';
@@ -67,7 +67,9 @@ export function initFloorBuild(ctx) {
   /** a group in g lifted by h (g itself when nothing is lifted) */
   const liftGroup = (g, h) => { if (!h) return g; const lg = new THREE.Group(); lg.position.y = h; g.add(lg); return lg; };
   /** stacked (housefloors.js): the ceiling floor f stands on, from the top of the walls below up to its floor, in the outline of the floor
-   *  (its walls with their thickness, rooms and blocks), with its stairwells and floor openings left open; its edge closes the facade */
+   *  (its walls with their thickness, rooms and blocks), with its stairwells and floor openings left open; its edge closes the facade. On
+   *  the roof floor (o.roofClip, the loft) it is the ceiling over the storey below only where rooms are drawn (a concrete ceiling over the
+   *  front part of a Dachgeschoss, #786), cut where it meets the slopes: it stuck out of the roof */
   function slab(g, f, i, o) {
     if (!o.stack?.slab) return;
     const d = slabDepth(ctx.floorH(), ctx.settings().wallHeight);
@@ -93,7 +95,13 @@ export function initFloorBuild(ctx) {
       m.position.y = -d - extra - 0.003 + lift;                  // just under the room floors
       m.castShadow = m.receiveShadow = !o.holo;
       m.userData.slab = true;
-      if (o.holo && o.edge) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg, 30), o.edge));
+      const cut = o.roofClip ? atticUniforms(o.roofClip) : null;
+      if (cut) cutAtRoof(m.material, cut);
+      if (o.holo && o.edge) {
+        const em = cut ? o.edge.clone() : o.edge;                  // (the edge material is shared: the cut one is a copy)
+        if (cut) cutAtRoof(em, cut);
+        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg, 30), em));
+      }
       g.add(m);
     });
   }
@@ -136,6 +144,8 @@ export function initFloorBuild(ctx) {
    *  floor's index: a plateau does not lift a basement, #713) } */
   function rooms(g, f, o) {
     const { holo, ghost, iso } = o, up = upOf(f, o.i);
+    const cut = o.roofClip ? atticUniforms(o.roofClip) : null;   // the roof floor (the loft): a room's floor and light end at the slopes (#786)
+    const cutAll = (...ms) => { if (cut) ms.forEach((x) => cutAnyAtRoof(x.material, cut)); };
     f.rooms.forEach((r) => {
       if (r.points.length < 3) return;
       if (iso && !ghost && r.id !== iso.id) return;
@@ -152,6 +162,7 @@ export function initFloorBuild(ctx) {
       const lift = up.room(r), raise = cleanRaise(r.raise);       // on a plateau, a floor higher or lower than the storey (levels.js, #566)
       m.position.y = 0.01 + lift;
       m.receiveShadow = true;
+      cutAll(m);
       g.add(m);
       if (raise) podium(g, shape, raise, lift, holo, ghost);
       if (r.terrace) {                                              // a balcony or a roof terrace (#646, balcony3d.js)
@@ -163,6 +174,7 @@ export function initFloorBuild(ctx) {
       if (!holo) {                                   // solid themes: the light pool lies on the floor as a separate layer
         glow = new THREE.Mesh(geo, ctx.roomLightMat('glow'));
         glow.position.y = 0.014 + lift; glow.renderOrder = 1; glow.visible = false; glow.userData.ghost = ghost;
+        cutAll(glow);
         g.add(glow);
       }
       {                                              // coloured "air" that tints the room's inner walls when a light is on
@@ -172,12 +184,14 @@ export function initFloorBuild(ctx) {
         wash.position.y = lift;
         wash.userData.ghost = ghost;
         wash.renderOrder = 1;
+        cutAll(wash);
         g.add(wash);
       }
       ctx.roomMeshes.set(r.id, { mesh: m, room: r, wash, glow, f, ghost });
       if (!ghost && ctx.alerts.hasRoom(r.id)) {      // a warning in this room: the floor pulses red
         const pm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
         pm.position.y = 0.03 + lift; pm.renderOrder = 2;
+        cutAll(pm);
         g.add(pm); ctx.alerts.pulses.push(pm.material);
       }
       if (!ghost) {

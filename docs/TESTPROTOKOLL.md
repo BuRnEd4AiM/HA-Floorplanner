@@ -558,8 +558,10 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
 | 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
-| 248. Repariert in 5.39.2: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
-| **Zusammen** | **1476** | **2** | **175** | **92** | |
+| 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
+| 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
+| 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 249.2 bis 249.4 |
+| **Zusammen** | **1478** | **2** | **181** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3661,12 +3663,32 @@ Deine Funde (30.11.) am iPhone: ⚙ Einstellungen → „Benutzer & Tablets“ z
 | 246.4 | Browser-Test Teil `101_phone_app` (neue Prüfung #830, ohne die Reparatur rot); alle Seiten der Handy-App in der Demo am nachgebauten iPhone 13 gemessen, normal und Glas | Keine Seite lässt sich seitlich schieben | ✅ (2026-11-30, Claude) |
 | 246.5 | Am iPhone: Mehr → 🌡️ Klima, mit dem Finger nach links und rechts wischen, auch in Heiz-Regeln und Heizplan | Die Seite bleibt stehen, die Knöpfe oben stehen in zwei Reihen | ❓ |
 
-## 248. Repariert in 5.39.2: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833)
+## 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786)
+Marios Wunsch (30.11.): eine Betondecke über dem Dachgeschoss nur vorne, neben dem Treppenhaus je 1 m, hinten offen; deine Wahl: „So bauen“ (Bilder in `docs/ideen-5.40`).
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 247.1 | Browser-Test Teil `118_loft_ceiling` (neu, auch Hologramm und „✨ Neu“), dazu `10_roofs`; Marios Haus in der Demo nachgebaut und von vorne, oben und im Hologramm angesehen | Alles grün, nichts ragt aus dem Dach | ✅ (2026-11-30, Claude) |
+| 247.2 | Demo: Bearbeiten → Etage „Dach“ → Werkzeug „Raum“ → nur über der vorderen Hälfte einen Raum zeichnen | Rechts steht „🧱 Ein Raum auf der Dach-Etage ist auch die Decke …“ | ❓ |
+| 247.3 | Dann „Ganzes Haus“ von vorne und von der Seite ansehen | Die Decke ragt nicht aus dem Dach, das Dach bleibt zu | ❓ |
+| 247.4 | Video „Speicher: eine Decke nur über einem Teil des Dachgeschosses“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |
+
+## 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“
+Schritt 2 des Plans (`docs/ideen-5.39`), nachts gebaut; dein „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 248.1 | Die 7 Videos mit „✨ Neu“ aufgenommen (`--ui v2`); Felder von 11 Türen und Fenstern der Demo in beiden Leisten verglichen; Browser-Test `79_ui_v2` (8 Flügel) | Alle Videos laufen durch, nur die Flügelzahl fehlte | ✅ (2026-12-01, Claude) |
+| 248.2 | Demo, „✨ Neu“: ein Fenster anklicken → „Flügel & Öffnen“ → „4“, dann „5“ … bis „8“ | 8 Flügel im Bild, kein „9“ | ❓ |
+| 248.3 | Nach dem Merge und den neuen Videos: Anleitung mit „✨ Neu“, „Fenster“ suchen | Die Fenster-Videos tragen das Schild „✨ Neu“ und zeigen die neue Leiste | ❓ |
+| 248.4 | Dasselbe mit „Klassisch“ | Dieselben Videos mit der klassischen Leiste, unten „▶ Dasselbe mit „✨ Neu““ | ❓ |
+
+## 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833)
 Dein Fund (30.11.): das zweite Grundstück 40 cm höher (oben Rasen), darauf das zweite Haus auf einem eigenen Plateau, die Garagen daneben auf dem erhöhten Rasen. Der Rasen deckte das Plateau des Hauses zu und schien in die Räume.
 
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| 248.1 | Unit-Test `levels.test.mjs` (zwei neue Tests), Browser-Test Teil `118_stacked_plateaus` (neu, auch in ✨ Neu) | Alles grün | ✅ (2026-11-30, Claude) |
-| 248.2 | Werkzeug „Grundstück“: Belag 🌱 Rasen, eine Fläche über das ganze zweite Grundstück, „Höhe über dem Rasen“ 0,40, Rand 🧱 Mauer; danach (oder vorher) eine Fläche nur unter Haus 2, Höhe z. B. 0,70 | Haus 1 unten, Haus 2 auf seinem Plateau, die Garagen auf dem erhöhten Rasen; egal in welcher Reihenfolge gezeichnet | ❓ |
-| 248.3 | Im 3D-Bild flach von der Seite in die Garage und in Haus 2 schauen | Der Boden der Räume ist zu sehen, kein Rasen und keine Platten darin | ❓ |
-| 248.4 | Das Plateau von Haus 2 antippen, „＋ Außentreppe an die Haustür“ | Die Treppe steht auf dem erhöhten Rasen und geht nur die Stufe zum Haus hoch (bei 0,40 und 0,70: 2 Stufen) | ❓ |
+| 249.1 | Unit-Test `levels.test.mjs` (zwei neue Tests), Browser-Test Teil `119_stacked_plateaus` (neu, auch in ✨ Neu) | Alles grün | ✅ (2026-11-30, Claude) |
+| 249.2 | Werkzeug „Grundstück“: Belag 🌱 Rasen, eine Fläche über das ganze zweite Grundstück, „Höhe über dem Rasen“ 0,40, Rand 🧱 Mauer; danach (oder vorher) eine Fläche nur unter Haus 2, Höhe z. B. 0,70 | Haus 1 unten, Haus 2 auf seinem Plateau, die Garagen auf dem erhöhten Rasen; egal in welcher Reihenfolge gezeichnet | ❓ |
+| 249.3 | Im 3D-Bild flach von der Seite in die Garage und in Haus 2 schauen | Der Boden der Räume ist zu sehen, kein Rasen und keine Platten darin | ❓ |
+| 249.4 | Das Plateau von Haus 2 antippen, „＋ Außentreppe an die Haustür“ | Die Treppe steht auf dem erhöhten Rasen und geht nur die Stufe zum Haus hoch (bei 0,40 und 0,70: 2 Stufen) | ❓ |

@@ -122,8 +122,12 @@ def curve(x0, y0, x1, y1, u):
 
 class Clip:
     """one video: its id, where it is listed, its titles; fn(rec) plays it"""
-    def __init__(self, cid, cat, title, desc, keys, fn, device="desktop", query="mode=live", settings=None, sky="13:00", order=0, answers=None, prep=None):
+    def __init__(self, cid, cat, title, desc, keys, fn, device="desktop", query="mode=live", settings=None, sky="13:00", order=0, answers=None, prep=None,
+                 both=False):
         self.id, self.cat, self.title, self.desc, self.keys, self.fn = cid, cat, title, desc, keys, fn
+        # both: the clip shows the edit panel and is filmed twice, with „Klassisch“ and with „✨ Neu“ (<id>.v2.*, 5.41.0, docs/ideen-5.39);
+        # the clip's steps ask r.v2 where the two differ, r.sec(key) opens a section of the new panel (nothing in the classic one)
+        self.both = both
         self.device, self.query, self.settings, self.sky, self.order = device, query, settings or {}, sky, order
         self.answers = answers          # {api path: JSON} the demo does not have (a path ending in / means every path below it,
         #                                 one with ?… only that address, e.g. api/layout?house=x)
@@ -148,8 +152,10 @@ def clip(cid, cat, title, desc, keys="", **kw):
 class Rec:
     """the browser of one clip and everything it logs for the video"""
 
-    def __init__(self, browser, clip_, lang, slow, frames_dir):
+    def __init__(self, browser, clip_, lang, slow, frames_dir, ui="classic"):
         self.b, self.clip, self.lang, self.slow, self.dir = browser, clip_, lang, slow, Path(frames_dir)
+        self.ui = ui                    # the edit panel it is filmed with: "classic" or "v2" („✨ Neu“, a clip with both=True)
+        self.v2 = ui == "v2"
         self.phone = clip_.device == "phone"
         # a clip may bring its own browser size (the trailer's upright shots: tools/trailer/shots.py upright())
         self.view = getattr(clip_, "view", None) or (PHONE if self.phone else VIEW)
@@ -170,6 +176,8 @@ class Rec:
         answers = c.answers() if callable(c.answers) else (c.answers or {})
         self.ctx.add_init_script(HOOK % (json.dumps({**LOOK, "language": self.lang, **c.settings}), json.dumps(answers)))
         self.ctx.add_init_script(PANEL_JS)
+        # every clip starts with „Klassisch“ (its prep may use the classic panel, e.g. the house list); „✨ Neu“ comes after the prep (record)
+        self.ctx.add_init_script("try { localStorage.setItem('fp.ui', 'classic'); localStorage.removeItem('fp.ui.open'); } catch (e) {}")
         self.panel = None
         self.pg = pg = self.ctx.new_page()
         self.prompt = None              # the answer to the page's next prompt() (None: its suggestion)
@@ -230,6 +238,33 @@ class Rec:
     def js(self, expr, arg=None):
         return self.pg.evaluate(expr, arg) if arg is not None else self.pg.evaluate(expr)
 
+    # ---------- the new panel („✨ Neu“, a clip filmed with both panels) ----------
+
+    def sec(self, key, nth=0):
+        """„✨ Neu“: open the section key of the panel (a click on its head, as a person would) when it is shut; nothing with
+        „Klassisch“, where every field is open anyway"""
+        if not self.v2:
+            return self
+        sel = f"#propsBody .v2Sec[data-sec={key}]"
+        if self.pg.locator(sel).count() and "open" not in (self.loc(sel, nth).get_attribute("class") or ""):
+            # its head into the middle of the panel first (a head at the bottom edge took the scroll of a click ~15 s on a busy machine)
+            self.pg.evaluate("([s, n]) => document.querySelectorAll(s)[n]?.scrollIntoView({ block: 'center', behavior: 'instant' })", [f"{sel} > .hd", nth])
+            self.wait(250)
+            self.click(f"{sel} > .hd", nth=nth)
+            self.wait(500)
+        return self
+
+    def tab(self, key):
+        """„✨ Neu“: the tab key of a room's panel; nothing with „Klassisch“"""
+        if self.v2:
+            self.click(f"#v2RoomTabs [data-tab={key}]")
+            self.wait(500)
+        return self
+
+    def inp(self, sec, nth=0, cls="entPicker"):
+        """the search field of the nth entity picker: with „Klassisch“ counted over the whole panel, with „✨ Neu“ only in section sec"""
+        return f"#propsBody .v2Sec[data-sec={sec}] .{cls} input[type=search]" if self.v2 else f"#propsBody .{cls} input[type=search]"
+
     # ---------- what the clip says ----------
 
     def say(self, de, en):
@@ -251,28 +286,38 @@ class Rec:
             loc = loc.filter(has_text=re.compile(text))
         return loc.nth(nth)
 
-    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
-        """the point in a thing of the page (CSS px), scrolled into view"""
-        loc = self.loc(sel, nth, text)
-        for i in range(4):              # a card that draws itself anew right then: try again
+    # a thing scrolled into view and its box, read by the page itself. Playwright's own scroll waits until two frames show the thing at
+    # the same place: in a heavy 3D scene (software rendering, a frame every few seconds) that ran out of time and the clip failed
+    # (door-shutter in English, 2026-11-30: „waiting for element to be stable“, although it did not move at all)
+    BOX_JS = """(e) => { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      const r = e.getBoundingClientRect(); return r.width || r.height ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; }"""
+
+    def _box(self, loc, sel, wait=30.0):
+        """the box of loc in view (CSS px); a thing that is not there yet or not shown (a list still loading, a menu still opening) is
+        waited for up to wait s, in short tries (as long as the old Playwright scroll with its retries waited: the English „flow“ found
+        its shutter list only after more than 10 s, 2026-12-01)"""
+        end, bb = time.time() + wait, None
+        while True:
             try:
-                loc.scroll_into_view_if_needed(timeout=10000)
-                bb = loc.bounding_box(timeout=10000)
-                if bb or i == 3:
-                    break
-                self.pg.wait_for_timeout(300)
+                bb = loc.evaluate(self.BOX_JS, timeout=4000)
             except Exception:
-                if i == 3:
+                if time.time() > end:
                     raise
-                self.pg.wait_for_timeout(300)
+                bb = None
+            if bb or time.time() > end:
+                break
+            self.pg.wait_for_timeout(250)
         if not bb:
             raise RuntimeError(f"{sel} is not on the screen")
+        return bb
+
+    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
+        """the point in a thing of the page (CSS px), scrolled into view"""
+        bb = self._box(self.loc(sel, nth, text), sel)
         return bb["x"] + bb["width"] * dx, bb["y"] + bb["height"] * dy
 
     def box(self, sel, nth=0, text=None):
-        loc = self.loc(sel, nth, text)
-        loc.scroll_into_view_if_needed(timeout=10000)
-        return loc.bounding_box(timeout=10000)
+        return self._box(self.loc(sel, nth, text), sel)
 
     def ball(self, dev):
         """the screen point of a device's ball in the 3D view (live mode)"""
@@ -419,18 +464,21 @@ class Rec:
                 "phone": self.phone, "view": self.view, "dsf": self.dsf, "start": self.pos_start, "panel": self.panel}
 
 
-def record(browser, clip_, lang, slow, workdir):
-    """play one clip, return what the video is made of"""
+def record(browser, clip_, lang, slow, workdir, ui="classic"):
+    """play one clip, return what the video is made of (ui: the edit panel it is filmed with)"""
     fdir = Path(workdir) / "frames"
     if fdir.exists():
         shutil.rmtree(fdir)
     fdir.mkdir(parents=True)
-    r = Rec(browser, clip_, lang, slow, fdir)
+    r = Rec(browser, clip_, lang, slow, fdir, ui)
     r.open()
     if clip_.prep:
         clip_.prep(r)
         r.pg.wait_for_timeout(800)
         r.moves, r.clicks, r.steps = [], [], []
+    if r.v2:                            # „✨ Neu“ from now on (the switch at the top of the edit mode; hidden in the live mode: a click by script)
+        r.pg.evaluate("document.querySelector('#uiSwitch [data-ui=v2]')?.click()")
+        r.pg.wait_for_timeout(800)
     r.pos_start = r.pos
     r.start()
     try:

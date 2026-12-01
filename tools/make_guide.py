@@ -96,7 +96,17 @@ def version():
     return m.group(1) if m else "?"
 
 
-def record_all(ids, langs, out, slow, keep_going):
+def uis_of(c, ui="auto"):
+    """the panels clip c is filmed with: "auto": „Klassisch“, and „✨ Neu“ too when the clip says both (5.41.0); "classic" or "v2": only
+    that one ("v2" only for a clip with both)"""
+    if ui == "classic":
+        return ["classic"]
+    if ui == "v2":
+        return ["v2"] if c.both else []
+    return ["classic", "v2"] if c.both else ["classic"]
+
+
+def record_all(ids, langs, out, slow, keep_going, ui="auto"):
     from playwright.sync_api import sync_playwright
     from compose import make_video
     clips = load_clips()
@@ -109,21 +119,21 @@ def record_all(ids, langs, out, slow, keep_going):
         for lang in langs:
             d = Path(out) / lang
             d.mkdir(parents=True, exist_ok=True)
-            for cid in ids:
-                c = clips[cid]
+            for cid, u in [(cid, u) for cid in ids for u in uis_of(clips[cid], ui)]:
+                c, name = clips[cid], cid if u == "classic" else f"{cid}.v2"     # the video with „✨ Neu“: <id>.v2.*
                 t = time.time()
-                print(f"[{lang}] {cid} …", flush=True)
+                print(f"[{lang}] {name} …", flush=True)
                 try:
-                    res = recorder.record(b, c, lang, slow, tmp)
-                    dur = make_video(res, d / f"{cid}.mp4", d / f"{cid}.jpg", d / f"{cid}.prev.mp4", d / f"{cid}.small.mp4")
+                    res = recorder.record(b, c, lang, slow, tmp, u)
+                    dur = make_video(res, d / f"{name}.mp4", d / f"{name}.jpg", d / f"{name}.prev.mp4", d / f"{name}.small.mp4")
                     info = {"id": cid, "lang": lang, "steps": res["steps"], "duration": dur, "version": version(),
-                            "date": datetime.date.today().isoformat(), "slow": slow, "panel": res.get("panel")}
-                    (d / f"{cid}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
-                    mb = (d / f"{cid}.mp4").stat().st_size / 1e6
-                    print(f"[{lang}] {cid}: {dur:.1f} s video, {mb:.1f} MB, {len(res['frames'])} screen pictures, {time.time() - t:.0f} s", flush=True)
+                            "date": datetime.date.today().isoformat(), "slow": slow, "panel": res.get("panel"), "ui": u}
+                    (d / f"{name}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
+                    mb = (d / f"{name}.mp4").stat().st_size / 1e6
+                    print(f"[{lang}] {name}: {dur:.1f} s video, {mb:.1f} MB, {len(res['frames'])} screen pictures, {time.time() - t:.0f} s", flush=True)
                 except Exception:
                     traceback.print_exc()
-                    failed.append(f"{lang}/{cid}")
+                    failed.append(f"{lang}/{name}")
                     if not keep_going:
                         break
                     try:  # the browser can be gone after a bad clip: a new one for the next
@@ -185,6 +195,8 @@ def main():
     ap.add_argument("--slow", type=float, default=float(os.environ.get("GUIDE_SLOW", 2)))
     ap.add_argument("--shard", help="i/n: only every n-th clip, starting with the i-th (1-based)")
     ap.add_argument("--keep-going", action="store_true", help="go on after a clip that failed")
+    ap.add_argument("--ui", default="auto", choices=["auto", "classic", "v2"],
+                    help="the edit panel: auto (classic, and ✨ Neu too for a clip with both=True), classic or v2 only")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--site")
     ap.add_argument("--videos")
@@ -204,7 +216,7 @@ def main():
     if a.shard:
         i, n = map(int, a.shard.split("/"))
         ids = ids[i - 1::n]
-    failed = record_all(ids, [x for x in a.lang.split(",") if x], a.out, a.slow, a.keep_going or len(ids) > 1)
+    failed = record_all(ids, [x for x in a.lang.split(",") if x], a.out, a.slow, a.keep_going or len(ids) > 1, a.ui)
     sys.exit(1 if failed else 0)
 
 

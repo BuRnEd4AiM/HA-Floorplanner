@@ -26,8 +26,12 @@ pictures and the checklist for filming both: `docs/ideen-5.39/README.md`).
   in its prep) it looks whether the classic panel of something the new panel orders is on the screen (`#props[data-v2kind]`, set by
   `uiv2ui.js`) or the new panel / its house tree. `<id>.json` gets `"panel"`: `"classic"`, `"v2"`, `"both"` (a clip that switches,
   like `ui-v2`) or `null` (no panel that differs: live mode, drawing, the roof editor, a phone clip).
-- **A second video with „✨ Neu“** is `<lang>/<id>.v2.*` (its own `.json`); `make_guide.py --site` puts it under `"v2"` in
-  `guide.json` next to `"v"`. Filming it is the next step of the plan.
+- **A second video with „✨ Neu“** is `<lang>/<id>.v2.*` (its own `.json`, `"ui": "v2"`); `make_guide.py --site` puts it under `"v2"`
+  in `guide.json` next to `"v"`. A clip with `both=True` (5.41.0) is filmed twice: with „Klassisch“, then with „✨ Neu“ (the switch is
+  pressed after the prep, which may use the classic panel). In the clip `r.v2` says which one is filmed; `r.sec("contact")` opens a
+  section of the new panel (nothing with „Klassisch“), `r.tab("floor")` a room's tab, `r.inp("shutter", nth)` is the nth entity
+  search field (with „✨ Neu“ counted in that section only). Try it: `python3 tools/make_guide.py --slow 1 --ui v2 <id>`.
+  Comparing both while filming (checklist in `docs/ideen-5.39/README.md`): what is missing or different in „✨ Neu“ is built in there.
 - **The page** (`page.html`): the switch „Leiste: Klassisch | ✨ Neu“ (remembered like the language; the add-on's 🎬 Anleitung sends
   `?ui=v2` / `?ui=classic`, `guide.js`), a sign on every video with a panel, a line under the video. `vidOf()` picks the video: the
   viewer's language first, then the viewer's panel. The add-on's copy for without internet keeps both videos (`guide.py`).

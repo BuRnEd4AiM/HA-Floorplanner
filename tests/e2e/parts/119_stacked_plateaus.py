@@ -1,4 +1,4 @@
-"""5.39.2 (the owner, 2026-11-30: two plots side by side, the second 40 cm higher and a lawn as well; on it the second house on a plateau of
+"""5.41.1 (the owner, 2026-11-30: two plots side by side, the second 40 cm higher and a lawn as well; on it the second house on a plateau of
 its own, the garages beside it on the raised lawn): a plateau drawn over a smaller one lies under it whichever was drawn first (the house
 goes up with its own plateau, the garage with the raised lawn), the lawn and the slabs no longer show through the floors of the rooms on
 them, the smaller plateau lies on top in the 2D plan too, and „＋ Außentreppe“ at the front door starts on the raised lawn; also in ✨ Neu.

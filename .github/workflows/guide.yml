@@ -102,10 +102,11 @@ jobs:
           import sys; from pathlib import Path
           sys.path.insert(0, "tools")
           import make_guide as mg
-          ids = set(mg.load_clips())
+          clips = mg.load_clips()
           for f in Path("vids").glob("*/*"):
               cid = f.name.split(".")[0]
-              if cid not in ids:
+              # a removed clip; or its video with „✨ Neu“ (<id>.v2.*) when the clip is no longer filmed with both panels
+              if cid not in clips or (".v2." in f.name and not clips[cid].both):
                   f.unlink(); print("removed", f)
           EOF
           python3 tools/make_guide.py --site /tmp/check --videos vids

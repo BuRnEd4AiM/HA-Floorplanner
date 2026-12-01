@@ -4,7 +4,7 @@
  * line that says what is set, under a path (house › floor › room › object) and a head with the buttons that were at the bottom. A window
  * is drawn half open, its panes to tap; its kinds are pictures; a room has tabs, its floors are small pictures, its floor height is seen
  * from the side. The rules are in uiv2.js (tested). Nothing new is stored: the same fields, only ordered. */
-import { UI_KEY, OPEN_KEY, cleanUi, uiFromQuery, panelKind, groupMarked, sectionOrder, isOpen, cleanOpen, ROOM_TABS, PANE_KINDS, paneKinds,
+import { UI_KEY, OPEN_KEY, cleanUi, uiFromQuery, panelKind, groupMarked, sectionOrder, isOpen, cleanOpen, ROOM_TABS, PANE_KINDS, paneKinds, paneCountChoices,
   setPaneKind, setPaneCount, paneCaption, windowSvg, windowKind, applyWindowKind, summary, sayLine, levelSvg, headIcon, crumbs, V2_KINDS } from './uiv2.js';
 import { stairSteps, stairFloors } from './stairs.js';
 import { windowPanes } from './windowpanes.js';
@@ -228,8 +228,7 @@ export function initUiV2(ctx) {
       bd.append(menu);
     } else bd.append(el('p', 'v2Hint', t('v2.pane.hint')));
     if (it.style !== 'fixed') {
-      const n = windowPanes(it), counts = [1, 2, 3, 4];
-      if (n > 4) counts.push(n);
+      const n = windowPanes(it), counts = paneCountChoices(n);           // 1–4, then one more each time up to 8 (as „Klassisch“)
       const segN = el('div', 'v2Seg'); segN.id = 'v2PaneCount';
       counts.forEach((c) => { const b = btn(c === n ? 'on' : '', String(c), () => edit(() => setPaneCount(it, c))); b.dataset.n = c; segN.append(b); });
       const segD = el('div', 'v2Seg'); segD.id = 'v2OpenDir';

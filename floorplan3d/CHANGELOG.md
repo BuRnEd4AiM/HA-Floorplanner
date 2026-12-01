@@ -2,12 +2,22 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [5.39.2] - 2026-11-30
+## [5.41.1] - 2026-12-01
 ### Fixed
 - **▲ Two plateaus on top of each other: a house on its plateau on a raised plot** (#833, the owner: two plots side by side, the second 40 cm higher and a lawn as well; on it the second house on a plateau of its own, the garages beside it only on the raised lawn: „der nimmt nicht das Plateau mit hoch und er geht auch in Räume rein“):
   - **The smaller plateau always lies on the bigger one**, whichever was drawn first. Before, the last drawn lay on top: the raised lawn drawn after the plateau of the house covered it, the house went up only 40 cm and the slabs of its plateau lay in the middle of its rooms. In the 2D plan the smaller plateau is drawn over the bigger one too, so it can be tapped. „Höhe über dem Rasen“ still counts from the lowest lawn (the house 30 cm over the raised lawn: 0.70 m).
   - **Lawn, paths and plateaus no longer show through the floors of the rooms**: the areas of the plot lay under the rooms as well, and seen from the side they won over the floor (the garage on the raised lawn was green inside, a room on a plateau showed its slabs). Now they have a hole under the rooms of the ground floor, as over a light well.
   - **„＋ Außentreppe an die Haustür“ starts on the raised lawn**: on a plateau standing on a lower one the steps began down on the lowest lawn and their lower steps were buried; now they stand on the lower plateau and are only as high as the step between the two (here 30 cm, 2 steps). Outdoor steps that lead from a lower plateau up to a higher one stand on the lower one; everywhere else as before.
+## [5.41.0] - 2026-12-01
+### Added
+- **🎬 The window and door videos of the guide also with „✨ Neu“** (step 2 of the plan in docs/ideen-5.39; the owner: „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“): „Ein Fenster einstellen“, „Fenster mit zwei Kontakten“, „Fenster mit fester Scheibe“, „Fenster über der Tür“, „Rollladen an der Schiebetür“, „Lichtschacht“ and „Eingang: Außentreppe und Vordach“ are filmed twice now, with „Klassisch“ and with „✨ Neu“ (there the panes in the picture of the window, the sections opened as one would). The guide shows each viewer the one of their panel (5.39.0); the sign „Klassisch · ✨ Neu kommt noch“ goes away for these. The recorder films a clip marked `both=True` twice (`tools/guide/recorder.py`, `--ui` to try one).
+
+### Fixed
+- **✨ Neu: a window had at most 4 panes** (found comparing both panels for the videos): „Klassisch“ allows up to 8 („Anzahl Flügel“). Under „Flügel & Öffnen“ the count now offers one more from 4 on, up to 8. Every other field of the doors and windows is there in „✨ Neu“ too (compared one by one for 11 doors and windows of the demo; the list in docs/ideen-5.39).
+
+## [5.40.0] - 2026-11-30
+### Added
+- **🧱 A loft: a ceiling over only part of the attic storey** (#786, Mario: „es gibt noch eine Betondecke über dem Dachgeschoß, aber nur auf der einen Seite, wo nicht das Treppenhaus sitzt … sodass der hintere Teil offen bleibt“; the owner's choice from the example pictures in docs/ideen-5.40): a room drawn on the roof floor (Dachstuhl, the loft) was already the ceiling over the storey below where it is drawn, but with the roof on a knee wall that ceiling lay higher than the slopes and stuck out of the roof like a board. Now the ceiling and the room's floor are cut where they meet the slopes, as the walls under the roof are (#260), in every design (also the hologram); what is not drawn stays open up to the roof, a hatch is a „Bodenöffnung“. The room's panel says so („🧱 Ein Raum auf der Dach-Etage ist auch die Decke über dem Geschoss darunter …“), in „✨ Neu“ in the first tab, found by „🔍 Einstellung suchen“. A video in the guide: „Speicher: eine Decke nur über einem Teil des Dachgeschosses“.
 
 ## [5.39.1] - 2026-11-30
 ### Fixed

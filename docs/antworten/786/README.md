@@ -41,3 +41,16 @@ Marios Frage: er hat ein Vordach als weiteres Dach gebaut (Etage „Dachstuhl“
 
     NODE_PATH=$(npm root -g) node docs/antworten/786/3/make_pictures.js <Ordner>
     python3 docs/antworten/786/3/to_jpg.py <Ordner>
+
+## Vierte Antwort (2026-11-30, Version 5.40.0): `4/`
+
+Seine Antwort mit Bildern: das Vordach gelöscht und neu gesetzt, „Hausdach reicht darüber“ eingebaut; neu sein Bild 3: über dem
+Dachgeschoss eine Betondecke (Speicher) nur auf der Seite ohne Treppenhaus, neben dem Treppenhaus je etwa 1 m, hinten offen. Ein Raum auf
+der Etage „Dachstuhl“ gab diese Decke schon, ragte aber mit Kniestock durchs Dach; gebaut in 5.40.0 (abgeschnitten an den Schrägen),
+Beispielbilder vorher in `docs/ideen-5.40`. Seine Bilder waren aus der Sitzung nicht zu laden: nach seiner Beschreibung nachgebaut.
+
+- `1-speicher-zeichnen.jpg`: Etage „Dachstuhl“, Werkzeug „Raum“ (1), der Raum „Speicher“ nur dort, wo die Decke ist, die Zeile im Panel (2)
+- `2-dach-bleibt-zu.jpg`: „Ganzes Haus“ von vorne: nichts ragt aus dem Dach
+- `3-von-oben.jpg`: von oben, das Dach fürs Bild ausgeblendet: vorne die Decke, neben dem Treppenhaus je 1 m, hinten offen
+
+    node docs/antworten/786/4/make_pictures.js <Ordner>     (PNG; die JPG danach mit Pillow, 1400 breit, Qualität 80)
