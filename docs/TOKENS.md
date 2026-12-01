@@ -10,7 +10,7 @@ Stand: 2026-12-01 · 164 Sitzungen
 |---|---:|---|
 | Geschrieben | 29,9 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
 | Neu gelesen | 105,9 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
-| Wieder gelesen | 11,25 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
+| Wieder gelesen | 11,26 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
 
 Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal mit welchem Zugang). Was nach dem letzten Commit einer Sitzung noch verbraucht wird, fehlt; die Zahl ist also eher zu klein.
 
@@ -18,7 +18,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Monat | Sitzungen | Tokens | davon geschrieben |
 |---|---:|---:|---:|
-| 2026-11 | 78 | 5,26 Mrd. | 12,1 Mio. |
+| 2026-11 | 78 | 5,26 Mrd. | 12,2 Mio. |
 | 2026-10 | 73 | 4,13 Mrd. | 11,7 Mio. |
 | geschätzt | 13 | 2,00 Mrd. | 6,0 Mio. |
 
@@ -26,7 +26,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Beginn | Sitzung | Worum es ging | Tokens | davon geschrieben | Quelle |
 |---|---|---|---:|---:|---|
-| 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmwdB2unCkWP6JEE51b) | claude/blissful-heisenberg-kl9hg8 | 279,4 Mio. | 425 Tsd. | gezählt |
+| 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmwdB2unCkWP6JEE51b) | claude/blissful-heisenberg-kl9hg8 | 284,1 Mio. | 433 Tsd. | gezählt |
 | 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmw2SEmPt3gpae63pJo) | claude/funny-euler-tmqi7h | 51,3 Mio. | 133 Tsd. | gezählt |
 | 2026-11-30 | [018pwcmz…](https://claude.ai/code/session_018pwcmzrQMk2EAPMgxjBgoj) | claude/dazzling-tesla-lj1b1h | 22,8 Mio. | 66 Tsd. | gezählt |
 | 2026-11-29 | [012p9z3P…](https://claude.ai/code/session_012p9z3PJmrTXUMdx7C2PLNv) | claude/great-babbage-x4vgxm | 27,7 Mio. | 85 Tsd. | gezählt |
