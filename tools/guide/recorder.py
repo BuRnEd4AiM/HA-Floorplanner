@@ -286,28 +286,36 @@ class Rec:
             loc = loc.filter(has_text=re.compile(text))
         return loc.nth(nth)
 
-    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
-        """the point in a thing of the page (CSS px), scrolled into view"""
-        loc = self.loc(sel, nth, text)
-        for i in range(4):              # a card that draws itself anew right then: try again
+    # a thing scrolled into view and its box, read by the page itself. Playwright's own scroll waits until two frames show the thing at
+    # the same place: in a heavy 3D scene (software rendering, a frame every few seconds) that ran out of time and the clip failed
+    # (door-shutter in English, 2026-11-30: „waiting for element to be stable“, although it did not move at all)
+    BOX_JS = """(e) => { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      const r = e.getBoundingClientRect(); return r.width || r.height ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; }"""
+
+    def _box(self, loc, sel, wait=10.0):
+        """the box of loc in view (CSS px); a thing that is not there yet or not shown (a menu still opening) is waited for up to wait s"""
+        end, bb = time.time() + wait, None
+        while True:
             try:
-                loc.scroll_into_view_if_needed(timeout=10000)
-                bb = loc.bounding_box(timeout=10000)
-                if bb or i == 3:
-                    break
-                self.pg.wait_for_timeout(300)
+                bb = loc.evaluate(self.BOX_JS, timeout=10000)
             except Exception:
-                if i == 3:
+                if time.time() > end:
                     raise
-                self.pg.wait_for_timeout(300)
+                bb = None
+            if bb or time.time() > end:
+                break
+            self.pg.wait_for_timeout(250)
         if not bb:
             raise RuntimeError(f"{sel} is not on the screen")
+        return bb
+
+    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
+        """the point in a thing of the page (CSS px), scrolled into view"""
+        bb = self._box(self.loc(sel, nth, text), sel)
         return bb["x"] + bb["width"] * dx, bb["y"] + bb["height"] * dy
 
     def box(self, sel, nth=0, text=None):
-        loc = self.loc(sel, nth, text)
-        loc.scroll_into_view_if_needed(timeout=10000)
-        return loc.bounding_box(timeout=10000)
+        return self._box(self.loc(sel, nth, text), sel)
 
     def ball(self, dev):
         """the screen point of a device's ball in the 3D view (live mode)"""
