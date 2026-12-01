@@ -288,8 +288,14 @@ class Rec:
 
     # a thing scrolled into view and its box, read by the page itself. Playwright's own scroll waits until two frames show the thing at
     # the same place: in a heavy 3D scene (software rendering, a frame every few seconds) that ran out of time and the clip failed
-    # (door-shutter in English, 2026-11-30: „waiting for element to be stable“, although it did not move at all)
-    BOX_JS = """(e) => { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    # (door-shutter in English, 2026-11-30, „waiting for element to be stable“, although it did not move), and trying it first put
+    # seconds of standing still into the videos. Scrolled only when not all of it is in view (then centred, as Chrome does). Whether it
+    # holds still is checked by move() at the end of the glide
+    BOX_JS = """(e) => { const r0 = e.getBoundingClientRect(); let vis = r0.top >= 0 && r0.left >= 0 && r0.bottom <= innerHeight && r0.right <= innerWidth;
+      for (let p = e.parentElement; vis && p; p = p.parentElement) { const s = getComputedStyle(p);
+        if (/(auto|scroll|hidden)/.test(s.overflowX + s.overflowY)) { const q = p.getBoundingClientRect();
+          if (r0.top < q.top || r0.left < q.left || r0.bottom > q.bottom || r0.right > q.right) vis = false; } }
+      if (!vis) e.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
       const r = e.getBoundingClientRect(); return r.width || r.height ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; }"""
 
     def _box(self, loc, sel, wait=30.0):
@@ -311,9 +317,9 @@ class Rec:
             raise RuntimeError(f"{sel} is not on the screen")
         return bb
 
-    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
+    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None, wait=30.0):
         """the point in a thing of the page (CSS px), scrolled into view"""
-        bb = self._box(self.loc(sel, nth, text), sel)
+        bb = self._box(self.loc(sel, nth, text), sel, wait)
         return bb["x"] + bb["width"] * dx, bb["y"] + bb["height"] * dy
 
     def box(self, sel, nth=0, text=None):
@@ -329,9 +335,33 @@ class Rec:
     # ---------- the hand ----------
 
     def move(self, x, y=None, ms=None, button=None, text=None, nth=0):
-        """glide the pointer to (x, y) or to a thing of the page: the page gets every step (hover, dragging), the video a smooth curve"""
-        if y is None:
-            x, y = self.at(x, text=text, nth=nth)
+        """glide the pointer to (x, y) or to a thing of the page: the page gets every step (hover, dragging), the video a smooth curve.
+        A thing is measured again half way (while the pointer glides on: in a heavy 3D scene a measurement takes a second, waiting for
+        it before every click made the videos longer); when it has moved (a panel or dialog still opening: a click measured too early
+        missed, 2026-12-01: roof-editor, flow, tabs, house-looks in German) the glide ends at its new place and the pointer follows it
+        until it holds still"""
+        if y is not None:
+            self._glide(x, y, ms, button)
+            return
+
+        def again():
+            try:                                        # gone under the pointer (a menu that closes on hover): stay where it was
+                return self.at(sel, text=text, nth=nth, wait=2.0)
+            except Exception:
+                return None
+
+        sel = x
+        x, y = self.at(sel, text=text, nth=nth)
+        if self._glide(x, y, ms, button, again):
+            return
+        for _ in range(4):
+            p = again()
+            if not p or (abs(p[0] - self.pos[0]) < 2 and abs(p[1] - self.pos[1]) < 2):
+                break
+            self._glide(p[0], p[1], None, button)
+
+    def _glide(self, x, y, ms=None, button=None, again=None):
+        """the glide itself; again() (half way) gives the target's place once more: True when it was still there"""
         x0, y0 = self.pos
         dist = math.hypot(x - x0, y - y0)
         if ms is None:
@@ -340,8 +370,15 @@ class Rec:
         t_start = time.time()
         span = ms / 1000 * self.slow
         # by the clock, not by a number of steps: one step of the mouse can take 100 ms while a software 3D view draws
+        still = False
         while True:
             u = min(1.0, (time.time() - t_start) / span)
+            if again and u >= 0.5:
+                p, again = again(), None
+                still = bool(p) and abs(p[0] - x) < 2 and abs(p[1] - y) < 2
+                if p and not still:
+                    x, y = p
+                u = min(1.0, (time.time() - t_start) / span)
             px, py = curve(x0, y0, x, y, u)
             if not self.phone or button:
                 self.pg.mouse.move(px, py)
@@ -350,12 +387,12 @@ class Rec:
             self.pg.wait_for_timeout(max(1, min(33 * self.slow, (span - (time.time() - t_start)) * 1000)))
         self.moves.append({"t0": t_a, "t1": self.now(), "x0": x0, "y0": y0, "x1": x, "y1": y})
         self.pos = (x, y)
+        return still
 
     def click(self, x, y=None, ms=None, hold=110, button="left", double=False, text=None, nth=0):
         """move there and click (a ring shows the click); x can be a selector (text: only the one with this text) or a locator"""
-        if y is None:
-            x, y = self.at(x, text=text, nth=nth)
-        self.move(x, y, ms)
+        self.move(x, y, ms, text=text, nth=nth)
+        x, y = self.pos
         self.wait(120)
         for k in range(2 if double else 1):
             t = self.now()
