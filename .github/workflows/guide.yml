@@ -34,14 +34,16 @@ concurrency:
 
 jobs:
   record:
-    name: record ${{ matrix.lang }} ${{ matrix.shard }}/4
+    name: record ${{ matrix.lang }} ${{ matrix.shard }}/6
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
         lang: [de, en]
-        shard: [1, 2, 3, 4]
+        # 6 parts per language (2026-12-01, the owner chose it): with 4 a part took up to 67 minutes, one went over the 75 minutes and
+        # was cut off (its videos stayed the old ones, also the German one of balcony-roof); with 6 about 40 minutes each
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v7
@@ -66,12 +68,12 @@ jobs:
           sudo apt-get install -y -q fonts-inter || echo "::warning::no Inter font: the videos use the system font"
           python -c "from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()" || timeout 600 playwright install-deps chromium
           ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264
-      - name: Record (${{ matrix.lang }}, part ${{ matrix.shard }} of 4)
+      - name: Record (${{ matrix.lang }}, part ${{ matrix.shard }} of 6)
         env:
           CLIPS: ${{ github.event.inputs.clips }}
         run: |
           set -o pipefail
-          python -u tools/make_guide.py --lang ${{ matrix.lang }} --shard ${{ matrix.shard }}/4 --out guide-out --keep-going $CLIPS 2>&1 | tee record.log || true
+          python -u tools/make_guide.py --lang ${{ matrix.lang }} --shard ${{ matrix.shard }}/6 --out guide-out --keep-going $CLIPS 2>&1 | tee record.log || true
           grep -q "^FAILED" record.log && { echo "::warning::$(grep '^FAILED' record.log) (they keep their last video)"; grep "^FAILED" record.log >> "$GITHUB_STEP_SUMMARY"; } || true
           ls guide-out/${{ matrix.lang }} 2>/dev/null | wc -l
       - uses: actions/upload-artifact@v7

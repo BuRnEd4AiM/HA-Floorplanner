@@ -5,7 +5,7 @@ Record (needs the demo: cd demo && npm ci && node build.mjs; pip install playwri
   python3 tools/make_guide.py --list                      the clips (id, group, title)
   python3 tools/make_guide.py lights rooms                record these clips (German) into /tmp/guide-videos
   python3 tools/make_guide.py --lang de,en --out DIR      record every clip in both languages into DIR/<lang>/
-  python3 tools/make_guide.py --shard 2/4 ...             only every 4th clip, starting with the 2nd (CI runs 4 at once)
+  python3 tools/make_guide.py --shard 2/6 ...             only every 6th clip, starting with the 2nd (CI runs 6 at once per language)
   python3 tools/make_guide.py --slow 1 lights             a quick try (choppier video: the page is filmed in real time)
 Build the page (GitHub Pages, workflow "Video guide" and "Demo"):
   python3 tools/make_guide.py --site _site/guide --videos DIR
