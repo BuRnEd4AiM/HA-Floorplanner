@@ -12,7 +12,7 @@
 import { blockWords, laneWords, laneLayout, newBlock, newId, flowReady, blockReady, groupOf, TRIGGERS, duration, hhmm, autoId, syncWords, haEditUrl, LIGHT_LEVELS, seasonAnchor, seasonOffset } from './rules.js';
 import { splitLane, dayName, dayIcon, which } from './specialdays.js';
 import { sunNow as skySun } from './sky.js';
-import { keepScroll as keepScrollOf } from './scrollkeep.js';
+import { keepScroll as keepScrollOf, showInList } from './scrollkeep.js';
 
 const PALETTE = [
   ['when', [['state', { to: 'open' }, '🪟', 'fe.p.open'], ['state', { to: 'on' }, '🏃', 'fe.p.on'], ['time', null, '🕐', 'fe.p.time'], ['sun', null, '🌇', 'fe.p.sun'], ['light', null, '🌗', 'fe.p.light'],
@@ -118,7 +118,7 @@ export function initFlowEdit(ctx) {
       list.replaceChildren(...rows.map((e) => {
         const r = make('label', `fePickRow${chosen.includes(e.entity_id) ? ' on' : ''}`); r.dataset.entity = e.entity_id;
         const cb = make('input'); cb.type = single ? 'radio' : 'checkbox'; cb.checked = chosen.includes(e.entity_id); cb.name = 'fePick';
-        cb.addEventListener('change', () => pick(single ? [e.entity_id] : cb.checked ? [...chosen, e.entity_id] : chosen.filter((x) => x !== e.entity_id)));
+        cb.addEventListener('change', () => { picked = e.entity_id; pick(single ? [e.entity_id] : cb.checked ? [...chosen, e.entity_id] : chosen.filter((x) => x !== e.entity_id)); });
         r.append(cb, make('span', '', e.name || e.entity_id), make('small', '', e.entity_id));
         return r;
       }));
@@ -435,12 +435,16 @@ export function initFlowEdit(ctx) {
   }
   /** draw() makes everything anew (after every change and every 20 s): the blocks on the left, the lanes and the settings on the right
    *  stay where they were scrolled to (scrollkeep.js, #842). The settings and a device list only while the same block is chosen:
-   *  another block starts at the top of its settings */
-  let scrollSel = '';
+   *  another block starts at the top of its settings. A device just ticked moves to the top of its list (the chosen ones first): the
+   *  list then shows it (the video „flow“ ticked „Rollladen Wohnzimmer“ far down and it was gone from view) */
+  let scrollSel = '', picked = null;                  // picked: the device just ticked or unticked, kept in view in its list
   function keepScroll() {
     const same = JSON.stringify(sel) === scrollSel;
     const back = keepScrollOf(dlg, ['.fePal', '.feCanvas', '.feBody', ...(same ? ['.feProps', '.fePickList'] : [])]);
-    return () => { back(); scrollSel = JSON.stringify(sel); };
+    return () => {
+      back(); scrollSel = JSON.stringify(sel);
+      if (picked) { const row = dlg.querySelector(`.fePickRow[data-entity="${CSS.escape(picked)}"]`); showInList(row?.closest('.fePickList'), row); picked = null; }
+    };
   }
   const sig = () => JSON.stringify([draft?.id ? (draft.lanes || []).map((l) => ctx.rules.lane(`${draft.id}/${l.id}`)) : null, Math.floor(Date.now() / 20000)]);
 

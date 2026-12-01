@@ -14,3 +14,12 @@ export function keepScroll(root, selectors) {
     if (p && (p[0] || p[1])) { e.scrollTop = p[0]; e.scrollLeft = p[1]; }
   }));
 }
+
+/** el in view inside its scrolling list, moving only that list (not the window around it): a device just ticked moves to the top of
+ *  the routine editor's list (the chosen ones first), with the place kept it would be gone from view */
+export function showInList(list, el) {
+  if (!list || !el) return;
+  const l = list.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top < l.top) list.scrollTop -= l.top - r.top;
+  else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom;
+}

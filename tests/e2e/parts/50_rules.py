@@ -175,6 +175,19 @@ pal2_rl = pgR.evaluate("document.querySelector('.feDlg .fePal').scrollTop")
 check("editor: after adding a block the list of blocks stays where it was scrolled to (#842)", pal_rl > 20 and abs(pal2_rl - pal_rl) < 2, (pal_rl, pal2_rl))
 pgR.set_viewport_size({"width": 1400, "height": 900}); pgR.wait_for_timeout(300)
 check("editor: an action without a device cannot be saved yet", pgR.locator(".feDlg .feBlk.bad").count() == 1 and pgR.is_disabled(".feDlg [data-act=feSave]"))
+# a device ticked far down moves to the top of the list (the chosen ones first): the list then shows it instead of keeping its place (#842)
+pgR.add_style_tag(content=".feDlg .fePickList { max-height: 44px !important; }")   # the test house has few devices: a short list scrolls
+last_rl = pgR.evaluate("""(() => { const l = document.querySelector('.feDlg .fePickList'); l.scrollTop = l.scrollHeight;
+  const rows = l.querySelectorAll('.fePickRow'), r = rows[rows.length - 1], top = l.scrollTop;   // (read first: the click draws a new list)
+  r.querySelector('input').click(); return [r.dataset.entity, top, rows.length]; })()""")
+pgR.wait_for_timeout(200)
+SEEN_RL = """(e) => { const r = document.querySelector(`.feDlg .fePickRow[data-entity="${e}"]`), l = r.closest('.fePickList');
+  const a = r.getBoundingClientRect(), b = l.getBoundingClientRect(); return [r.classList.contains('on'), a.top >= b.top - 1 && a.bottom <= b.bottom + 1]; }"""
+seen_rl = pgR.evaluate(SEEN_RL, last_rl[0])
+check("editor: a device ticked far down in the list stays in view at the top of it (#842)", last_rl[1] > 20 and seen_rl == [True, True], (last_rl, seen_rl))
+pgR.evaluate("(e) => document.querySelector(`.feDlg .fePickRow[data-entity=\"${e}\"] input`).click()", last_rl[0]); pgR.wait_for_timeout(200)   # off again
+check("editor: unticked, it goes back to its place in the list and stays in view", pgR.evaluate(SEEN_RL, last_rl[0]) == [False, True])
+pgR.evaluate("document.querySelectorAll('style').forEach((x) => { if (x.textContent.includes('max-height: 44px')) x.remove(); })")
 pgR.click(".feDlg .fePickRow[data-entity='light.wohnzimmer'] input"); pgR.wait_for_timeout(200)
 words_rl = pgR.inner_text(".feDlg .feWords")
 check("editor: the lines join the blocks and the routine stands there in words", pgR.locator(".feDlg .feWires path").count() == 1 and "Wohnzimmer Licht" in words_rl, words_rl)

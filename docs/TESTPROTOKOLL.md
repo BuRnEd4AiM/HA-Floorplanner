@@ -560,8 +560,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
 | 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
 | 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
-| 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 3 | 0 | 250.2 bis 250.4 |
-| **Zusammen** | **1478** | **2** | **181** | **92** | |
+| 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 4 | 0 | 250.2 bis 250.5 |
+| **Zusammen** | **1478** | **2** | **182** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3692,3 +3692,4 @@ Gefunden, als das englische Video „flow“ der Anleitung den falschen Baustein
 | 250.2 | Demo: ▶ Abläufe → „＋ Neuer Ablauf“ → links nach unten scrollen → „🪟 Rollladen“ antippen | Die Liste links bleibt unten stehen, springt nicht nach oben | ❓ |
 | 250.3 | Dort rechts in der Geräteliste nach unten scrollen und etwa eine halbe Minute warten | Die Liste bleibt stehen | ❓ |
 | 250.4 | Demo: ▶ Abläufe → bei „Szenen“ „＋ Neue Szene“ → in der Geräteliste rechts weit nach unten scrollen und ein Gerät antippen | Die Liste bleibt da, wo das Gerät war | ❓ |
+| 250.5 | Wie 250.2, dann rechts in der Geräteliste einen Rollladen weit unten anhaken | Er rückt oben in die Liste (die gewählten zuerst), und die Liste zeigt ihn mit Haken | ❓ |

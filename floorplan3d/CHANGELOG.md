@@ -4,7 +4,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [5.41.2] - 2026-12-01
 ### Fixed
-- **The lists of the routine editor and the scene editor jumped back to the top** (#842, found when the English video „flow“ of the guide clicked the wrong block): both editors draw their whole content anew after every change, the routine editor also every 20 seconds. Every list started at the top again: the blocks on the left (scrolled down to „Rollladen“ under „Dann …“), the settings and the device list on the right, a light ticked far down in a scene. Now each list stays where it was scrolled to (`scrollkeep.js`); the settings on the right only while the same block is chosen, another block starts at the top of its settings, another routine or scene at the top.
+- **The lists of the routine editor and the scene editor jumped back to the top** (#842, found when the English video „flow“ of the guide clicked the wrong block): both editors draw their whole content anew after every change, the routine editor also every 20 seconds. Every list started at the top again: the blocks on the left (scrolled down to „Rollladen“ under „Dann …“), the settings and the device list on the right, a light ticked far down in a scene. Now each list stays where it was scrolled to (`scrollkeep.js`); the settings on the right only while the same block is chosen, another block starts at the top of its settings, another routine or scene at the top. A device ticked far down moves to the top of the routine editor's list (the chosen ones first): the list then shows it; in a scene a device taken leaves the list and the ones below move up one; the scene's list of another kind starts at the top.
 
 ## [5.41.0] - 2026-12-01
 ### Added
