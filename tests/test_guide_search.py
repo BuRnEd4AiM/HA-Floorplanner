@@ -70,7 +70,7 @@ QUERIES = [
     ("Gitterrost vor dem Kellerfenster", "de", "light-well"), ("window well", "en", "light-well"), ("light well basement", "en", "light-well"),
     ("Vordach über der Haustür", "de", "entrance"), ("Geländer nur links", "de", "entrance"), ("Treppe vor der Haustür", "de", "entrance"),
     ("door canopy", "en", "entrance"), ("fewer steps outdoor", "en", "entrance"), ("Balkon überdacht", "de", "balcony-roof"),
-    ("Dach über dem Balkon", "de", "balcony-roof"), ("covered balcony", "en", "balcony-roof"),
+    ("Dach über dem Balkon", "de", "balcony-roof"), ("covered balcony", "en", "balcony-roof"), ("First nicht in der Mitte", "de", "balcony-roof"),
     ("Keller hinzufügen", "de", "floors-add"), ("neues Stockwerk", "de", "floors-add"),
     ("Parkett", "de", "finishes"), ("Wandfarbe", "de", "finishes"), ("Satteldach", "de", "roof"), ("Dachgaube", "de", "roof dormer-pitch"),
     ("Winkelhaus Dach", "de", "roof-wing"), ("Carport", "de", "roof-gable"), ("Vordach löschen", "de", "roof-gable"), ("Wandlänge messen", "de", "measure"),

@@ -2589,11 +2589,11 @@ def _(r):
 @clip("balcony-roof", "edit",
       {"de": "Balkon unter dem Hausdach", "en": "A balcony under the house's roof"},
       {"de": "Ein Balkon liegt sonst offen, das Dach spart ihn aus. Mit „Hausdach reicht darüber“ reicht das Dach des Hauses über ihn, wie bei einem "
-             "Balkon unter der Traufe.",
+             "Balkon unter der Traufe. Der First bleibt über der Mitte des Hauses, nur die Dachseite über dem Balkon reicht weiter hinaus.",
        "en": "A balcony is open otherwise, the roof leaves it out. With “House roof reaches over it” the roof of the house reaches over it, like a "
-             "balcony under the eaves."},
-      "Balkon Dach überdacht Traufe Dachüberstand Hausdach Loggia unter dem Dach Regen Reihenhaus hinten balcony roof covered eaves overhang "
-      "house roof loggia under the roof rain covered balcony terraced house back",
+             "balcony under the eaves. The ridge stays over the middle of the house, only the side of the roof over the balcony reaches further out."},
+      "Balkon Dach überdacht Traufe Dachüberstand Hausdach Loggia unter dem Dach Regen Reihenhaus hinten First Mitte balcony roof covered eaves "
+      "overhang house roof loggia under the roof rain covered balcony terraced house back ridge middle",
       query="mode=edit", prep=terraced_house(balcony=True))
 def _(r):
     r.say("Hinten im Obergeschoss ein Balkon über die ganze Breite: das Dach endet an der Wand.",
@@ -2608,7 +2608,7 @@ def _(r):
     r.loc("#roomRoofOver").scroll_into_view_if_needed()
     r.click("#roomRoofOver")
     r.wait(1400)
-    r.say("Jetzt reicht das Dach über den Balkon, wie eine Traufe.", "Now the roof reaches over the balcony, like eaves.")
+    r.say("Jetzt reicht das Dach über den Balkon. Der First bleibt über der Mitte des Hauses.", "Now the roof reaches over the balcony. The ridge stays over the middle of the house.")
     r.js("window.__fp.select(null, null)")
     r.js("window.__fp.setHouseMode(true)")
     r.wait(1000)

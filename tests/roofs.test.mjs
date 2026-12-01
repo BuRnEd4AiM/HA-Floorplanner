@@ -25,14 +25,25 @@ test('roof box: a roof terrace (and what lies below it) has no roof', () => {
     floor('roof')];
   assert.deepEqual(R.roofBoxOf(floors, 2), { x0: 0, x1: 8, z0: 0, z1: 6 });
 });
-test('roof box: a balcony under the eaves (roofOver, #786) counts like a room, the roof reaches over it', () => {
+test('roof box: a balcony under the eaves (roofOver, #786) widens a gable roof only along its ridge, its eave goes out over it', () => {
   const floors = [
     floor('floor', [{ points: sq(0, 0, 6, 11) }]),
     floor('floor', [{ points: sq(0, 0, 6, 11) }, { points: sq(0, 11, 6, 12.4), terrace: true, roofOver: true }]),
-    floor('roof')];
+    { ...floor('roof'), roof: { type: 'gable', pitch: 40, overhang: 0.4, ridge: 'x' } }];
+  const bb = R.roofBoxOf(floors, 2);
+  assert.deepEqual(bb, { x0: 0, x1: 6, z0: 0, z1: 11 }, 'the ridge stays over the middle of the house (Mario, 2026-12-01)');
+  assert.deepEqual(R.mainRoofSpec(floors, 2, bb).steps, [{ side: 1, at: 0, out: 1.4 }], 'the eave at the back reaches over the balcony');
+  floors[2].roof.ridge = 'z';                                                                        // the balcony at a gable end: the ridge gets longer
   assert.deepEqual(R.roofBoxOf(floors, 2), { x0: 0, x1: 6, z0: 0, z1: 12.4 });
-  delete floors[1].rooms[1].roofOver;
+  assert.equal(R.mainRoofSpec(floors, 2, R.roofBoxOf(floors, 2)).steps, undefined);
+  floors[2].roof = { type: 'hip', ridge: 'x' };                                                     // a hip roof: into its box as before
+  assert.deepEqual(R.roofBoxOf(floors, 2), { x0: 0, x1: 6, z0: 0, z1: 12.4 });
+  floors[2].roof = { type: 'gable', ridge: 'x', box: { x0: -1, x1: 7, z0: -1, z1: 12 } };           // a size set by hand: as it is
+  assert.equal(R.mainRoofSpec(floors, 2, R.roofBoxOf(floors, 2)), floors[2].roof);
+  floors[2].roof = { type: 'gable', ridge: 'x' };
+  delete floors[1].rooms[1].roofOver;                                                                 // an open balcony: no roof over it
   assert.deepEqual(R.roofBoxOf(floors, 2), { x0: 0, x1: 6, z0: 0, z1: 11 });
+  assert.equal(R.mainRoofSpec(floors, 2, R.roofBoxOf(floors, 2)), floors[2].roof);
 });
 test('roof box: a size set by hand wins when it is valid', () => {
   const floors = [floor('floor', [{ points: sq(0, 0, 8, 6) }]), { ...floor('roof'), roof: { box: { x0: 1, x1: 5, z0: 2, z1: 4 } } }];

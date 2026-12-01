@@ -3,7 +3,8 @@ immer irgendwie angehoben, obwohl da kein Plateau drunter ist“. The floors sta
 of the basement; that ceiling went up with the plateau in one piece, also under the garage, whose floor lay down below it. Now its piece
 stays down (levels.js slabPieces), the rest of the house keeps its ceiling up on the plateau. And the owner's guess („dass die Wand mit einer
 Wand Kontakt hat, die auf einem Plateau ist“): one long wall along house and garage went up with the house; the tick splits it at the corner
-of the garage, its piece stays down (levels.js splitAtCorners, lifter.wall).
+of the garage, its piece stays down (levels.js splitAtCorners, lifter.wall). 5.41.4 (#849, Mario: „zwischen KG und EG eine Lücke“): a plinth
+in the facade's colour fills the plateau's height under the ground floor, stacked and without ceilings.
 """
 saved_gs = api_admin("api/layout")              # put back at the end
 st_gs = api("api/settings")
@@ -80,6 +81,21 @@ if piece:
 pgG.uncheck("#roomOnGround"); pgG.wait_for_timeout(1200)
 check("garage slab: the tick off: the garage's ceiling goes up again", abs(slab_top(13, 2.5) - floor_gs("gsGa")) < 0.03 and abs(floor_gs("gsGa") - floor_gs("gsWo")) < 0.03,
       (slab_top(13, 2.5), floor_gs("gsGa")))
+# Mario (#849, „zwischen KG und EG eine Lücke“): under the ground floor on the plateau a plinth in the facade's colour fills the plateau's
+# height; stacked under the ceiling (which is as thick as between the other floors again), without ceilings right under the floor
+plinth_gs = lambda: pgG.evaluate("""(() => { let lo = null, hi = null, n = 0, slabs = 0; window.__fp.scene.traverse((o) => {
+  if (o.isMesh && o.userData && o.userData.slab) slabs++;
+  if (!o.isMesh || !o.userData || !o.userData.plinth) return;
+  n++; o.updateWorldMatrix(true, false); o.geometry.computeBoundingBox();
+  const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+  lo = lo === null ? b.min.y : Math.min(lo, b.min.y); hi = hi === null ? b.max.y : Math.max(hi, b.max.y); }); return { n, lo, hi, slabs }; })()""")
+pk = plinth_gs()
+check("garage slab (#849): stacked, a plinth 60 cm high under the ceiling of the ground floor, the ceiling no longer 60 cm thicker",
+      pk["n"] >= 1 and abs(pk["hi"] - pk["lo"] - 0.6) < 0.02 and floor_gs("gsWo") - pk["hi"] > 0.1 and abs(slab_top(5, 3) - floor_gs("gsWo")) < 0.03, (pk, floor_gs("gsWo")))
+pgG.evaluate("() => { window.__fp.settings().houseFloors = 'normal'; window.__fp.rebuild(); }"); pgG.wait_for_timeout(900)
+pk = plinth_gs()
+check("garage slab (#849): without ceilings (the floors as built) the plinth reaches right up to the floor of the ground floor, 60 cm high",
+      pk["n"] >= 1 and pk["slabs"] == 0 and abs(pk["hi"] - floor_gs("gsWo")) < 0.03 and abs(pk["hi"] - pk["lo"] - 0.6) < 0.02, (pk, floor_gs("gsWo")))
 check("garage slab: no errors on the page", not own_gs, own_gs[:5])
 pgG.close()
 put_layout_gs(saved_gs)
