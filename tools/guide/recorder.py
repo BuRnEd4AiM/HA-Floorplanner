@@ -286,11 +286,12 @@ class Rec:
             loc = loc.filter(has_text=re.compile(text))
         return loc.nth(nth)
 
-    # a thing scrolled into view and its box. First Playwright's own scroll, which waits until two frames show the thing at the same place
-    # (a panel still opening, a dialog sliding in: a click measured too early misses, 2026-12-01: roof-editor, flow, tabs, house-looks in
-    # German failed without it). In a heavy 3D scene (software rendering, a frame every few seconds) that check never ends although the
-    # thing does not move (door-shutter in English, 2026-11-30): then the page scrolls it into view itself (centred, as Chrome does) and
-    # gives its box twice 0.3 s apart until it stays put
+    # a thing scrolled into view and its box, read by the page itself, and only once it holds still. Playwright's own scroll waits until
+    # two frames show the thing at the same place: in a heavy 3D scene (software rendering, a frame every few seconds) that ran out of
+    # time and the clip failed (door-shutter in English, 2026-11-30, „waiting for element to be stable“, although it did not move), and
+    # trying it first and the page after it put seconds of standing still into the videos. Measured once without holding still, a click
+    # went into a panel or dialog still opening and missed (2026-12-01: roof-editor, flow, tabs, house-looks in German). So: scrolled
+    # only when not all of it is in view (then centred, as Chrome does), measured twice 0.25 s apart until it stays put
     BOX_JS = """(e) => { const r0 = e.getBoundingClientRect(); let vis = r0.top >= 0 && r0.left >= 0 && r0.bottom <= innerHeight && r0.right <= innerWidth;
       for (let p = e.parentElement; vis && p; p = p.parentElement) { const s = getComputedStyle(p);
         if (/(auto|scroll|hidden)/.test(s.overflowX + s.overflowY)) { const q = p.getBoundingClientRect();
@@ -299,28 +300,25 @@ class Rec:
       const r = e.getBoundingClientRect(); return r.width || r.height ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; }"""
 
     def _box(self, loc, sel, wait=30.0):
-        """the box of loc in view (CSS px), held still; a thing not there or not shown yet (a list still loading, a menu still opening) is
-        waited for up to wait s"""
-        end, bb = time.time() + wait, None
+        """the box of loc in view (CSS px), held still; a thing that is not there yet or not shown (a list still loading, a menu still
+        opening) is waited for up to wait s, in short tries (as long as the old Playwright scroll with its retries waited: the English
+        „flow“ found its shutter list only after more than 10 s, 2026-12-01)"""
+        end, bb, last = time.time() + wait, None, None
         while True:
             try:
-                loc.scroll_into_view_if_needed(timeout=3000)
-                bb = loc.bounding_box(timeout=3000)
+                b = loc.evaluate(self.BOX_JS, timeout=4000)
             except Exception:
-                bb = None
-                try:                                    # not there yet, or too few frames for Playwright's check: measured by the page
-                    a = loc.evaluate(self.BOX_JS, timeout=3000)
-                    self.pg.wait_for_timeout(300)
-                    b = loc.evaluate(self.BOX_JS, timeout=3000)
-                    if a and b and abs(a["x"] - b["x"]) < 1 and abs(a["y"] - b["y"]) < 1:
-                        bb = b
-                except Exception:
-                    pass
+                if time.time() > end:
+                    raise
+                b = None
+            if b and last and all(abs(b[k] - last[k]) < 1 for k in ("x", "y", "width", "height")):
+                bb = b
+            last = b
             if bb or time.time() > end:
                 break
             self.pg.wait_for_timeout(250)
         if not bb:
-            raise RuntimeError(f"{sel} is not on the screen")
+            raise RuntimeError(f"{sel} is not on the screen" + (" (it does not hold still)" if last else ""))
         return bb
 
     def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
