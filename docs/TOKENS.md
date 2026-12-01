@@ -4,13 +4,13 @@
 
 Stand: 2026-12-01 · 165 Sitzungen
 
-**Insgesamt: 11,45 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
+**Insgesamt: 11,46 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
 
 | | Tokens | Was ist das? |
 |---|---:|---|
 | Geschrieben | 30,1 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
-| Neu gelesen | 106,4 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
-| Wieder gelesen | 11,31 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
+| Neu gelesen | 106,5 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
+| Wieder gelesen | 11,33 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
 
 Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal mit welchem Zugang). Was nach dem letzten Commit einer Sitzung noch verbraucht wird, fehlt; die Zahl ist also eher zu klein.
 
@@ -18,7 +18,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Monat | Sitzungen | Tokens | davon geschrieben |
 |---|---:|---:|---:|
-| 2026-11 | 79 | 5,32 Mrd. | 12,3 Mio. |
+| 2026-11 | 79 | 5,34 Mrd. | 12,3 Mio. |
 | 2026-10 | 73 | 4,13 Mrd. | 11,7 Mio. |
 | geschätzt | 13 | 2,00 Mrd. | 6,0 Mio. |
 
@@ -26,7 +26,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Beginn | Sitzung | Worum es ging | Tokens | davon geschrieben | Quelle |
 |---|---|---|---:|---:|---|
-| 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmwdB2unCkWP6JEE51b) | claude/blissful-heisenberg-kl9hg8 | 310,8 Mio. | 492 Tsd. | gezählt |
+| 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmwdB2unCkWP6JEE51b) | claude/blissful-heisenberg-kl9hg8 | 326,0 Mio. | 518 Tsd. | gezählt |
 | 2026-11-30 | [018pwcmv…](https://claude.ai/code/session_018pwcmvWAaMLvwmohfgMC4L) | claude/adoring-brown-g3faa9 | 28,6 Mio. | 92 Tsd. | gezählt |
 | 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmw2SEmPt3gpae63pJo) | claude/funny-euler-tmqi7h | 51,3 Mio. | 133 Tsd. | gezählt |
 | 2026-11-30 | [018pwcmz…](https://claude.ai/code/session_018pwcmzrQMk2EAPMgxjBgoj) | claude/dazzling-tesla-lj1b1h | 22,8 Mio. | 66 Tsd. | gezählt |
