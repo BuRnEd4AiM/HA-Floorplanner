@@ -562,8 +562,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
 | 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 249.2 bis 249.4 |
 | 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 4 | 0 | 250.2 bis 250.5 |
-| 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 3 | 0 | 2 | 0 | 251.3, 251.5 |
-| **Zusammen** | **1482** | **2** | **187** | **92** | |
+| 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 4 | 0 | 1 | 0 | 251.3 |
+| **Zusammen** | **1483** | **2** | **186** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3715,4 +3715,4 @@ Aus Marios Bildern in #786: das Plateau über den Lichtschächten aufgeschnitten
 | 251.2 | Demo, Bearbeiten: ein Haus mit Keller und Kellerfenster, unter „Grundstück“ „▲ Plateau unter das Haus“ → „Anlegen“, Höhe 0,65; dann Erdgeschoss, 3D, vor das Kellerfenster drehen | Der Lichtschacht liegt oben auf dem Plateau (Gitterrost 10 cm über der Oberseite), die Steinmauer geht um ihn herum; kein Schlitz und kein Loch im Plateau | ✅ (2026-12-01, Claude, Demo) |
 | 251.3 | Dein Haus mit Plateau (oder Marios Haus): vorne und hinten an die Kellerfenster drehen | Wie 251.2, kein Loch neben der Hauswand | ❓ |
 | 251.4 | Demo: „Ganzes Haus“, von der Seite auf das Dach schauen (Traufe und Giebel) | Unter dem Dachrand ein dunkelrotes Band, das Dach ist kein dünner Strich mehr; an den Gauben auch | ✅ (2026-12-01, Claude, Demo) |
-| 251.5 | Dein Eindruck: gefällt dir der Dachrand so (Breite 20 cm, Farbe etwas dunkler als das Dach)? | Passt so, oder: breiter / schmaler / andere Farbe | ❓ |
+| 251.5 | Dein Eindruck: gefällt dir der Dachrand so (Breite 20 cm, Farbe etwas dunkler als das Dach)? | Passt so, oder: breiter / schmaler / andere Farbe | ✅ (2026-12-01, „finde den Rand cool“) |

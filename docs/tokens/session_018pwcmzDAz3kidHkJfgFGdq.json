@@ -1,20 +1,20 @@
 {
  "session": "session_018pwcmzDAz3kidHkJfgFGdq",
  "start": "2026-12-01",
- "updated": "2026-12-01T10:50:37Z",
+ "updated": "2026-12-01T11:02:33Z",
  "branch": "claude/quirky-volta-fqb1h7",
  "source": "counted",
- "input": 293,
- "cache_write": 320698,
- "cache_read": 36563240,
- "output": 110262,
+ "input": 327,
+ "cache_write": 350086,
+ "cache_read": 42469281,
+ "output": 124344,
  "models": {
   "claude-opus-5-5": {
-   "input": 293,
-   "cache_write": 320698,
-   "cache_read": 36563240,
-   "output": 110262,
-   "requests": 145
+   "input": 327,
+   "cache_write": 350086,
+   "cache_read": 42469281,
+   "output": 124344,
+   "requests": 160
   }
  }
 }

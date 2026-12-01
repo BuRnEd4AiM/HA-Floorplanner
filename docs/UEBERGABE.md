@@ -17,7 +17,7 @@ Stand: 2026-12-01, Version **5.41.3** (in der Beta; für alle freigegeben ist 5.
 
 ## Offen
 
-- **5.41.3 #844 Lichtschacht am Plateau, Dachrand:** sein Test (251.3) und sein Eindruck vom Dachrand (251.5). Eine Antwort an Mario in #786 mit Bildern angeboten.
+- **5.41.3 #844 Lichtschacht am Plateau, Dachrand:** sein Test (251.3). Den Dachrand findet er „cool“ (251.5 ✅). Antwort an Mario in #786 mit Vorher/Nachher geschrieben (auf seinen Wunsch, Bilder `docs/antworten/786/5/`); schreibt Mario zurück, dem Besitzer zeigen.
 - **5.41.1 #833 zwei Plateaus übereinander:** sein Test (249.2 bis 249.4). Ein Video zum Plateau gibt es noch nicht (nur Garage und Gebäude), angeboten.
 - **5.38.0 #823 Gauben mit eigener Farbe:** sein Test (244.4 bis 244.6). Sein Wunsch (30.11.): nach dem Merge für alle freigeben und rhiermei in #823 antworten (mit seinem Satz „dachte, es wird nur ein Projekt für mich“, Bilder `docs/antworten/823/`); schreibt rhiermei zurück, dem Besitzer zeigen.
 - **5.37.6 #824 Vordach löschen:** Antwort an Mario in #786 (Bilder in `docs/antworten/786/3/`), wenn der Besitzer sie freigibt; sein Test 243.5.
