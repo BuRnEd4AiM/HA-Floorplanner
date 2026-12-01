@@ -149,7 +149,7 @@ export function initPlateauUi(ctx) {
   }
   /** the outdoor steps at the front door on the plateau (ground floor), selected afterwards */
   function addSteps(a) {
-    const L = ctx.layout(), f = L.floors?.[groundIdx(L)], at = f ? stepsAtDoor(f, a) : null;
+    const L = ctx.layout(), f = L.floors?.[groundIdx(L)], at = f ? stepsAtDoor(f, a, L.plot?.areas || []) : null;   // on a lower plateau: from its top
     if (!at) { ctx.setStatus(t('plat.noDoor')); return; }
     ctx.snapshot();
     const d = { id: ctx.uid(), type: 'steps', name: t('dev.steps'), x: at.x, z: at.z, y: 0, rot: at.rot, scale: 1, h: at.h, w: 1.4, land: 1, entity: '' };

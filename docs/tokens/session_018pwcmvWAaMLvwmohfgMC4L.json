@@ -1,0 +1,20 @@
+{
+ "session": "session_018pwcmvWAaMLvwmohfgMC4L",
+ "start": "2026-11-30",
+ "updated": "2026-12-01T02:35:36Z",
+ "branch": "claude/adoring-brown-g3faa9",
+ "source": "counted",
+ "input": 272,
+ "cache_write": 431057,
+ "cache_read": 28069254,
+ "output": 92414,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 272,
+   "cache_write": 431057,
+   "cache_read": 28069254,
+   "output": 92414,
+   "requests": 135
+  }
+ }
+}
