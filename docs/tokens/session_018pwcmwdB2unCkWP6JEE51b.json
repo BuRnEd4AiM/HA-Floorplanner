@@ -1,20 +1,20 @@
 {
  "session": "session_018pwcmwdB2unCkWP6JEE51b",
  "start": "2026-11-30",
- "updated": "2026-12-01T04:14:00Z",
+ "updated": "2026-12-01T04:26:21Z",
  "branch": "claude/blissful-heisenberg-kl9hg8",
  "source": "counted",
- "input": 1099,
- "cache_write": 3905987,
- "cache_read": 259234585,
- "output": 379814,
+ "input": 1137,
+ "cache_write": 3918853,
+ "cache_read": 261137511,
+ "output": 389016,
  "models": {
   "claude-opus-5-5": {
-   "input": 1099,
-   "cache_write": 3905987,
-   "cache_read": 259234585,
-   "output": 379814,
-   "requests": 506
+   "input": 1137,
+   "cache_write": 3918853,
+   "cache_read": 261137511,
+   "output": 389016,
+   "requests": 520
   }
  }
 }

@@ -286,12 +286,11 @@ class Rec:
             loc = loc.filter(has_text=re.compile(text))
         return loc.nth(nth)
 
-    # a thing scrolled into view and its box, read by the page itself, and only once it holds still. Playwright's own scroll waits until
-    # two frames show the thing at the same place: in a heavy 3D scene (software rendering, a frame every few seconds) that ran out of
-    # time and the clip failed (door-shutter in English, 2026-11-30, „waiting for element to be stable“, although it did not move), and
-    # trying it first and the page after it put seconds of standing still into the videos. Measured once without holding still, a click
-    # went into a panel or dialog still opening and missed (2026-12-01: roof-editor, flow, tabs, house-looks in German). So: scrolled
-    # only when not all of it is in view (then centred, as Chrome does), measured twice 0.25 s apart until it stays put
+    # a thing scrolled into view and its box, read by the page itself. Playwright's own scroll waits until two frames show the thing at
+    # the same place: in a heavy 3D scene (software rendering, a frame every few seconds) that ran out of time and the clip failed
+    # (door-shutter in English, 2026-11-30, „waiting for element to be stable“, although it did not move), and trying it first put
+    # seconds of standing still into the videos. Scrolled only when not all of it is in view (then centred, as Chrome does). Whether it
+    # holds still is checked by move() at the end of the glide
     BOX_JS = """(e) => { const r0 = e.getBoundingClientRect(); let vis = r0.top >= 0 && r0.left >= 0 && r0.bottom <= innerHeight && r0.right <= innerWidth;
       for (let p = e.parentElement; vis && p; p = p.parentElement) { const s = getComputedStyle(p);
         if (/(auto|scroll|hidden)/.test(s.overflowX + s.overflowY)) { const q = p.getBoundingClientRect();
@@ -300,30 +299,27 @@ class Rec:
       const r = e.getBoundingClientRect(); return r.width || r.height ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; }"""
 
     def _box(self, loc, sel, wait=30.0):
-        """the box of loc in view (CSS px), held still; a thing that is not there yet or not shown (a list still loading, a menu still
-        opening) is waited for up to wait s, in short tries (as long as the old Playwright scroll with its retries waited: the English
-        „flow“ found its shutter list only after more than 10 s, 2026-12-01)"""
-        end, bb, last = time.time() + wait, None, None
+        """the box of loc in view (CSS px); a thing that is not there yet or not shown (a list still loading, a menu still opening) is
+        waited for up to wait s, in short tries (as long as the old Playwright scroll with its retries waited: the English „flow“ found
+        its shutter list only after more than 10 s, 2026-12-01)"""
+        end, bb = time.time() + wait, None
         while True:
             try:
-                b = loc.evaluate(self.BOX_JS, timeout=4000)
+                bb = loc.evaluate(self.BOX_JS, timeout=4000)
             except Exception:
                 if time.time() > end:
                     raise
-                b = None
-            if b and last and all(abs(b[k] - last[k]) < 1 for k in ("x", "y", "width", "height")):
-                bb = b
-            last = b
+                bb = None
             if bb or time.time() > end:
                 break
             self.pg.wait_for_timeout(250)
         if not bb:
-            raise RuntimeError(f"{sel} is not on the screen" + (" (it does not hold still)" if last else ""))
+            raise RuntimeError(f"{sel} is not on the screen")
         return bb
 
-    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None):
+    def at(self, sel, dx=0.5, dy=0.5, nth=0, text=None, wait=30.0):
         """the point in a thing of the page (CSS px), scrolled into view"""
-        bb = self._box(self.loc(sel, nth, text), sel)
+        bb = self._box(self.loc(sel, nth, text), sel, wait)
         return bb["x"] + bb["width"] * dx, bb["y"] + bb["height"] * dy
 
     def box(self, sel, nth=0, text=None):
@@ -339,9 +335,25 @@ class Rec:
     # ---------- the hand ----------
 
     def move(self, x, y=None, ms=None, button=None, text=None, nth=0):
-        """glide the pointer to (x, y) or to a thing of the page: the page gets every step (hover, dragging), the video a smooth curve"""
-        if y is None:
-            x, y = self.at(x, text=text, nth=nth)
+        """glide the pointer to (x, y) or to a thing of the page: the page gets every step (hover, dragging), the video a smooth curve.
+        A thing is measured again at the end of the glide; when it has moved (a panel or dialog still opening: a click measured too
+        early missed, 2026-12-01: roof-editor, flow, tabs, house-looks in German) the pointer follows it until it holds still"""
+        if y is not None:
+            return self._glide(x, y, ms, button)
+        sel = x
+        x, y = self.at(sel, text=text, nth=nth)
+        self._glide(x, y, ms, button)
+        for _ in range(4):
+            try:                                        # gone under the pointer (a menu that closes on hover): stay where it was
+                nx, ny = self.at(sel, text=text, nth=nth, wait=2.0)
+            except Exception:
+                break
+            if abs(nx - x) < 2 and abs(ny - y) < 2:
+                break
+            x, y = nx, ny
+            self._glide(x, y, None, button)
+
+    def _glide(self, x, y, ms=None, button=None):
         x0, y0 = self.pos
         dist = math.hypot(x - x0, y - y0)
         if ms is None:
@@ -363,9 +375,8 @@ class Rec:
 
     def click(self, x, y=None, ms=None, hold=110, button="left", double=False, text=None, nth=0):
         """move there and click (a ring shows the click); x can be a selector (text: only the one with this text) or a locator"""
-        if y is None:
-            x, y = self.at(x, text=text, nth=nth)
-        self.move(x, y, ms)
+        self.move(x, y, ms, text=text, nth=nth)
+        x, y = self.pos
         self.wait(120)
         for k in range(2 if double else 1):
             t = self.now()
