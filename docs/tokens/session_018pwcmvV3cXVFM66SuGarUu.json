@@ -1,20 +1,20 @@
 {
  "session": "session_018pwcmvV3cXVFM66SuGarUu",
  "start": "2026-12-01",
- "updated": "2026-12-01T13:55:53Z",
+ "updated": "2026-12-01T16:11:15Z",
  "branch": "claude/modest-ritchie-ftx99k",
  "source": "counted",
- "input": 350,
- "cache_write": 367643,
- "cache_read": 49990390,
- "output": 147597,
+ "input": 450,
+ "cache_write": 799747,
+ "cache_read": 68484110,
+ "output": 164903,
  "models": {
   "claude-opus-5-5": {
-   "input": 350,
-   "cache_write": 367643,
-   "cache_read": 49990390,
-   "output": 147597,
-   "requests": 172
+   "input": 450,
+   "cache_write": 799747,
+   "cache_read": 68484110,
+   "output": 164903,
+   "requests": 214
   }
  }
 }
