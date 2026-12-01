@@ -280,3 +280,37 @@ test('the outdoor steps at the front door on lowered ground (#786): as high as t
   near(L.lifter(f, [{ points: rect(-1, -2, 7, 5), rise: 0.6 }], ter).device({ type: 'steps', x: 2.4, z: -1 }), 0);   // on a plateau as before
 });
 
+
+test('two plots: the house on its plateau on the raised plot, the garages beside it on the raised lawn, in either order (2026-11-30)', () => {
+  const plot2 = { id: 'p2', points: rect(10, 0, 30, 20), rise: 0.4, surface: 'lawn' }, house = { id: 'ph', points: rect(11.8, 3.8, 20.2, 12.2), rise: 0.7 };
+  const path = { id: 'w', points: rect(0, 0, 40, 1), surface: 'paving' };
+  const f = { rooms: [{ id: 'h1', points: rect(0, 4, 8, 12) }, { id: 'h2', points: rect(12, 4, 20, 12) }, { id: 'g', points: rect(21, 4, 27, 10) }], walls: [] };
+  for (const areas of [[plot2, house], [house, plot2], [path, house, plot2]]) {
+    const up = L.lifter(f, areas);
+    near(up.room(f.rooms[0]), 0); near(up.room(f.rooms[1]), 0.7); near(up.room(f.rooms[2]), 0.4);   // house 1 below, house 2 on its plateau, the garage on the raised lawn
+    near(up.device({ type: 'tree', x: 25, z: 16 }), 0.4);
+    assert.deepEqual(L.plateausOf(areas).map((a) => a.id), ['p2', 'ph']);   // the smaller one on top
+  }
+  assert.deepEqual(L.stackOrder([house, path, plot2]).map((a) => a.id), ['p2', 'w', 'ph']);   // the other areas keep their places
+  const a = { id: 'a', points: rect(0, 0, 4, 4), rise: 0.3 }, b = { id: 'b', points: rect(2, 0, 6, 4), rise: 0.6 };
+  assert.deepEqual(L.stackOrder([a, b]).map((x) => x.id), ['a', 'b']);       // the same size: the last drawn on top, as before
+  assert.deepEqual(L.stackOrder([b, a]).map((x) => x.id), ['b', 'a']);
+});
+
+test('outdoor steps up to the plateau of a house on a raised plot start on the raised lawn (2026-11-30)', () => {
+  const plot2 = { id: 'p2', points: rect(10, -5, 30, 20), rise: 0.4 }, house = { id: 'ph', points: rect(11.8, 3.8, 20.2, 12.2), rise: 0.7 };
+  const f = { rooms: [{ id: 'h2', points: rect(12, 4, 20, 12) }],
+    walls: [{ a: [12, 4], b: [20, 4], thickness: 0.2, openings: [{ id: 'hd', type: 'door', name: 'Haustür', pos: 4, width: 1 }] }] };
+  const alone = L.stepsAtDoor(f, house);                                     // without the plateau under it: down to the lawn, as before
+  assert.equal(alone.h, 0.7); assert.equal(alone.rot, 180);
+  const on = L.stepsAtDoor(f, house, [house, plot2]);
+  assert.equal(on.h, 0.3); assert.equal(on.door, 'hd'); assert.deepEqual(on.edge, [16, 3.8]);
+  near(on.z, 3.8 - L.stepsDepth({ h: 0.3 }) / 2);
+  const d = { type: 'steps', x: on.x, z: on.z, rot: on.rot, h: on.h };
+  near(L.lifter(f, [plot2, house]).device(d), 0.4);                         // they stand on the raised lawn
+  near(L.lifter(f, [house]).device(d), 0);                                   // no raised lawn: on the lawn
+  near(L.lifter(f, [plot2, house]).device({ type: 'steps', x: 9.4, z: 0, rot: -90, h: 0.4 }), 0);   // the steps from plot 1 up to plot 2: on the lawn
+  assert.equal(L.stepsAtDoor(f, house, [house, { id: 'hi', points: rect(10, -5, 30, 20), rise: 0.65 }]), null);   // 5 cm: no steps
+  const [foot, back] = L.stepsEnds({ x: 0, z: 0, rot: 0, h: 0.9 }), half = L.stepsDepth({ h: 0.9 }) / 2;
+  near(foot[1], half - 0.05); near(back[1], -half - 0.05); near(foot[0], 0);
+});

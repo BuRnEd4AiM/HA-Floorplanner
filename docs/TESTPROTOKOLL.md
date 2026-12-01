@@ -560,7 +560,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
 | 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
 | 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
-| **Zusammen** | **1477** | **2** | **178** | **92** | |
+| 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 249.2 bis 249.4 |
+| **Zusammen** | **1478** | **2** | **181** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3681,3 +3682,13 @@ Schritt 2 des Plans (`docs/ideen-5.39`), nachts gebaut; dein „konzentrier dich
 | 248.2 | Demo, „✨ Neu“: ein Fenster anklicken → „Flügel & Öffnen“ → „4“, dann „5“ … bis „8“ | 8 Flügel im Bild, kein „9“ | ❓ |
 | 248.3 | Nach dem Merge und den neuen Videos: Anleitung mit „✨ Neu“, „Fenster“ suchen | Die Fenster-Videos tragen das Schild „✨ Neu“ und zeigen die neue Leiste | ❓ |
 | 248.4 | Dasselbe mit „Klassisch“ | Dieselben Videos mit der klassischen Leiste, unten „▶ Dasselbe mit „✨ Neu““ | ❓ |
+
+## 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833)
+Dein Fund (30.11.): das zweite Grundstück 40 cm höher (oben Rasen), darauf das zweite Haus auf einem eigenen Plateau, die Garagen daneben auf dem erhöhten Rasen. Der Rasen deckte das Plateau des Hauses zu und schien in die Räume.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 249.1 | Unit-Test `levels.test.mjs` (zwei neue Tests), Browser-Test Teil `119_stacked_plateaus` (neu, auch in ✨ Neu) | Alles grün | ✅ (2026-11-30, Claude) |
+| 249.2 | Werkzeug „Grundstück“: Belag 🌱 Rasen, eine Fläche über das ganze zweite Grundstück, „Höhe über dem Rasen“ 0,40, Rand 🧱 Mauer; danach (oder vorher) eine Fläche nur unter Haus 2, Höhe z. B. 0,70 | Haus 1 unten, Haus 2 auf seinem Plateau, die Garagen auf dem erhöhten Rasen; egal in welcher Reihenfolge gezeichnet | ❓ |
+| 249.3 | Im 3D-Bild flach von der Seite in die Garage und in Haus 2 schauen | Der Boden der Räume ist zu sehen, kein Rasen und keine Platten darin | ❓ |
+| 249.4 | Das Plateau von Haus 2 antippen, „＋ Außentreppe an die Haustür“ | Die Treppe steht auf dem erhöhten Rasen und geht nur die Stufe zum Haus hoch (bei 0,40 und 0,70: 2 Stufen) | ❓ |

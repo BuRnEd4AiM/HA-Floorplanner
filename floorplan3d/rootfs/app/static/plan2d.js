@@ -8,7 +8,7 @@ import { planMarks } from './closetview.js';
 import { solarField } from './solarroof.js';
 import { rotPoint, readableAngle } from './planview.js';
 import { bridgeSize } from './bridge.js';
-import { stepsSize, stepsDepth, stepsLocal, lifter, areasFor, cleanRise, offsetPoly, LEVELS } from './levels.js';
+import { stepsSize, stepsDepth, stepsLocal, lifter, areasFor, cleanRise, offsetPoly, stackOrder, LEVELS } from './levels.js';
 import { porchSize } from './porchroof.js';
 import { armPose } from './tvmount.js';
 import { pathWorld, ringSectionsWorld, segEntity, projectOnPath, setRange, sectionHex } from './ledring.js';
@@ -323,7 +323,7 @@ export function createPlan(ctx) {
       const off = 13 / s;
       o += lab(sx(e.mid[0] + e.out[0] * off), sy(e.mid[1] + e.out[1] * off) + 4, ctx.fmtLen(e.len), 11, fill).replace('<text ', `<text class="${cls}" `);
     });
-    yardList().forEach((a) => {
+    stackOrder(yardList()).forEach((a) => {                      // a smaller plateau over a bigger one, as in 3D: it can be tapped
       const on = sel?.kind === 'yard' && sel.id === a.id, rise = cleanRise(a.rise);
       if (rise && a.edge === 'slope') o += `<polygon points="${pts(offsetPoly(a.points, rise * LEVELS.slopeRun))}" fill="#6fa858" fill-opacity=".35" stroke="#9fd38a" stroke-width="1" stroke-dasharray="3 3" pointer-events="none"/>`;   // a plateau's bank (#566)
       o += `<polygon points="${pts(a.points)}" fill="${surfaceColor(a.surface)}" fill-opacity="${live ? 0.4 : 0.55}" stroke="${on ? C.sel : 'rgba(255,255,255,.4)'}" stroke-width="${on ? 2.2 : 1}"${on ? '' : ' stroke-dasharray="5 4"'} data-yard="${esc(a.id)}"/>`;
