@@ -117,6 +117,15 @@ check("entrance / ✨ Neu: the steps' „Stufen“ and „Geländer“ are in th
 pgE.fill("#v2Search", "Geländer"); pgE.wait_for_timeout(600)
 check("entrance / ✨ Neu: „🔍 Einstellung suchen“ finds „Geländer“ of the steps", pgE.is_visible("#stepsRail"), pgE.inner_text("#v2SearchRes"))
 pgE.fill("#v2Search", ""); pgE.wait_for_timeout(300)
+# ✨ Neu: the balcony's tick „Hausdach reicht darüber“ (5.41.4: the ridge stays over the house, #848) in the room's first tab; the search finds it
+pgE.evaluate("() => window.__fp.switchFloor(2)"); pgE.wait_for_timeout(600)
+pgE.evaluate("() => window.__fp.select('room', 'enBal')"); pgE.wait_for_timeout(800)
+check("balcony under the roof / ✨ Neu: the balcony has „Hausdach reicht darüber“ in its first tab, ticked",
+      pgE.locator("#roomRoofOver").count() == 1 and pgE.is_visible("#roomRoofOver") and pgE.is_checked("#roomRoofOver"),
+      pgE.evaluate("[...document.querySelectorAll('[data-sec]')].map((s) => s.dataset.sec)"))
+pgE.fill("#v2Search", "Hausdach"); pgE.wait_for_timeout(600)
+check("balcony under the roof / ✨ Neu: „🔍 Einstellung suchen“ finds „Hausdach reicht darüber“", pgE.is_visible("#roomRoofOver"), pgE.inner_text("#v2SearchRes"))
+pgE.fill("#v2Search", ""); pgE.wait_for_timeout(300)
 pgE.evaluate("localStorage.removeItem('fp.ui'); localStorage.removeItem('fp.ui.open')")   # the next parts get the classic panel
 
 check("entrance: no errors on the page", not own_en, own_en[:5])
