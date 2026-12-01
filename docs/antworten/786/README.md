@@ -54,3 +54,15 @@ Beispielbilder vorher in `docs/ideen-5.40`. Seine Bilder waren aus der Sitzung n
 - `3-von-oben.jpg`: von oben, das Dach fürs Bild ausgeblendet: vorne die Decke, neben dem Treppenhaus je 1 m, hinten offen
 
     node docs/antworten/786/4/make_pictures.js <Ordner>     (PNG; die JPG danach mit Pillow, 1400 breit, Qualität 80)
+
+## Fünfte Antwort (2026-12-01, Version 5.41.3): `5/`
+
+Der Besitzer sah auf Marios Bildern (23.11. Bild 2, 30.11. Bilder 1 und 2; jetzt zu öffnen, siehe Stolperfallen in `docs/UEBERGABE.md`) das Plateau neben der Hauswand aufgeschnitten: der Lichtschacht saß unten vor der Mauer des 21-cm-Plateaus, oben ein Schlitz (#844). Dazu sein Hinweis: das Dach ist von der Seite nur ein Strich. Beides in 5.41.3. Die Bilder zeigen sein Reihenhaus nachgebaut (wie in `2/`, dazu das Plateau 0,65 m, hinten eine Terrasse, das Gelände nach hinten 30 cm tiefer), links die Demo von `main` vor der Reparatur, rechts mit ihr:
+
+- `1-vorne.jpg`: die Lichtschächte vorne, vorher unten vor der Mauer, nachher oben, die Mauer geht um sie herum
+- `2-hinten.jpg`: hinten an der Terrasse, vorher mit dem Schlitz im Plateau
+- `3-dach.jpg`: das Dach von der Seite, nachher mit dem Rand
+
+    NODE_PATH=$(npm root -g) node docs/antworten/786/5/make_pictures.js demo/floorplan3d-demo.html <Ordner> vorher
+    NODE_PATH=$(npm root -g) node docs/antworten/786/5/make_pictures.js <neu gebaute Demo> <Ordner> nachher
+    python3 docs/antworten/786/5/to_jpg.py <Ordner>

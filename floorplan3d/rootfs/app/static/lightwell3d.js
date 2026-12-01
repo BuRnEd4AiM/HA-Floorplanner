@@ -86,10 +86,11 @@ export function initLightWells(ctx) {
     if (!L?.floors?.[i] || !(i < gi)) return [];
     return lightWells(L.floors, i, gi, (i - gi) * ctx.floorH(), groundFn(L.plot?.areas, ctx.terrain?.() || null));
   }
-  /** the outlines of all light wells drawn now: the ground is cut open there */
+  /** the outlines of all light wells drawn now: the ground is cut open there. Each ring carries .top, the ground it reaches up to (over the
+   *  floor of the ground floor): only a plateau it reaches is cut open (yard3d.js), its wall goes round it (plateau3d.js, plateauOutline) */
   function rings() {
     const gi = ctx.groundIdx(), out = [];
-    for (let i = 0; i < gi; i++) if (!ctx.drawn || ctx.drawn(i)) wells(i).forEach((wl) => out.push(wl.ring));
+    for (let i = 0; i < gi; i++) if (!ctx.drawn || ctx.drawn(i)) wells(i).forEach((wl) => out.push(Object.assign(wl.ring.map((p) => [...p]), { top: wl.top })));
     return out;
   }
   /** what the window op on wall w of floor i says about its light well, for the panel: { state (lightwell.js wellState), deep } */

@@ -78,11 +78,40 @@ test('the ground: a plateau has its own top, else the terrain or 0', () => {
   near(g(3, 3), 0.65); near(g(-3, -3), 3); near(L.groundFn([], null)(5, 5), 0); near(g.base(3, 3), -3);
 });
 
-test('a plateau: the well on it starts at its top; one reaching out beyond it stays down at the lawn', () => {
+test('a plateau: the well on it starts at its top, also when it reaches out beyond it (#844)', () => {
   const on = L.lightWells(house(), 0, 1, ELEV, L.groundFn([{ points: rect(-2, -2, 8, 12), rise: 0.65 }]));
-  near(on[0].rim, 0.65 + L.WELL.rim - ELEV);
+  near(on[0].rim, 0.65 + L.WELL.rim - ELEV); near(on[0].top, 0.65);
+  // „▲ Plateau unter das Haus“: 21 cm past the wall face, the well 50 cm: its middle lies on the lawn, the window behind the plateau's wall.
+  // Before #844 the well stayed down at the lawn and the plateau's top was cut open over it (Mario's pictures in #786: „ein Loch“)
   const edge = L.lightWells(house(), 0, 1, ELEV, L.groundFn([{ points: rect(-0.36, -0.36, 6.36, 10.36), rise: 0.65 }]));
-  near(edge[0].rim, L.WELL.rim - ELEV, 1e-6);
+  near(edge[0].rim, 0.65 + L.WELL.rim - ELEV); near(edge[0].top, 0.65);
+  near(edge[0].deep, 0.65 - (ELEV + 1.6));
+  // a plateau that only touches the far side of the well (not in front of the window, not under its middle) does not lift it
+  const far = L.lightWells(house(), 0, 1, ELEV, L.groundFn([{ points: rect(-2, -3, 8, -0.6), rise: 0.65 }]));
+  near(far[0].rim, L.WELL.rim - ELEV); near(far[0].top, 0);
+});
+
+test('a plateau with a light well that reaches up through it: its edge goes round the well, its cover stones leave it open (#844)', () => {
+  const plat = rect(-0.36, -0.36, 6.36, 10.36);
+  const [w] = L.lightWells(house(), 0, 1, ELEV, L.groundFn([{ points: plat, rise: 0.65 }]));
+  const ring = Object.assign(w.ring.map((p) => [...p]), { top: w.top });
+  assert.equal(L.wellsThrough(plat, 0.65, [ring]).length, 1);
+  assert.equal(L.wellsThrough(plat, 0.9, [ring]).length, 0, 'a higher plateau: the well does not reach its top');
+  assert.equal(L.wellsThrough(plat, 0.65, [Object.assign(ring.map((p) => [...p]), { top: 0 })]).length, 0, 'a well down at the lawn');
+  assert.equal(L.wellsThrough(rect(20, 20, 30, 30), 0.65, [ring]).length, 0, 'a plateau elsewhere');
+  assert.equal(L.wellsThrough(plat, 0, [ring]).length, 0, 'no plateau');
+  const { outline, holes } = L.plateauOutline(plat, 0.65, [ring]);
+  assert.equal(holes.length, 1);
+  assert.deepEqual(holes[0], w.ring);
+  const zs = outline.map((p) => p[1]), xs = outline.filter((p) => p[1] < -0.5).map((p) => p[0]);
+  near(Math.min(...zs), -0.67, 1e-6);                           // round the well (out to −0.65) and WELL.grow more
+  near(Math.min(...xs), 1.33, 1e-6); near(Math.max(...xs), 2.67, 1e-6);
+  near(Math.max(...zs), 10.36); near(Math.min(...outline.map((p) => p[0])), -0.36);   // the rest of the plateau as it is
+  // a wide plateau: the well lies inside it, the edge stays, only the cover stones are open over it
+  const wide = rect(-2, -2, 8, 12), [w2] = L.lightWells(house(), 0, 1, ELEV, L.groundFn([{ points: wide, rise: 0.65 }]));
+  const r2 = L.plateauOutline(wide, 0.65, [Object.assign(w2.ring.map((p) => [...p]), { top: w2.top })]);
+  assert.deepEqual(r2.outline, wide); assert.equal(r2.holes.length, 1);
+  assert.deepEqual(L.plateauOutline(wide, 0.65, []), { outline: wide, holes: [] });
 });
 
 test('the state for the panel', () => {

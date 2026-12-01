@@ -561,7 +561,7 @@ function build() {
     const hf = terrainHere(), shown = shownAreas();              // on a slope they lie on the ground, a plateau stays level (#629); one building: its plateau
     const gf = houseMode || floorIdx === groundIdx() ? shownLayout().floors[groundIdx()] : null;   // its rooms drawn (not dimmed): no area under their floors
     buildYards(world, shown, { y: withEarth ? -0.014 : -0.034, holo, low: perfParam === 'low', clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings(), rooms: (gf?.rooms || []).map((r) => r.points) });
-    buildPlateaus(world, shown, { y: withEarth ? -0.014 : -0.034, holo, clip: earth.cut() ? earth.plane : null, hf });   // their walls or banks (#566)
+    buildPlateaus(world, shown, { y: withEarth ? -0.014 : -0.034, holo, clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings() });   // their walls or banks (#566), round the light wells (#844)
   }
   if (tool === 'plot') plotUi.render();
   const stacked = floorsMode(settings, houseMode) === 'stacked' && !iso;   // like a real house: ceilings between the floors (housefloors.js)
@@ -2285,7 +2285,7 @@ if (params.get('debug')) {
       g?.traverse((m) => [].concat(m.material || []).forEach((x) => { if (x.color) out.set(x.uuid, { color: `#${x.color.getHexString()}`, map: !!x.map }); }));
       return { mats: [...out.values()], tint: Object.fromEntries((g?.userData.tint || []).map(({ k, base }) => [k, `#${base.toString(16).padStart(6, '0')}`])) };
     },
-    roofMeshes: () => { const out = []; scene.traverse((o) => { if (o.userData?.roofPart) { const w = new THREE.Vector3(); o.getWorldPosition(w); out.push({ tag: o.userData.roofPart, y: +w.y.toFixed(3), tris: (o.geometry?.attributes?.position?.count || 0) / 3, part: o.userData.dormerPart || (o.userData.skylightPart ? `skylight-${o.userData.skylightPart}` : null) || (o.userData.gableWall ? 'gablewall' : null), box: ((b3) => [b3.min.x, b3.max.x, b3.min.z, b3.max.z].map((v) => +v.toFixed(3)))(new THREE.Box3().setFromObject(o)) }); } }); return out; },
+    roofMeshes: () => { const out = []; scene.traverse((o) => { if (o.userData?.roofPart) { const w = new THREE.Vector3(); o.getWorldPosition(w); out.push({ tag: o.userData.roofPart, y: +w.y.toFixed(3), tris: (o.geometry?.attributes?.position?.count || 0) / 3, part: o.userData.dormerPart || (o.userData.skylightPart ? `skylight-${o.userData.skylightPart}` : null) || (o.userData.gableWall ? 'gablewall' : null) || (o.userData.roofEdge ? 'edge' : null), box: ((b3) => [b3.min.x, b3.max.x, b3.min.z, b3.max.z].map((v) => +v.toFixed(3)))(new THREE.Box3().setFromObject(o)) }); } }); return out; },
     heatGlow: (id) => registry.get(id)?.userData.heat?.[0]?.emissiveIntensity ?? -1,
     cutInfo: () => cutawayWalls.map((c) => ({ id: c.group.userData.id, n: c.n, fade: c.fade ?? 1, low: c.low })), camAt: (x, y, z, tx = controls.target.x, tz = controls.target.z, ty = controls.target.y) => { controls.target.set(tx, ty, tz); camera.position.set(x, y, z); controls.update(); },   // for tests (ty: the height looked at, for pictures)
     liveHitAt: (x, y) => { const h = pickHit({ clientX: x, clientY: y }); return h ? { kind: h.data.kind, id: h.data.id, ball: !!h.data.tapBall } : null; },   // ball: a tap ball or a heater's temperature was hit

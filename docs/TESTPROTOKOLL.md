@@ -562,7 +562,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
 | 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 249.2 bis 249.4 |
 | 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 4 | 0 | 250.2 bis 250.5 |
-| **Zusammen** | **1479** | **2** | **185** | **92** | |
+| 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 4 | 0 | 1 | 0 | 251.3 |
+| **Zusammen** | **1483** | **2** | **186** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3704,3 +3705,14 @@ Gefunden, als das englische Video „flow“ der Anleitung den falschen Baustein
 | 250.3 | Dort rechts in der Geräteliste nach unten scrollen und etwa eine halbe Minute warten | Die Liste bleibt stehen | ❓ |
 | 250.4 | Demo: ▶ Abläufe → bei „Szenen“ „＋ Neue Szene“ → in der Geräteliste rechts weit nach unten scrollen und ein Gerät antippen | Die Liste bleibt da, wo das Gerät war | ❓ |
 | 250.5 | Wie 250.2, dann rechts in der Geräteliste einen Rollladen weit unten anhaken | Er rückt oben in die Liste (die gewählten zuerst), und die Liste zeigt ihn mit Haken | ❓ |
+
+## 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand
+Aus Marios Bildern in #786: das Plateau über den Lichtschächten aufgeschnitten; und dein Hinweis: das Dach ist von der Seite nur ein Strich.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 251.1 | Unit-Tests `tests/lightwell.test.mjs`, `tests/roofedge.test.mjs` (neu); Browser-Test Teile `120_light_well_plateau` (neu, ohne die Reparatur rot), `109_light_wells`, `66_gables`, `10_roofs` und die Plateau- und Dach-Teile | Alles grün | ✅ (2026-12-01, Claude) |
+| 251.2 | Demo, Bearbeiten: ein Haus mit Keller und Kellerfenster, unter „Grundstück“ „▲ Plateau unter das Haus“ → „Anlegen“, Höhe 0,65; dann Erdgeschoss, 3D, vor das Kellerfenster drehen | Der Lichtschacht liegt oben auf dem Plateau (Gitterrost 10 cm über der Oberseite), die Steinmauer geht um ihn herum; kein Schlitz und kein Loch im Plateau | ✅ (2026-12-01, Claude, Demo) |
+| 251.3 | Dein Haus mit Plateau (oder Marios Haus): vorne und hinten an die Kellerfenster drehen | Wie 251.2, kein Loch neben der Hauswand | ❓ |
+| 251.4 | Demo: „Ganzes Haus“, von der Seite auf das Dach schauen (Traufe und Giebel) | Unter dem Dachrand ein dunkelrotes Band, das Dach ist kein dünner Strich mehr; an den Gauben auch | ✅ (2026-12-01, Claude, Demo) |
+| 251.5 | Dein Eindruck: gefällt dir der Dachrand so (Breite 20 cm, Farbe etwas dunkler als das Dach)? | Passt so, oder: breiter / schmaler / andere Farbe | ✅ (2026-12-01, „finde den Rand cool“) |

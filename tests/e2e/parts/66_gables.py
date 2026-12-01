@@ -69,6 +69,18 @@ cm = [m for m in ms5 if m["tag"] == can.get("id") and not m["part"]]
 mainY = main_of(ms5)[0]["y"] if main_of(ms5) else 0
 check("canopy (#628): it is drawn below the main roof's eave and has no wall under it", len(cm) == 1 and cm[0]["y"] < mainY - 0.4
       and not [m for m in ms5 if m["tag"] == can.get("id") and m["part"] == "gablewall"], (cm, mainY))
+# 5.41.3 (the owner, 2026-12-01: „das Dach wirklich nur ein Strich ist, also überhaupt keine Dicke hat“): a band under the outer edge of
+# every roof, the further roof (the canopy) too, 20 cm deep, in the roof's colour a little darker
+edge_gb = pgG.evaluate("""(() => { const out = {}; window.__fp.scene.updateMatrixWorld(true); window.__fp.scene.traverse((o) => {
+  if (!o.isMesh || !o.userData || !o.userData.roofEdge) return; o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox;
+  const ys = []; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 6) ys.push(+(p.getY(i) - p.getY(i + 5)).toFixed(3));
+  out[o.userData.roofPart] = { x: [+bb.min.x.toFixed(2), +bb.max.x.toFixed(2)], z: [+bb.min.z.toFixed(2), +bb.max.z.toFixed(2)], deep: [...new Set(ys)], hex: o.material.color.getHexString(),
+    roof: (() => { let c = null; o.parent.children.forEach((m) => { if (m.userData && m.userData.roofPart === o.userData.roofPart && !m.userData.roofEdge && !m.userData.gableWall && !m.userData.dormerPart && m.material && m.material.color) c = m.material.color.getHexString(); }); return c; })() }; }); return out; })()""")
+me = edge_gb.get("main") or {}
+check("roof edge (5.41.3): the main roof has a band under its outer edge, round the whole roof (eaves 40 cm out, gables 10 cm as set above), 20 cm deep",
+      me.get("x") == [-0.1, 10.1] and me.get("z") == [-0.4, 6.4] and me.get("deep") == [0.2], edge_gb)
+check("roof edge (5.41.3): in the roof's colour a little darker; the canopy (a further roof) has its band too",
+      me.get("hex") and me.get("hex") != me.get("roof") and can.get("id") in edge_gb, edge_gb)
 check("gables (#628): no errors on the page", not gb_errs, gb_errs[:5])
 pgG.close()
 put_layout_gb(gb_saved)

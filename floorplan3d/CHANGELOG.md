@@ -2,6 +2,14 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [5.41.3] - 2026-12-01
+### Changed
+- **🏠 The roof has a thickness at its edge** (the owner, looking at Mario's pictures in #786: „das Dach wirklich nur ein Strich ist, also überhaupt keine Dicke hat, das sieht nicht so geil aus“): the roof was one surface, from the side only a thin line. Now a band 20 cm deep hangs under its outer edge, at the eaves, the verges (up to the ridge and down again), the high side of a shed roof and the edge of a flat roof, in the roof's colour a little darker, like the fascia and the verge tiles of a real roof. The further roofs (wing, canopy) and the little roofs of the dormers have it too (12 cm). Nothing round the holes under dormers and roof windows (`roofedge.js`).
+
+### Fixed
+- **🔆 A light well at a plateau left a hole in it** (#844, the owner on Mario's pictures in #786: „da scheint das Plateau aufgeschnitten worden zu sein und erzeugt dadurch ein Loch oder Abstand“): „▲ Plateau unter das Haus“ reaches 21 cm past the outer wall, a light well 50 cm. The well took the ground under its middle, the lawn: it stood down on the lawn in front of the plateau's wall, though the window lies behind it, and the plateau's top was cut open over the whole well, a slot along the wall to look into. Now a plateau right in front of the window counts: the well reaches up to 10 cm over its top, and where it reaches out beyond the plateau the plateau's wall goes round it. A plateau is only cut open where a well really comes up through it.
+- **🔆 Through the grating of a light well on a plateau one looked onto a stone slab**: the plateau's cover stones (a slab under its whole top) had no hole over the well, also on a wide plateau. Now they are open there, one looks down into the well.
+
 ## [5.41.2] - 2026-12-01
 ### Fixed
 - **The lists of the routine editor and the scene editor jumped back to the top** (#842, found when the English video „flow“ of the guide clicked the wrong block): both editors draw their whole content anew after every change, the routine editor also every 20 seconds. Every list started at the top again: the blocks on the left (scrolled down to „Rollladen“ under „Dann …“), the settings and the device list on the right, a light ticked far down in a scene. Now each list stays where it was scrolled to (`scrollkeep.js`); the settings on the right only while the same block is chosen, another block starts at the top of its settings, another routine or scene at the top. A device ticked far down moves to the top of the routine editor's list (the chosen ones first): the list then shows it; in a scene a device taken leaves the list and the ones below move up one; the scene's list of another kind starts at the top.
