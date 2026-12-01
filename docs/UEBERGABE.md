@@ -17,7 +17,7 @@ Stand: 2026-12-01, Version **5.41.4** (in der Beta; für alle freigegeben ist 5.
 
 ## Offen
 
-- **5.41.4 #848, #849:** sein Test (252.2 bis 252.4); die Antwort an Mario in #786 (Entwurf im Chat, Bilder `docs/antworten/786/6/`) erst nach seinem OK posten; schreibt Mario zurück oder schickt sein Haus als Datei, dem Besitzer zeigen.
+- **5.41.4 #848, #849:** sein Test (252.2 bis 252.4); die Antwort an Mario in #786 (Bilder `docs/antworten/786/6/`) nach dem Merge gepostet (sein OK); schreibt Mario zurück oder schickt sein Haus als Datei, dem Besitzer zeigen.
 - **5.41.3 #844 Lichtschacht am Plateau, Dachrand:** sein Test (251.3). Den Dachrand findet er „cool“ (251.5 ✅). Antwort an Mario in #786 mit Vorher/Nachher geschrieben (auf seinen Wunsch, Bilder `docs/antworten/786/5/`); schreibt Mario zurück, dem Besitzer zeigen.
 - **Video-Anleitung Schritt 3** (die übrigen Videos mit Leiste auch mit „✨ Neu“, Plan in `docs/ideen-5.39`): erst wenn er es sagt (1.12.: „soll noch warten, erst wenn es von mir gesagt wird“).
 - **5.39.0 bis 5.41.2:** sein Test (245.2 bis 245.6, 246.2 bis 246.5, 247.2 bis 247.4, 248.2 bis 248.4, 250.2 bis 250.5); Mario (#786) zum Speicher.
