@@ -300,12 +300,13 @@ class Rec:
 
     def _box(self, loc, sel, wait=30.0):
         """the box of loc in view (CSS px); a thing that is not there yet or not shown (a list still loading, a menu still opening) is
-        waited for up to wait s, in short tries (as long as the old Playwright scroll with its retries waited: the English „flow“ found
-        its shutter list only after more than 10 s, 2026-12-01)"""
+        waited for up to wait s (as long as the old Playwright scroll with its retries waited: the English „flow“ found its shutter list
+        only after more than 10 s, 2026-12-01). A try may take all the time left: in a heavy 3D scene the page answers only between two
+        pictures, which can take more than 4 s (house-looks in German, 2026-12-01: the stair's fields were there, the answer was not)"""
         end, bb = time.time() + wait, None
         while True:
             try:
-                bb = loc.evaluate(self.BOX_JS, timeout=4000)
+                bb = loc.evaluate(self.BOX_JS, timeout=max(4000, (end - time.time()) * 1000))
             except Exception:
                 if time.time() > end:
                     raise
