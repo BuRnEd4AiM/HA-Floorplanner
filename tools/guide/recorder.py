@@ -336,24 +336,32 @@ class Rec:
 
     def move(self, x, y=None, ms=None, button=None, text=None, nth=0):
         """glide the pointer to (x, y) or to a thing of the page: the page gets every step (hover, dragging), the video a smooth curve.
-        A thing is measured again at the end of the glide; when it has moved (a panel or dialog still opening: a click measured too
-        early missed, 2026-12-01: roof-editor, flow, tabs, house-looks in German) the pointer follows it until it holds still"""
+        A thing is measured again half way (while the pointer glides on: in a heavy 3D scene a measurement takes a second, waiting for
+        it before every click made the videos longer); when it has moved (a panel or dialog still opening: a click measured too early
+        missed, 2026-12-01: roof-editor, flow, tabs, house-looks in German) the glide ends at its new place and the pointer follows it
+        until it holds still"""
         if y is not None:
-            return self._glide(x, y, ms, button)
+            self._glide(x, y, ms, button)
+            return
+
+        def again():
+            try:                                        # gone under the pointer (a menu that closes on hover): stay where it was
+                return self.at(sel, text=text, nth=nth, wait=2.0)
+            except Exception:
+                return None
+
         sel = x
         x, y = self.at(sel, text=text, nth=nth)
-        self._glide(x, y, ms, button)
+        if self._glide(x, y, ms, button, again):
+            return
         for _ in range(4):
-            try:                                        # gone under the pointer (a menu that closes on hover): stay where it was
-                nx, ny = self.at(sel, text=text, nth=nth, wait=2.0)
-            except Exception:
+            p = again()
+            if not p or (abs(p[0] - self.pos[0]) < 2 and abs(p[1] - self.pos[1]) < 2):
                 break
-            if abs(nx - x) < 2 and abs(ny - y) < 2:
-                break
-            x, y = nx, ny
-            self._glide(x, y, None, button)
+            self._glide(p[0], p[1], None, button)
 
-    def _glide(self, x, y, ms=None, button=None):
+    def _glide(self, x, y, ms=None, button=None, again=None):
+        """the glide itself; again() (half way) gives the target's place once more: True when it was still there"""
         x0, y0 = self.pos
         dist = math.hypot(x - x0, y - y0)
         if ms is None:
@@ -362,8 +370,15 @@ class Rec:
         t_start = time.time()
         span = ms / 1000 * self.slow
         # by the clock, not by a number of steps: one step of the mouse can take 100 ms while a software 3D view draws
+        still = False
         while True:
             u = min(1.0, (time.time() - t_start) / span)
+            if again and u >= 0.5:
+                p, again = again(), None
+                still = bool(p) and abs(p[0] - x) < 2 and abs(p[1] - y) < 2
+                if p and not still:
+                    x, y = p
+                u = min(1.0, (time.time() - t_start) / span)
             px, py = curve(x0, y0, x, y, u)
             if not self.phone or button:
                 self.pg.mouse.move(px, py)
@@ -372,6 +387,7 @@ class Rec:
             self.pg.wait_for_timeout(max(1, min(33 * self.slow, (span - (time.time() - t_start)) * 1000)))
         self.moves.append({"t0": t_a, "t1": self.now(), "x0": x0, "y0": y0, "x1": x, "y1": y})
         self.pos = (x, y)
+        return still
 
     def click(self, x, y=None, ms=None, hold=110, button="left", double=False, text=None, nth=0):
         """move there and click (a ring shows the click); x can be a selector (text: only the one with this text) or a locator"""
