@@ -12,6 +12,7 @@ A knowledge graph of the code is built at session start in graphify-out/.
   - A new <major>.<minor>.0 gets a picture: `python3 tools/timeline_photo.py` takes a photo of the demo as it is now (more photos: `--name dach --query "mode=edit"`), or put the example pictures in docs/ideen-<major>.<minor>/.
 - Branches are deleted on their own after the merge (workflow "Clean up branches"); to go on, restart the branch from main as usual.
 - The owner is not a developer: explain everything simply in German.
+- Times: always in his time, Germany (Europe/Berlin: winter UTC+1, summer UTC+2), e.g. "gegen 8:42 Uhr", never UTC (the owner's wish, 2026-12-01: "kannst du immer in meiner Zeit reden, weil ich bin ja in Deutschland"). Logs and tools give UTC: convert first.
 - Always say how to approve a pull request: open the link, "Merge pull request", "Confirm merge".
 - Document bugs as GitHub issues and close them when fixed (use "Fixes #n" in the PR).
 - Test results (the owner's wish, 2026-10-20): when he tests or asks what to test, ask with the AskUserQuestion tool (a choice in the chat to tap), never as a list he has to type back. One question per test number from docs/TESTPROTOKOLL.md (header = the number, e.g. "74.1"; the question says in short German what to do and what he should see), options "✅ Geht", "❌ Geht nicht", "⏭ Noch nicht getestet"; "Other" lets him write why. At most 4 questions per call: several rounds, the newest section first. Then enter the answers (✅/❌ (date), see "Test protocol"); a ❌ with his text becomes an issue.
