@@ -563,7 +563,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 249.2 bis 249.4 |
 | 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 4 | 0 | 250.2 bis 250.5 |
 | 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 4 | 0 | 1 | 0 | 251.3 |
-| **Zusammen** | **1483** | **2** | **186** | **92** | |
+| 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 0 | 0 | 4 | 0 | 252.1 bis 252.4 |
+| **Zusammen** | **1483** | **2** | **190** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3716,3 +3717,14 @@ Aus Marios Bildern in #786: das Plateau über den Lichtschächten aufgeschnitten
 | 251.3 | Dein Haus mit Plateau (oder Marios Haus): vorne und hinten an die Kellerfenster drehen | Wie 251.2, kein Loch neben der Hauswand | ❓ |
 | 251.4 | Demo: „Ganzes Haus“, von der Seite auf das Dach schauen (Traufe und Giebel) | Unter dem Dachrand ein dunkelrotes Band, das Dach ist kein dünner Strich mehr; an den Gauben auch | ✅ (2026-12-01, Claude, Demo) |
 | 251.5 | Dein Eindruck: gefällt dir der Dachrand so (Breite 20 cm, Farbe etwas dunkler als das Dach)? | Passt so, oder: breiter / schmaler / andere Farbe | ✅ (2026-12-01, „finde den Rand cool“) |
+
+## 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849)
+Aus Marios Antwort in #786 (01.12.): der First rückte zum Balkon; zwischen KG und EG eine Lücke, unten eine Steinmauer (die Mauer seines Plateaus).
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 252.1 | Unit-Tests `tests/roofover.test.mjs` (neu), `tests/roofs.test.mjs`; Browser-Test Teile `110_entrance`, `09_floors`, `106_garage_slab`, `93_plateau_more`, `10_roofs`, `66_gables` | Alles grün | ❓ |
+| 252.2 | Demo, Bearbeiten: im Obergeschoss hinten einen Balkon über die ganze Breite zeichnen, „Balkon / Dachterrasse“ und „Hausdach reicht darüber“ ankreuzen; dann „Ganzes Haus“ und von der Seite (auf den Giebel) schauen | Der First liegt über der Mitte des Hauses, nur hinten reicht das Dach über den Balkon; vorne ist der Überstand wie vorher | ❓ |
+| 252.3 | Demo: ein Haus mit Keller, unter „Grundstück“ „▲ Plateau unter das Haus“, Höhe 0,65; dann „Ganzes Haus“ von der Seite, einmal ohne und einmal mit „Ansicht“ → „Aufeinander“ | Zwischen Keller und Erdgeschoss keine große Lücke: unter dem Erdgeschoss ein Sockel in Fassadenfarbe, die Lücke (bzw. die Decke) so groß wie zwischen den anderen Etagen | ❓ |
+| 252.4 | Marios Haus (#786): bei der Etage „Dachstuhl“ „Größe selbst festlegen“ ausschalten | Der First in der Mitte, vorne der normale Überstand, hinten über den Balkon | ❓ |
+

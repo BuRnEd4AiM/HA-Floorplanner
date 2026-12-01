@@ -476,9 +476,9 @@ t("loft-ceiling",
   "hatch loft hatch storage under the roof how do I draw the loft")
 t("balcony-roof",
   "Balkon überdacht Dach über dem Balkon Balkondach Traufe über dem Balkon Dachüberstand Balkon unter dem Dach Loggia Regenschutz "
-  "Dach ausgespart Dach fehlt über Balkon Balkon hinten Obergeschoss Holzbalkon",
+  "Dach ausgespart Dach fehlt über Balkon Balkon hinten Obergeschoss Holzbalkon First nicht in der Mitte First verschoben Dach verschoben",
   "covered balcony roof over the balcony balcony roof eaves over the balcony roof overhang balcony under the roof loggia rain cover "
-  "roof left out roof missing over balcony balcony at the back upper floor wooden balcony")
+  "roof left out roof missing over balcony balcony at the back upper floor wooden balcony ridge not in the middle ridge moved off centre")
 t("floors-add",
   "Etage hinzufügen neue Etage Stockwerk hinzufügen Obergeschoss anlegen Dachgeschoss anlegen Keller anlegen "
   "Untergeschoss Geschoss Etage löschen Etage umbenennen Etagenhöhe",
