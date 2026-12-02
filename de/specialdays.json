@@ -1,0 +1,32 @@
+{
+ "id": "specialdays",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 3.71,
+   "de": "Unter „Abläufe“: „📅 Besondere Tage“.",
+   "en": "Under “Routines”: “📅 Special days”."
+  },
+  {
+   "t": 6.41,
+   "de": "Hier stehen deine Tage, mit dem nächsten Termin.",
+   "en": "Your days are listed here, with the next date."
+  },
+  {
+   "t": 8.01,
+   "de": "Unten kommen neue dazu, zum Beispiel die Feiertage.",
+   "en": "New ones are added at the bottom, for example the public holidays."
+  },
+  {
+   "t": 13.12,
+   "de": "In einem Ablauf sagt dann der Baustein „🎉 Besonderer Tag“, was an diesen Tagen anders ist.",
+   "en": "In a routine the block “🎉 Special day” then says what is different on those days."
+  }
+ ],
+ "duration": 17.79,
+ "version": "5.41.4",
+ "date": "2026-12-01",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

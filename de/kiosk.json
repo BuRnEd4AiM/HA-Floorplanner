@@ -1,0 +1,32 @@
+{
+ "id": "kiosk",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 4.44,
+   "de": "In den Einstellungen: „Wandtablet“.",
+   "en": "In the settings: “Wall tablet”."
+  },
+  {
+   "t": 8.3,
+   "de": "Die Startansicht: dorthin geht das Tablet nach einer Weile zurück. Die Anleitung zum Einrichten ist eine Zeile zum Aufklappen.",
+   "en": "The start view: the tablet goes back there after a while. How to set it up is a line that folds open."
+  },
+  {
+   "t": 12.48,
+   "de": "Weiter unten: der Bildschirmschoner, das Abdunkeln und das Aufwecken durch einen Bewegungsmelder.",
+   "en": "Further down: the screen saver, the dimming and waking up by a motion sensor."
+  },
+  {
+   "t": 17.88,
+   "de": "Und der 🧽 Putz-Knopf: am Tablet nimmt der Bildschirm dann eine halbe Minute keine Berührung an.",
+   "en": "And the 🧽 cleaning button: on the tablet the screen then ignores every touch for half a minute."
+  }
+ ],
+ "duration": 23.21,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

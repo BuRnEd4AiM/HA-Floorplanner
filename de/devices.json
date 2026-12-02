@@ -1,0 +1,32 @@
+{
+ "id": "devices",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe oben auf „Geräte“.",
+   "en": "Tap “Devices” at the top."
+  },
+  {
+   "t": 4.65,
+   "de": "Zuerst die Geräte mit schwacher Batterie.",
+   "en": "First the devices with a low battery."
+  },
+  {
+   "t": 5.85,
+   "de": "„An / offen“ zeigt, was gerade läuft oder offen ist.",
+   "en": "“On / open” shows what is running or open."
+  },
+  {
+   "t": 10.05,
+   "de": "Ein Tipp auf ein Gerät zeigt es im Haus.",
+   "en": "Tap a device to see it in the house."
+  }
+ ],
+ "duration": 15.66,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

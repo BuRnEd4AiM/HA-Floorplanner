@@ -1,0 +1,37 @@
+{
+ "id": "phone-dash",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Unter „Mehr“ eine Seite öffnen, zum Beispiel „Heute“.",
+   "en": "Open a page under “More”, “Today” for example."
+  },
+  {
+   "t": 5.66,
+   "de": "Oben rechts „✎ Bearbeiten“.",
+   "en": "“✎ Edit” on the top right."
+  },
+  {
+   "t": 8.66,
+   "de": "Karten mit ⠿ verschieben, mit 👁 ausblenden, „＋ Karte“ fügt eine hinzu – wie am Tablet.",
+   "en": "Move cards with ⠿, hide them with 👁, “＋ Card” adds one – as on a tablet."
+  },
+  {
+   "t": 12.88,
+   "de": "„🗂 Reiter“ zeigt alle Seiten zum Ordnen und „＋ Seite“.",
+   "en": "“🗂 Tabs” shows every page to order them and “＋ Page”."
+  },
+  {
+   "t": 16.5,
+   "de": "„✓ Fertig“ – und unten ist wieder die Leiste der App.",
+   "en": "“✓ Done” – and the app's bar is back at the bottom."
+  }
+ ],
+ "duration": 22.44,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

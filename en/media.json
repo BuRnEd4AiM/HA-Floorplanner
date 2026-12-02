@@ -1,0 +1,37 @@
+{
+ "id": "media",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Musik & TV“.",
+   "en": "Tap “Music & TV” at the bottom."
+  },
+  {
+   "t": 3.98,
+   "de": "Jeder Lautsprecher und Fernseher hat seine Karte.",
+   "en": "Every speaker and TV has its card."
+  },
+  {
+   "t": 5.19,
+   "de": "Pause und weiter:",
+   "en": "Pause and play:"
+  },
+  {
+   "t": 9.35,
+   "de": "Mit dem Schieber wird es lauter.",
+   "en": "The slider makes it louder."
+  },
+  {
+   "t": 12.09,
+   "de": "Ein Radiosender startet mit einem Tipp.",
+   "en": "A radio station starts with one tap."
+  }
+ ],
+ "duration": 16.34,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

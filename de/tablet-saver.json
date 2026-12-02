@@ -1,0 +1,47 @@
+{
+ "id": "tablet-saver",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 7.75,
+   "de": "Der Bildschirmschoner: das Haus dreht sich, die Etagen nacheinander, eine große Uhr oder schwarz.",
+   "en": "The screen saver: the house turns, the floors in turn, a big clock or black."
+  },
+  {
+   "t": 11.43,
+   "de": "„Starten nach“: so viele Minuten ohne Berührung.",
+   "en": "“Start after”: this many minutes without a touch."
+  },
+  {
+   "t": 14.66,
+   "de": "Ausprobieren: „Bildschirmschoner jetzt zeigen“.",
+   "en": "Try it: “Show the screen saver now”."
+  },
+  {
+   "t": 18.24,
+   "de": "Uhrzeit, Datum und Wetter. Sie rückt jede Minute ein Stück, damit sich nichts einbrennt.",
+   "en": "Time, date and the weather. It moves a little every minute so nothing burns in."
+  },
+  {
+   "t": 20.84,
+   "de": "Eine Berührung weckt den Bildschirm.",
+   "en": "A touch wakes the screen."
+  },
+  {
+   "t": 27.3,
+   "de": "Abdunkeln: nach Sonnenstand, nach Uhrzeit oder immer, wenn niemand tippt.",
+   "en": "Dimming: by the sun, by the clock or always when nobody touches it."
+  },
+  {
+   "t": 30.91,
+   "de": "Wie dunkel, und auf Wunsch mit Uhr.",
+   "en": "How dark, and with a clock if you like."
+  }
+ ],
+ "duration": 47.85,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

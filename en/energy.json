@@ -1,0 +1,32 @@
+{
+ "id": "energy",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Energie“.",
+   "en": "Tap “Energy” at the bottom."
+  },
+  {
+   "t": 4.36,
+   "de": "Oben: Verbrauch, vom Dach, aus dem Netz und die Kosten.",
+   "en": "At the top: usage, from the roof, from the grid and the costs."
+  },
+  {
+   "t": 6.16,
+   "de": "Die Balken zeigen jede Stunde: orange vom Dach, blau aus dem Netz.",
+   "en": "The bars show every hour: orange from the roof, blue from the grid."
+  },
+  {
+   "t": 8.47,
+   "de": "„Woche“, „Monat“ oder „Jahr“ zeigt längere Zeiten.",
+   "en": "“Week”, “Month” or “Year” shows longer times."
+  }
+ ],
+ "duration": 15.23,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "open",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Rot oben: so viele Fenster und Türen sind offen.",
+   "en": "Red at the top: this many windows and doors are open."
+  },
+  {
+   "t": 4.56,
+   "de": "Tippe auf ein Fenster: das Bild zeigt, wo es ist.",
+   "en": "Tap a window: the picture shows where it is."
+  }
+ ],
+ "duration": 10.75,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

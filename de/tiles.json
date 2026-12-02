@@ -1,0 +1,32 @@
+{
+ "id": "tiles",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Unten stehen Kacheln für deine Favoriten und Räume.",
+   "en": "Tiles for your favourites and rooms are at the bottom."
+  },
+  {
+   "t": 2.92,
+   "de": "Ein Tipp auf eine Lampe schaltet sie.",
+   "en": "Tap a lamp to switch it."
+  },
+  {
+   "t": 6.5,
+   "de": "Ein Tipp auf einen Raum öffnet ihn.",
+   "en": "Tap a room to open it."
+  },
+  {
+   "t": 11.09,
+   "de": "Mit ☆ auf einer Geräte-Karte wird etwas zum Favoriten.",
+   "en": "☆ on a device card makes something a favourite."
+  }
+ ],
+ "duration": 13.69,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

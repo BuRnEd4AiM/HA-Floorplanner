@@ -1,0 +1,42 @@
+{
+ "id": "room-temp-source",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 4.36,
+   "de": "Den Raum anklicken, hier das Wohnzimmer.",
+   "en": "Click the room, here the living room."
+  },
+  {
+   "t": 7.21,
+   "de": "Hier messen ein Thermostat, ein Sensor und ein Lichtschalter, der von sich selbst warm wird.",
+   "en": "Here a thermostat, a sensor and a light switch measure; the switch is warm from itself."
+  },
+  {
+   "t": 10.32,
+   "de": "„Automatisch“: das Mittel der Sensoren, mit dem warmen Schalter zu hoch.",
+   "en": "“Automatic”: the mean of the sensors, too high with the warm switch."
+  },
+  {
+   "t": 13.29,
+   "de": "„Thermostat“: nur, was das Thermostat misst. Die anderen Sensoren bleiben, zählen hier aber nicht.",
+   "en": "“Thermostat”: only what the thermostat measures. The other sensors stay but do not count here."
+  },
+  {
+   "t": 16.44,
+   "de": "Oder genau einen Sensor wählen. Gibt es einen Feuchte-Sensor, geht „Luftfeuchte von“ genauso.",
+   "en": "Or pick exactly one sensor. With a humidity sensor, “Humidity from” works the same way."
+  },
+  {
+   "t": 19.59,
+   "de": "Schild, Kachel, Farben und 🌡 Klima zeigen jetzt diesen Wert.",
+   "en": "The label, the tile, the colours and 🌡 Climate now show this value."
+  }
+ ],
+ "duration": 25.11,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": "classic",
+ "ui": "classic"
+}

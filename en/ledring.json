@@ -1,0 +1,32 @@
+{
+ "id": "ledring",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Im Schlafzimmer läuft ein LED-Ring unter der Decke.",
+   "en": "An LED ring runs under the ceiling in the bedroom."
+  },
+  {
+   "t": 5.04,
+   "de": "Tippe auf seine Kugel.",
+   "en": "Tap its ball."
+  },
+  {
+   "t": 7.22,
+   "de": "Jeder Abschnitt lässt sich einzeln schalten …",
+   "en": "Every section can be switched on its own …"
+  },
+  {
+   "t": 11.89,
+   "de": "… oder der ganze Ring bekommt eine Farbe.",
+   "en": "… or the whole ring gets a colour."
+  }
+ ],
+ "duration": 16.2,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

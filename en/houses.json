@@ -1,0 +1,52 @@
+{
+ "id": "houses",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Oben steht, welches Haus du siehst.",
+   "en": "At the top it says which house you see."
+  },
+  {
+   "t": 5.94,
+   "de": "Ein anderes Haus, mit eigenen Etagen, Geräten und eigenem Strom.",
+   "en": "Another house, with its own floors, devices and power."
+  },
+  {
+   "t": 7.55,
+   "de": "Rechts unter „Häuser“: „+ Neues Haus“ fängt mit einem leeren Plan an.",
+   "en": "On the right under “Houses”: “+ New house” starts with an empty plan."
+  },
+  {
+   "t": 12.6,
+   "de": "„Duplizieren“ macht eine Kopie, „Umbenennen“ gibt ihm einen neuen Namen.",
+   "en": "“Duplicate” makes a copy, “Rename” gives it a new name."
+  },
+  {
+   "t": 16.69,
+   "de": "Zurück zum ersten Haus.",
+   "en": "Back to the first house."
+  },
+  {
+   "t": 21.08,
+   "de": "„Nachbarhaus“: ein anderes Haus der Liste steht daneben, hier rechts vorne.",
+   "en": "“Neighbour house”: another house of the list stands beside it, here at the front right."
+  },
+  {
+   "t": 24.4,
+   "de": "Lage, Drehung und Höhe stellst du hier ein, zum Beispiel 30° gedreht.",
+   "en": "Set its position, rotation and height here, for example turned by 30°."
+  },
+  {
+   "t": 29.66,
+   "de": "Bearbeiten kannst du es, wenn du oben zu ihm wechselst.",
+   "en": "To edit it, switch to it at the top."
+  }
+ ],
+ "duration": 37.96,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

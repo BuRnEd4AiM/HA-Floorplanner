@@ -1,0 +1,37 @@
+{
+ "id": "move",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Klicke ein Möbel an, zum Beispiel das Sofa.",
+   "en": "Click a piece of furniture, for example the sofa."
+  },
+  {
+   "t": 2.19,
+   "de": "Ziehen verschiebt es.",
+   "en": "Dragging moves it."
+  },
+  {
+   "t": 4.66,
+   "de": "Q und E drehen es.",
+   "en": "Q and E turn it."
+  },
+  {
+   "t": 6.03,
+   "de": "Entf löscht es …",
+   "en": "Del deletes it …"
+  },
+  {
+   "t": 7.14,
+   "de": "… und ↶ holt es zurück.",
+   "en": "… and ↶ brings it back."
+  }
+ ],
+ "duration": 15.78,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": "classic",
+ "ui": "classic"
+}

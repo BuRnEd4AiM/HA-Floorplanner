@@ -1,0 +1,37 @@
+{
+ "id": "house-check",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Unten „Haus-Check“.",
+   "en": "“House check” at the bottom."
+  },
+  {
+   "t": 3.92,
+   "de": "Oben, was dringend ist: leere Batterien, Geräte offline, fällige Wartung.",
+   "en": "At the top what is urgent: empty batteries, devices offline, maintenance due."
+  },
+  {
+   "t": 6.12,
+   "de": "Ein Tipp auf ein Gerät zeigt es im Haus. Darunter, was bald kommt: schwacher Funk, Updates.",
+   "en": "A tap on a device shows it in the house. Below what comes soon: weak radio, updates."
+  },
+  {
+   "t": 9.31,
+   "de": "Vorschläge für deine Geräte: ＋ macht eine Erinnerung daraus.",
+   "en": "Suggestions for your devices: ＋ makes a reminder of it."
+  },
+  {
+   "t": 12.13,
+   "de": "„✓ Erledigt“ startet die Zeit neu.",
+   "en": "“✓ Done” starts the time anew."
+  }
+ ],
+ "duration": 15.56,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

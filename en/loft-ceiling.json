@@ -1,0 +1,37 @@
+{
+ "id": "loft-ceiling",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Die Etage „Dachstuhl“ über dem Dachgeschoss. Werkzeug „Raum“: hier zeichnest du die Decke ein.",
+   "en": "The floor “Roof” over the attic storey. Tool “Room”: here you draw the ceiling."
+  },
+  {
+   "t": 2.84,
+   "de": "Nur so weit, wie die Betondecke geht, z. B. vorne: die vier Ecken, dann wieder die erste.",
+   "en": "Only as far as the concrete ceiling goes, e.g. at the front: the four corners, then the first again."
+  },
+  {
+   "t": 13.37,
+   "de": "Der Raum sagt rechts, was er ist: die Decke über dem Dachgeschoss, an den Dachschrägen abgeschnitten.",
+   "en": "The room says on the right what it is: the ceiling over the attic storey, cut at the slopes."
+  },
+  {
+   "t": 20.47,
+   "de": "Im 3D-Bild von der Seite: die Decke liegt auf dem Dachgeschoss, zwischen den Dachschrägen.",
+   "en": "In 3D from the side: the ceiling lies on the attic storey, between the slopes."
+  },
+  {
+   "t": 27.06,
+   "de": "Von vorne bleibt das Dach zu: nichts ragt hinaus.",
+   "en": "From the front the roof stays closed: nothing sticks out."
+  }
+ ],
+ "duration": 31.08,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": "classic",
+ "ui": "classic"
+}

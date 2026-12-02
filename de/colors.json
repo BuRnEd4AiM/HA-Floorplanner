@@ -1,0 +1,37 @@
+{
+ "id": "colors",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Unten wählst du, was die Räume zeigen.",
+   "en": "At the bottom you choose what the rooms show."
+  },
+  {
+   "t": 5.23,
+   "de": "„Temp.“: warme Räume rot, kühle blau.",
+   "en": "“Temp.”: warm rooms red, cool rooms blue."
+  },
+  {
+   "t": 6.43,
+   "de": "„Feuchte“ zeigt die Luftfeuchte.",
+   "en": "“Humidity” shows the humidity."
+  },
+  {
+   "t": 10.86,
+   "de": "„CO₂“ zeigt, wo gelüftet werden sollte.",
+   "en": "“CO₂” shows where you should open a window."
+  },
+  {
+   "t": 15.28,
+   "de": "„Normal“ zeigt wieder das Haus, wie es ist.",
+   "en": "“Normal” shows the house as it is again."
+  }
+ ],
+ "duration": 20.27,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

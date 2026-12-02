@@ -1,0 +1,32 @@
+{
+ "id": "usedby",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Zum Beispiel beim Thermostat: unten „Klima“.",
+   "en": "For example with a thermostat: “Climate” at the bottom."
+  },
+  {
+   "t": 4.23,
+   "de": "Am Wohnzimmer: „🔎 Wird benutzt“.",
+   "en": "At the living room: “🔎 Used by”."
+  },
+  {
+   "t": 7.96,
+   "de": "Die Liste zeigt alles, was dieses Gerät schaltet: Automationen, Skripte, Szenen und Heiz-Regeln, und ob sie gerade laufen.",
+   "en": "The list shows everything that switches this device: automations, scripts, scenes and heating rules, and whether they run right now."
+  },
+  {
+   "t": 10.77,
+   "de": "Das 🔎 gibt es auch auf der Karte jedes Geräts im Haus.",
+   "en": "The 🔎 is also on the card of every device in the house."
+  }
+ ],
+ "duration": 14.27,
+ "version": "5.41.5",
+ "date": "2026-12-02",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}
