@@ -96,6 +96,18 @@ export function cutAtRoof(m, uniforms) {
   m.needsUpdate = true;
 }
 
+/** the same cut for a ShaderMaterial of our own (roomlight.js: the hologram floor, the light pool and the light on the walls of a room):
+ *  its shaders get the varying and the test at the start of main (#786: a room on the roof floor, the loft, ends at the slopes) */
+export function cutShaderAtRoof(m, uniforms) {
+  m.userData.attic = uniforms.atticNP.value; m.userData.atticU = uniforms;
+  Object.assign(m.uniforms, uniforms);
+  m.vertexShader = `varying vec3 vAtticPos;\n${m.vertexShader.replace(/void main\(\)\s*\{/, (s) => `${s}\n  vAtticPos = (modelMatrix * vec4(position, 1.0)).xyz;`)}`;
+  m.fragmentShader = `${HEAD}\n${m.fragmentShader.replace(/void main\(\)\s*\{/, (s) => `${s}${CUT}`)}`;
+  m.needsUpdate = true;
+}
+/** cut any material at the roof: three's own (cutAtRoof) or one of our ShaderMaterials (cutShaderAtRoof) */
+export const cutAnyAtRoof = (m, uniforms) => (m.isShaderMaterial ? cutShaderAtRoof(m, uniforms) : cutAtRoof(m, uniforms));
+
 /* Only over one room: the roof over a focused room is drawn see-through, cut to the room's outline (a point-in-polygon test per pixel,
  * the same as pointInPoly in roomclip.js). */
 export const MAX_POLY = 32;

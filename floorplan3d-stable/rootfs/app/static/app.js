@@ -481,7 +481,7 @@ const roofsUi = initRoofs({
 });
 const roofBox = (i) => roofsUi.box(i), autoRoofBox = (i) => roofsUi.autoBox(i), roofList = (i) => roofsUi.list(i);
 /* moving roofs on the open roof floor (#255); the code lives in roofmove.js */
-const roofRectsHere = () => roofRects(floor(), autoRoofBox(floorIdx));
+const roofRectsHere = () => roofRects(floor(), autoRoofBox(floorIdx), roofsUi.spec(floorIdx));
 const roofRectOf = (id) => roofRectsHere().find((r) => r.id === id) || null;
 function moveRoofBy(id, dx, dz) { return moveRoof(floor(), id, dx, dz, autoRoofBox(floorIdx)); }
 const roofParts = new Map();          // roof id -> its drawn meshes (the roof and its dormers) on the open roof floor
@@ -559,8 +559,9 @@ function build() {
   }
   if ((houseMode || floorIdx >= groundIdx()) && !iso && shownAreas().length) {   // the areas of the plot (#538): yard, terrace, drive ... on the ground
     const hf = terrainHere(), shown = shownAreas();              // on a slope they lie on the ground, a plateau stays level (#629); one building: its plateau
-    buildYards(world, shown, { y: withEarth ? -0.014 : -0.034, holo, low: perfParam === 'low', clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings() });
-    buildPlateaus(world, shown, { y: withEarth ? -0.014 : -0.034, holo, clip: earth.cut() ? earth.plane : null, hf });   // their walls or banks (#566)
+    const gf = houseMode || floorIdx === groundIdx() ? shownLayout().floors[groundIdx()] : null;   // its rooms drawn (not dimmed): no area under their floors
+    buildYards(world, shown, { y: withEarth ? -0.014 : -0.034, holo, low: perfParam === 'low', clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings(), rooms: (gf?.rooms || []).map((r) => r.points) });
+    buildPlateaus(world, shown, { y: withEarth ? -0.014 : -0.034, holo, clip: earth.cut() ? earth.plane : null, hf, wells: lightWells.rings() });   // their walls or banks (#566), round the light wells (#844)
   }
   if (tool === 'plot') plotUi.render();
   const stacked = floorsMode(settings, houseMode) === 'stacked' && !iso;   // like a real house: ceilings between the floors (housefloors.js)
@@ -585,7 +586,7 @@ function build() {
     }
     const roofsHere = f.kind === 'roof' ? roofList(i) : null;
 
-    const part = { holo, ghost, iso, labels: labelsHere, holes, stack, i };   // rooms, floor opening rims and blocks: floorbuild.js
+    const part = { holo, ghost, iso, labels: labelsHere, holes, stack, i, roofClip: f.kind === 'roof' ? roofsUi.wallClip(i) : null };   // rooms, floor opening rims and blocks: floorbuild.js; the loft ends at the slopes (#786)
     floorBuild.slab(g, f, i, { ...part, edge: edgeMaterial });
     floorBuild.rooms(g, f, part);
     floorBuild.holeRims(g, f, part);
@@ -2067,7 +2068,7 @@ function applySettings(prev = {}) {
 initBackups({ t, commitSettings, prepare: async () => { if (!settingsStore.loaded()) await loadSettings(); settingsStore.fill(); },
   onOpen: () => timeline.renderSetDays() });                       // 🗄️ backup dialog in the top bar (backups.js, #321)
 initVersion({ t, active: () => !isLive() && !!settings.updateCheck, auto: () => !isLive() });   // the browser check: not at the start (version.js)
-initGuide({ $, t, lang: () => currentLanguage() });                 // 🎬 video guide in the top bar (guideui.js, only for editors)
+initGuide({ $, t, lang: () => currentLanguage(), ui: () => uiV2?.shown() });   // 🎬 video guide in the top bar (guideui.js, only for editors)
 
 /* ================= Data loading ================= */
 async function loadAreas() { let a; [a, batteryOf, signals] = await Promise.all([fetchAreas(), fetchBatteries(), fetchSignals()]); ({ areas, areaOf } = a); buildingScope.load(); radio.update(); }   // Home Assistant's areas and which entity is in which (livechannel.js)
@@ -2284,7 +2285,7 @@ if (params.get('debug')) {
       g?.traverse((m) => [].concat(m.material || []).forEach((x) => { if (x.color) out.set(x.uuid, { color: `#${x.color.getHexString()}`, map: !!x.map }); }));
       return { mats: [...out.values()], tint: Object.fromEntries((g?.userData.tint || []).map(({ k, base }) => [k, `#${base.toString(16).padStart(6, '0')}`])) };
     },
-    roofMeshes: () => { const out = []; scene.traverse((o) => { if (o.userData?.roofPart) { const w = new THREE.Vector3(); o.getWorldPosition(w); out.push({ tag: o.userData.roofPart, y: +w.y.toFixed(3), tris: (o.geometry?.attributes?.position?.count || 0) / 3, part: o.userData.dormerPart || (o.userData.skylightPart ? `skylight-${o.userData.skylightPart}` : null) || (o.userData.gableWall ? 'gablewall' : null), box: ((b3) => [b3.min.x, b3.max.x, b3.min.z, b3.max.z].map((v) => +v.toFixed(3)))(new THREE.Box3().setFromObject(o)) }); } }); return out; },
+    roofMeshes: () => { const out = []; scene.traverse((o) => { if (o.userData?.roofPart) { const w = new THREE.Vector3(); o.getWorldPosition(w); out.push({ tag: o.userData.roofPart, y: +w.y.toFixed(3), tris: (o.geometry?.attributes?.position?.count || 0) / 3, part: o.userData.dormerPart || (o.userData.skylightPart ? `skylight-${o.userData.skylightPart}` : null) || (o.userData.gableWall ? 'gablewall' : null) || (o.userData.roofEdge ? 'edge' : null), box: ((b3) => [b3.min.x, b3.max.x, b3.min.z, b3.max.z].map((v) => +v.toFixed(3)))(new THREE.Box3().setFromObject(o)) }); } }); return out; },
     heatGlow: (id) => registry.get(id)?.userData.heat?.[0]?.emissiveIntensity ?? -1,
     cutInfo: () => cutawayWalls.map((c) => ({ id: c.group.userData.id, n: c.n, fade: c.fade ?? 1, low: c.low })), camAt: (x, y, z, tx = controls.target.x, tz = controls.target.z, ty = controls.target.y) => { controls.target.set(tx, ty, tz); camera.position.set(x, y, z); controls.update(); },   // for tests (ty: the height looked at, for pictures)
     liveHitAt: (x, y) => { const h = pickHit({ clientX: x, clientY: y }); return h ? { kind: h.data.kind, id: h.data.id, ball: !!h.data.tapBall } : null; },   // ball: a tap ball or a heater's temperature was hit
@@ -2313,7 +2314,7 @@ if (params.get('debug')) {
     shutterScales: (id) => [].concat(registry.get(id)?.userData.shutter || []).map((p) => +p.userData.target.toFixed(4)),   // every part of a door's / window's roller shutters (#779), for tests
     liveOk: () => liveChan.ok(),
     underFloors: (id) => { let ok = false; registry.get(id)?.traverse((o) => { if (o.isMesh) ok = o.renderOrder < 0 && [].concat(o.material).every((m) => !m.depthWrite); }); return ok; },
-    bounds: () => floorBounds(), roofBox: (i) => roofBox(i),
+    bounds: () => floorBounds(), roofBox: (i) => roofBox(i), roofSpec: (i) => roofsUi.spec(i),
     switchFloor: (i) => switchFloor(i),
     blockOpen: (id) => { const sh = [].concat(registry.get(id)?.geometry?.parameters?.shapes || []); return sh.length > 1 || sh.some((x) => x.holes.length > 0); },
     solidShape: (id) => { let ok = false; registry.get(id)?.traverse((o) => { if (o.isMesh && [].concat(o.material).some((m) => !m.transparent || m.opacity > 0.3)) ok = true; }); return ok; },

@@ -6,6 +6,7 @@ import { SURFACES, cleanAreas, surfaceFinish, surfaceColor } from './yard.js';
 import { finishMaterial } from './finishtex.js';
 import { floorUVs } from './floortex.js';
 import { cleanRise } from './levels.js';
+import { wellsThrough } from './lightwell.js';
 import { drapeGeometry } from './terrain3d.js';
 import polygonClipping from './vendor/polygon-clipping.js';
 
@@ -30,10 +31,14 @@ function shapesOf(points, wells) {
 /** lay the areas into parent. y: the height of the ground; holo: the hologram theme (only a faint colour); low: the "fast" mode (no
  *  pattern); clip: the plane that cuts the earth open, or null; hf: on a slope the height of the ground (x, z) => h (terrain.js, #629): an
  *  area follows it, a plateau stays level. wells: the outlines of the light wells (#786, lightwell3d.js): an area has a hole over them.
- *  Returns the meshes */
-export function buildYards(parent, areas, { y = 0, holo = false, low = false, clip = null, hf = null, wells = [] } = {}) {
+ *  rooms: the outlines of the rooms of the ground floor when it is drawn: an area has a hole under them too, the floor of the room lies
+ *  there (else a lawn or the top of a plateau under a room showed through its floor from the side, the owner 2026-11-30: „er geht auch in
+ *  Räume rein“). Returns the meshes */
+export function buildYards(parent, areas, { y = 0, holo = false, low = false, clip = null, hf = null, wells = [], rooms = [] } = {}) {
+  const inner = rooms.filter((r) => Array.isArray(r) && r.length > 2), cut = [...wells, ...inner];
   return cleanAreas(areas).map((a, i) => {
-    let geo = new THREE.ShapeGeometry(shapesOf(a.points, wells)).rotateX(-Math.PI / 2);
+    const here = cleanRise(a.rise) ? [...wellsThrough(a.points, a.rise, wells), ...inner] : cut;   // a plateau only where a well reaches up through it (#844)
+    let geo = new THREE.ShapeGeometry(shapesOf(a.points, here)).rotateX(-Math.PI / 2);
     if (hf && !cleanRise(a.rise)) { const flat = geo; geo = drapeGeometry(flat, hf); flat.dispose(); }
     const s = SURFACES[a.surface], fin = holo ? null : surfaceFinish(a.surface);
     let m;

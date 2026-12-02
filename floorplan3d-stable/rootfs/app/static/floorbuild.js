@@ -9,7 +9,7 @@ import { stairLocal, polyToWorld, stairFloors, storeysShown, storeyH, cleanStair
 import { inIso, deviceInIso, clipWallToRoom, wallPieces } from './roomclip.js';
 import { buildWall, wallLength } from './walls.js';
 import { miterEnds } from './wallmiter.js';
-import { atticUniforms, cutAtRoof } from './atticclip.js';
+import { atticUniforms, cutAtRoof, cutAnyAtRoof } from './atticclip.js';
 import { roomsOfWall } from './attic.js';
 import { solarPose, groundFn } from './solarroof.js';
 import { addPickProxy, underFloors, holoify } from './modelfx.js';
@@ -67,34 +67,53 @@ export function initFloorBuild(ctx) {
   /** a group in g lifted by h (g itself when nothing is lifted) */
   const liftGroup = (g, h) => { if (!h) return g; const lg = new THREE.Group(); lg.position.y = h; g.add(lg); return lg; };
   /** stacked (housefloors.js): the ceiling floor f stands on, from the top of the walls below up to its floor, in the outline of the floor
-   *  (its walls with their thickness, rooms and blocks), with its stairwells and floor openings left open; its edge closes the facade */
+   *  (its walls with their thickness, rooms and blocks), with its stairwells and floor openings left open; its edge closes the facade. On
+   *  the roof floor (o.roofClip, the loft) it is the ceiling over the storey below only where rooms are drawn (a concrete ceiling over the
+   *  front part of a Dachgeschoss, #786), cut where it meets the slopes: it stuck out of the roof.
+   *  The ground floor on a plateau over a basement stands the plateau's height higher than its storey (#713): under the ceiling (stacked)
+   *  or under its floor (not stacked: no ceilings, the gap to the floor below as under every floor) a plinth in the colour of the facade
+   *  fills that height, the basement's outer wall going on up to the ground floor (Mario, #786, 2026-12-01: "zwischen KG und EG eine
+   *  Lücke", "die Wände von oben bis unten durchgängig verputzt"; before, the gap was the plateau's height wider without the ceilings, and
+   *  a thick grey ceiling with them) */
   function slab(g, f, i, o) {
-    if (!o.stack?.slab) return;
-    const d = slabDepth(ctx.floorH(), ctx.settings().wallHeight);
-    if (!d) return;
+    const ceiling = !!o.stack?.slab;
+    if (!ceiling && (o.stack || o.iso || !slabExtra(i, gi(), 1))) return;   // stacked but on no ceiling; an isolated room; not stacked: only that ground floor
+    const d = ceiling ? slabDepth(ctx.floorH(), ctx.settings().wallHeight) : 0;
+    if (ceiling && !d && !slabExtra(i, gi(), 1)) return;
     let rings = houseFootprint([f], 0);
     if (!rings.length) rings = [...f.rooms, ...(f.blocks || [])].filter((r) => r.points.length >= 3).map((r) => r.points);
     rings = withoutParts(rings, ctx.freeParts?.(i));               // where a balcony hangs free it has a plate of its own (balcony3d.js, #646), also a part of a terrace (#703)
     const up = upOf(f, i), byLift = new Map();                    // a building on a plateau: its ceiling goes up with it (#566)
+    if (!ceiling && !up.any) return;
     rings.forEach((ring) => {
       const h = up.any ? up.ground(...innerPoint(ring)) : 0;
       const pieces = i === gi() ? slabPieces(f, ring, h) : [{ lift: h, ring, holes: [] }];   // a garage on the lawn: its piece stays down (5.28.5)
       pieces.forEach((pc) => byLift.set(pc.lift, [...(byLift.get(pc.lift) || []), pc]));
     });
+    const cut = o.roofClip ? atticUniforms(o.roofClip) : null;
+    /** one plate from `bottom` (under the floor of its storey) `depth` deep, in material mat; edge lines in the hologram */
+    const plate = (shapes, depth, bottom, mat, tag) => {
+      const eg = new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: false, curveSegments: 1 });
+      eg.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(eg, mat);
+      m.position.y = bottom;
+      m.castShadow = m.receiveShadow = !o.holo;
+      m.userData[tag] = true;
+      if (cut) cutAtRoof(m.material, cut);
+      if (o.holo && o.edge) {
+        const em = cut ? o.edge.clone() : o.edge;                  // (the edge material is shared: the cut one is a copy)
+        if (cut) cutAtRoof(em, cut);
+        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg, 30), em));
+      }
+      g.add(m);
+    };
+    const holoMat = () => new THREE.MeshBasicMaterial({ color: 0x1a5fcf, transparent: true, opacity: o.ghost ? 0.06 : 0.35, depthWrite: false });
     byLift.forEach((list, lift) => {
       const shapes = list.flatMap((pc) => floorShapes(pc.ring, [...pc.holes, ...(o.holes || [])]));
       if (!shapes.length) return;
       const extra = slabExtra(i, gi(), lift);                      // the ground floor on a plateau over a basement: down to its walls (#713)
-      const eg = new THREE.ExtrudeGeometry(shapes, { depth: d + extra, bevelEnabled: false, curveSegments: 1 });
-      eg.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(eg, o.holo
-        ? new THREE.MeshBasicMaterial({ color: 0x1a5fcf, transparent: true, opacity: o.ghost ? 0.06 : 0.35, depthWrite: false })
-        : ctx.mat('#cbc4b8', o.ghost));
-      m.position.y = -d - extra - 0.003 + lift;                  // just under the room floors
-      m.castShadow = m.receiveShadow = !o.holo;
-      m.userData.slab = true;
-      if (o.holo && o.edge) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg, 30), o.edge));
-      g.add(m);
+      if (d) plate(shapes, d, -d - 0.003 + lift, o.holo ? holoMat() : ctx.mat('#cbc4b8', o.ghost), 'slab');   // just under the room floors
+      if (extra >= 0.01) plate(shapes, extra, -d - extra - 0.003 + lift, o.holo ? holoMat() : ctx.mat(facadeOf(ctx.settings()).wall, o.ghost), 'plinth');
     });
   }
   /** stacked: the room names, value labels, balls and offline signs of a floor that lies under another one are hidden by what is in front
@@ -136,6 +155,8 @@ export function initFloorBuild(ctx) {
    *  floor's index: a plateau does not lift a basement, #713) } */
   function rooms(g, f, o) {
     const { holo, ghost, iso } = o, up = upOf(f, o.i);
+    const cut = o.roofClip ? atticUniforms(o.roofClip) : null;   // the roof floor (the loft): a room's floor and light end at the slopes (#786)
+    const cutAll = (...ms) => { if (cut) ms.forEach((x) => cutAnyAtRoof(x.material, cut)); };
     f.rooms.forEach((r) => {
       if (r.points.length < 3) return;
       if (iso && !ghost && r.id !== iso.id) return;
@@ -152,6 +173,7 @@ export function initFloorBuild(ctx) {
       const lift = up.room(r), raise = cleanRaise(r.raise);       // on a plateau, a floor higher or lower than the storey (levels.js, #566)
       m.position.y = 0.01 + lift;
       m.receiveShadow = true;
+      cutAll(m);
       g.add(m);
       if (raise) podium(g, shape, raise, lift, holo, ghost);
       if (r.terrace) {                                              // a balcony or a roof terrace (#646, balcony3d.js)
@@ -163,6 +185,7 @@ export function initFloorBuild(ctx) {
       if (!holo) {                                   // solid themes: the light pool lies on the floor as a separate layer
         glow = new THREE.Mesh(geo, ctx.roomLightMat('glow'));
         glow.position.y = 0.014 + lift; glow.renderOrder = 1; glow.visible = false; glow.userData.ghost = ghost;
+        cutAll(glow);
         g.add(glow);
       }
       {                                              // coloured "air" that tints the room's inner walls when a light is on
@@ -172,12 +195,14 @@ export function initFloorBuild(ctx) {
         wash.position.y = lift;
         wash.userData.ghost = ghost;
         wash.renderOrder = 1;
+        cutAll(wash);
         g.add(wash);
       }
       ctx.roomMeshes.set(r.id, { mesh: m, room: r, wash, glow, f, ghost });
       if (!ghost && ctx.alerts.hasRoom(r.id)) {      // a warning in this room: the floor pulses red
         const pm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }));
         pm.position.y = 0.03 + lift; pm.renderOrder = 2;
+        cutAll(pm);
         g.add(pm); ctx.alerts.pulses.push(pm.material);
       }
       if (!ghost) {

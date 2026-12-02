@@ -4,6 +4,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { plateausOf, cleanRise, offsetPoly, WALL_LOOKS, LEVELS } from './levels.js';
 import { plateauWall } from './terrain3d.js';
+import { plateauOutline } from './lightwell.js';
 
 const TEX_M = 1.2;                         // one picture of the wall covers 1.2 x 1.2 m
 const textures = new Map();
@@ -79,8 +80,9 @@ function bandTo(a, ya, b, yb) {
 
 /** lay the edges of the plateaus into parent. y: the height of the lawn; holo: the hologram theme; clip: the plane that cuts the earth open,
  *  or null; hf: on a slope the height of the ground (x, z) => h (#629): the top stays level, the wall reaches down to the ground (or up to
- *  it where the slope lies higher), a bank runs down to the ground. Returns the meshes */
-export function buildPlateaus(parent, areas, { y = 0, holo = false, clip = null, hf = null } = {}) {
+ *  it where the slope lies higher), a bank runs down to the ground. wells: the light wells (lightwell3d.js rings()): the edge goes round
+ *  one that reaches up through the plateau and out beyond it, its cover stones leave it open (#844). Returns the meshes */
+export function buildPlateaus(parent, areas, { y = 0, holo = false, clip = null, hf = null, wells = [] } = {}) {
   const out = [];
   const add = (geo, mat, extra = {}) => {
     if (clip) [].concat(mat).forEach((m) => { m.clippingPlanes = [clip]; });
@@ -91,7 +93,7 @@ export function buildPlateaus(parent, areas, { y = 0, holo = false, clip = null,
     return m;
   };
   plateausOf(areas).forEach((a) => {
-    const h = cleanRise(a.rise), pts = a.points, top = y + h, look = WALL_LOOKS[a.wall] || WALL_LOOKS.stone;
+    const h = cleanRise(a.rise), { outline: pts, holes } = plateauOutline(a.points, a.rise, wells), top = y + h, look = WALL_LOOKS[a.wall] || WALL_LOOKS.stone;
     if (a.edge === 'slope' && hf) {                           // on a slope: a bank down to the ground at every point of its edge, a step of lawn where the ground lies higher
       const ring = densify(pts), out = offsetPoly(ring, 1);
       const foot = ring.map((p, i) => { const d = Math.max(0, top - hf(p[0], p[1])) * LEVELS.slopeRun; return [p[0] + (out[i][0] - p[0]) * d, p[1] + (out[i][1] - p[1]) * d]; });
@@ -117,6 +119,7 @@ export function buildPlateaus(parent, areas, { y = 0, holo = false, clip = null,
     } else add(band(pts, y - 0.02, pts, top - 0.05), wall, { plateau: a.id, edge: 'wall' });
     // the cover stones on top: a slab 5 cm thick, 3 cm over the face of the wall (the surface of the plateau lies on it)
     const capPts = offsetPoly(pts, 0.03), shape = new THREE.Shape(capPts.map(([x, z]) => new THREE.Vector2(x, -z)));
+    holes.forEach((r) => shape.holes.push(new THREE.Path(r.map(([x, z]) => new THREE.Vector2(x, -z)))));   // open over the light wells
     const cap = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false, curveSegments: 1 }).rotateX(-Math.PI / 2);
     const capMat = holo ? new THREE.MeshBasicMaterial({ color: 0x3dffb0, transparent: true, opacity: 0.3, depthWrite: false })
       : new THREE.MeshStandardMaterial({ color: look.cap, roughness: 0.8 });

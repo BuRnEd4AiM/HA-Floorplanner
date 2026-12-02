@@ -19,6 +19,9 @@ import { polyUniforms, clipToPoly } from './atticclip.js';
 import { wallPieces } from './roomclip.js';
 import { roofSolids, liftSolids, cutTris } from './roofcut.js';
 import { roofHex, roofFinish, slopeUVs, dormerRoof, coverFinish, dormerCheeks, cheekFinish } from './rooflook.js';
+import { edgeBand, EDGE } from './roofedge.js';
+import { mixHex } from './finishes.js';
+import { roofBoxWith, withBalconies } from './roofover.js';
 
 /** footprint (bounding box) of everything under a roof floor */
 export function roofBoxOf(floors, i) {
@@ -26,23 +29,39 @@ export function roofBoxOf(floors, i) {
   if (b && [b.x0, b.x1, b.z0, b.z1].every(Number.isFinite) && b.x1 > b.x0 && b.z1 > b.z0) return { x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1 };
   return autoRoofBox(floors, i);
 }
-export function autoRoofBox(floors, i) {
+/** what lies under roof floor i: the points of the house (walls and rooms; not a basement) and the outlines of the balconies under the
+ *  house's roof (`roofOver`, roofover.js) */
+function underRoof(floors, i) {
   // a roof terrace (an open room) has no roof, and neither has what lies below it (the garage): their walls and rooms do not count; a
-  // balcony with `roofOver` lies under the house's roof (#786: Mario's balcony at the back, the eaves reach over it): it counts like a room
+  // balcony with `roofOver` lies under the house's roof (#786: Mario's balcony at the back, the eaves reach over it)
   const zones = floors.flatMap((f, fi) => f.rooms.filter((r) => r.terrace && !r.roofOver && r.points.length >= 3).map((r) => {
     const xs = r.points.map((p) => p[0]), zs = r.points.map((p) => p[1]);
     return { fi, x0: Math.min(...xs) - 0.2, x1: Math.max(...xs) + 0.2, z0: Math.min(...zs) - 0.2, z1: Math.max(...zs) + 0.2 };
   }));
   const open = (k, ps) => zones.some((z) => z.fi >= k && ps.every(([x, zz]) => x >= z.x0 && x <= z.x1 && zz >= z.z0 && zz <= z.z1));
-  const pts = [];
+  const pts = [], over = [];
   floors.forEach((f, k) => {
     if (k >= i || f.kind === 'basement' || f.kind === 'roof') return;
     f.walls.flatMap((w) => wallPieces(w, f.wallCuts)).forEach((w) => { if (!open(k, [w.a, w.b])) pts.push(w.a, w.b); });   // one building of several: its parts (#451)
-    f.rooms.forEach((r) => { if ((!r.terrace || r.roofOver) && !open(k, r.points)) pts.push(...r.points); });
+    f.rooms.forEach((r) => {
+      if (open(k, r.points)) return;
+      if (!r.terrace) pts.push(...r.points);
+      else if (r.roofOver && r.points.length >= 3) over.push(r.points);
+    });
   });
-  if (!pts.length) return null;
-  const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
-  return { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+  return { pts, over };
+}
+/** the box the main roof of roof floor i takes from the house: a balcony under the roof makes a gable roof only longer along the ridge
+ *  (its eave goes out over it, mainRoofSpec), so the ridge stays over the middle of the house (#786, roofover.js) */
+export function autoRoofBox(floors, i) {
+  const { pts, over } = underRoof(floors, i);
+  return roofBoxWith(pts, over, floors[i]?.roof);
+}
+/** the main roof of roof floor i as it is drawn on its box bb: while its size follows the house (no box set by hand), its eaves reach out
+ *  over the balconies under it (#786, roofover.js); else the roof as it is stored */
+export function mainRoofSpec(floors, i, bb, r = floors[i]?.roof) {
+  if (!r || !bb || partBox(r)) return r;
+  return withBalconies(bb, r, underRoof(floors, i).over);
 }
 export function partBox(p) {
   const b = p?.box;
@@ -97,6 +116,22 @@ export function initRoofs(ctx) {
     const ck = dormerCheeks(look, d), st = ctx.settings();
     return ck ? finMat(cheekFinish(ck.color), ck.color, ghost, 0.1) : finMat(resolve(facadeFinish(st)), facadeOf(st).wall, ghost);
   }
+  /** the band under the outer edge of a roof surface geo (roofedge.js: its thickness, so it is no line from the side), in the roof's colour
+   *  a little darker (hex; null: the hologram), as its own mesh of the roof `tag` (userData.roofEdge); returns it or null */
+  function edge(g, geo, depth, hex, y0, tag, holo, ghost, fade) {
+    const tris = [], p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) tris.push([p.getX(i), p.getY(i), p.getZ(i)]);
+    const band = edgeBand(tris, depth);
+    if (!band.length) return null;
+    const bg = new THREE.BufferGeometry();
+    bg.setAttribute('position', new THREE.Float32BufferAttribute(band.flat(), 3));
+    bg.computeVertexNormals();
+    const bm = new THREE.Mesh(bg, holo ? new THREE.MeshBasicMaterial({ color: 0x123f96, transparent: true, opacity: ghost ? 0.15 : 0.5, side: THREE.DoubleSide, depthWrite: false })
+      : mat(mixHex(hex, '#000000', 0.3), ghost, { side: THREE.DoubleSide, roughness: 0.85 }));
+    bm.position.y = y0; bm.userData.roofPart = tag; bm.userData.roofEdge = true;
+    g.add(bm); fade(bm, [bm.material]);
+    return bm;
+  }
   /** one roof (the main one, or a further one of the house): `spec` has type / pitch / overhang / dormers, `bb` is its base, `y0` lifts it onto the floor it sits on;
    *  look: the main roof of the floor, whose colour and cover every roof of the floor takes (#752) */
   function drawRoof(g, bb, spec, y0, tag, holo, ghost, holesOf = () => [], gable = null, cut = [], look = spec) {
@@ -111,6 +146,7 @@ export function initRoofs(ctx) {
     g.add(m);
     const fade = (mesh, ms) => { if (!ghost) roofs.push({ mesh, mats: ms.map((x) => ({ x, base: x.opacity, transparent: x.transparent, depthWrite: x.depthWrite })), box: null }); };
     fade(m, mats);
+    edge(g, geo, spec.type === 'flat' ? EDGE.flat : EDGE.depth, holo ? null : roofHex(look), y0, tag, holo, ghost, fade);
     const walls = gable ? gableWalls(bb, spec, gable) : [];               // the gables are walls on the house (#628), in the walls' colour or the facade's finish
     if (walls.length) {
       const fin = !holo && !ghost ? resolve(facadeFinish(ctx.settings())) : null, pos = [], uv = [];
@@ -148,6 +184,8 @@ export function initRoofs(ctx) {
       const wc = holo ? null : cheekMat(look, d, ghost), dc = holo ? null : dormerRoofMat(look, d, ghost);
       const wm = part(parts.wall, holo ? hm(0.5) : wc.m, 20, 'wall', 'dormerPart', i, wc?.fin);
       const rm = part(parts.roof, holo ? hm(0.45) : dc.m, 20, 'roof', 'dormerPart', i, dc?.fin);
+      const em = rm && edge(g, rm.geometry, EDGE.dormer, holo ? null : dc.hex, y0, tag, holo, ghost, fade);   // its little roof has a thickness too
+      if (em) Object.assign(em.userData, { dormerPart: 'edge', dormerIdx: i });
       if (wm && wc) Object.assign(wm.userData, { hex: wc.hex, finish: wc.fin?.key || null });   // what it shows (a texture is drawn white + picture)
       if (rm && dc) Object.assign(rm.userData, { hex: dc.hex, finish: dc.fin?.key || null });
       if (!d.window || d.hostWall) part(parts.glass, glassMat(), 90, 'glass', 'dormerPart', i);
@@ -163,8 +201,8 @@ export function initRoofs(ctx) {
   function roofList(i) {
     const f = ctx.layout().floors[i], out = [];
     if (f?.kind !== 'roof') return out;
-    const bb = roofBoxOf(ctx.roofFloors?.(i) || ctx.layout().floors, i);   // the main roof of one building of several follows that one (#409)
-    const spec = f.roof || (f.roof = { type: 'gable', pitch: 35, overhang: 0.4 }), floors = ctx.layout().floors;
+    const own = ctx.roofFloors?.(i) || ctx.layout().floors, bb = roofBoxOf(own, i);   // the main roof of one building of several follows that one (#409)
+    const spec = mainRoofSpec(own, i, bb, f.roof || (f.roof = { type: 'gable', pitch: 35, overhang: 0.4 })), floors = ctx.layout().floors;   // its eaves over a balcony under it (#786)
     const under = floors.slice(0, i).reverse().find((x) => x.kind !== 'roof' && x.kind !== 'basement'), t = wallThickness(under);
     // from: where the walls under it end, over the base of the roof (a knee wall: up at the roof floor; the walls are lower than a storey:
     // the gap down to them is closed too), for its gable walls (#628); t: their thickness
@@ -248,6 +286,7 @@ export function initRoofs(ctx) {
   }
   return {
     box: (i) => roofBoxOf(ctx.layout().floors, i), autoBox: (i) => autoRoofBox(ctx.layout().floors, i), list: roofList,
+    spec: (i) => roofList(i).find((R) => R.tag === 'main')?.spec || null,   // the main roof as drawn (its eaves over a balcony, #786)
     build: buildRoof, over: buildOver, overRoom, railing: buildRailing, wallClip, slopesAt: (i, x, z) => planesAt(wallClip(i), x, z), placeSolar, updateFade: updateRoofFade, reset: () => { roofs.length = 0; }, faded: roofs,
   };
 }

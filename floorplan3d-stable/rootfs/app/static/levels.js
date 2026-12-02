@@ -40,13 +40,28 @@ export function cleanPlateau(a) {
   return { rise, edge: EDGES.includes(a.edge) ? a.edge : 'wall', wall: WALL_KEYS.includes(a.wall) ? a.wall : 'stone' };
 }
 const okPoly = (p) => Array.isArray(p?.points) && p.points.length >= 3;
-/** the plateaus among the areas of the plot, in the order they are drawn (the last one lies on top) */
-export const plateausOf = (areas) => (areas || []).filter((a) => okPoly(a) && cleanRise(a.rise) > 0);
-/** the height of the ground at (x, z): the plateau under it (the last drawn on top), 0 on the lawn */
-export function groundAt(plateaus, x, z) {
-  for (let i = plateaus.length - 1; i >= 0; i--) if (pointInPoly(x, z, plateaus[i].points)) return cleanRise(plateaus[i].rise);
-  return 0;
+const isPlateau = (a) => okPoly(a) && cleanRise(a.rise) > 0;
+/** the areas of the plot in the order they lie on top of each other (the last one on top): as drawn, but of two plateaus the smaller one
+ *  always lies on the bigger one, whichever was drawn first (a house on its plateau on a raised plot, the owner 2026-11-30: the raised
+ *  lawn drawn after the plateau of the house covered it, „der nimmt nicht das Plateau mit hoch“); of the same size the last drawn. The
+ *  other areas keep their places. */
+export function stackOrder(areas) {
+  const list = Array.isArray(areas) ? [...areas] : [], slots = [];
+  list.forEach((a, i) => { if (isPlateau(a)) slots.push(i); });
+  const sorted = slots.map((i) => ({ a: list[i], i, m: ringArea(list[i].points) }))
+    .sort((p, q) => (q.m - p.m > 1e-6 ? 1 : p.m - q.m > 1e-6 ? -1 : p.i - q.i));
+  slots.forEach((slot, k) => { list[slot] = sorted[k].a; });
+  return list;
 }
+/** the plateaus among the areas of the plot, the one on top last (stackOrder) */
+export const plateausOf = (areas) => stackOrder(areas).filter(isPlateau);
+/** the plateau on top under (x, z), null on the lawn */
+export function plateauAt(plateaus, x, z) {
+  for (let i = plateaus.length - 1; i >= 0; i--) if (pointInPoly(x, z, plateaus[i].points)) return plateaus[i];
+  return null;
+}
+/** the height of the ground at (x, z): the plateau under it (the one on top), 0 on the lawn */
+export const groundAt = (plateaus, x, z) => cleanRise(plateauAt(plateaus, x, z)?.rise);
 /** the room of a floor under (x, z), null in none */
 export const roomAt = (rooms, x, z) => (rooms || []).find((r) => okPoly(r) && pointInPoly(x, z, r.points)) || null;
 /** the height of the floor of a room at (x, z) over its storey (0 outside rooms) */
@@ -134,7 +149,11 @@ export function lifter(f, areas, ter = null, upper = false) {
     room: (r) => { if (!any || !okPoly(r)) return 0; const [x, z] = innerPoint(r.points); return ground(x, z) + cleanRaise(r.raise); },
     device: (d) => {
       if (!any) return 0;
-      if (NO_LIFT.has(d?.type)) return ter && !base(+d.x || 0, +d.z || 0) ? ter.at(+d.x || 0, +d.z || 0) : 0;   // outdoor steps: on the lawn, also on a slope (#786)
+      if (NO_LIFT.has(d?.type)) {                                     // outdoor steps: on the lawn, also on a slope (#786) ...
+        const [foot, back] = stepsEnds(d), low = pl.length ? groundAt(pl, ...foot) : 0;
+        if (low && groundAt(pl, ...back) > low) return low;           // ... on a lower plateau when they lead up to a higher one (2026-11-30)
+        return ter && !base(+d.x || 0, +d.z || 0) ? ter.at(+d.x || 0, +d.z || 0) : 0;
+      }
       if (d?.type === 'porchroof') return ground(...porchBack(d));      // a canopy goes up with the house at its back edge, never with the ground (#786)
       const x = +d.x || 0, z = +d.z || 0;
       if (ter?.stands(d)) return ground(x, z) || ter.at(x, z);      // on a slope: on the ground, on a plateau with the plateau
@@ -349,8 +368,9 @@ export function outerDoors(f, area) {
 }
 /** the outdoor steps up to the plateau `area` at a door of floor f (the front door first: a door named "Haus…"/"Front…"/"Eingang", else
  *  the one nearest the edge): the device's { x, z (its middle), rot (degrees: they run down along +z of their own frame), h, edge (where
- *  they meet the edge of the plateau), door }, or null */
-export function stepsAtDoor(f, area) {
+ *  they meet the edge of the plateau), door }, or null. `plats`: all plateaus; where the steps stand on a lower one (the plateau of a
+ *  house on a raised plot) they start on it, and h is only the step between the two (null under 10 cm) */
+export function stepsAtDoor(f, area, plats = []) {
   const rise = cleanRise(area?.rise);
   if (!rise || !okPoly(area)) return null;
   const front = (d) => /haus|front|eingang|entr|main/i.test(d.op.name || '');
@@ -358,7 +378,15 @@ export function stepsAtDoor(f, area) {
     .sort((p, q) => (front(q) - front(p)) || p.out - q.out);
   const d = list[0];
   if (!d) return null;
-  const h = r2(rise + Math.max(0, d.level)), half = stepsDepth({ h }) / 2, ex = d.x + d.ux * d.out, ez = d.z + d.uz * d.out;
+  const top = r2(rise + Math.max(0, d.level)), ex = d.x + d.ux * d.out, ez = d.z + d.uz * d.out;
+  const others = plateausOf(plats).filter((p) => p !== area && !(area.id && p.id === area.id));
+  let h = top;
+  for (let k = 0; k < 2 && others.length; k++) {                     // the ground under their foot (how deep they are follows their height)
+    const foot = stepsDepth({ h }) - 0.05;
+    h = r2(top - groundAt(others, ex + d.ux * foot, ez + d.uz * foot));
+  }
+  if (h < 0.1) return null;
+  const half = stepsDepth({ h }) / 2;
   return { x: r2(ex + d.ux * half), z: r2(ez + d.uz * half), rot: Math.round((Math.atan2(d.ux, d.uz) * 180) / Math.PI), h, edge: [r2(ex), r2(ez)], door: d.op.id };
 }
 
@@ -408,6 +436,12 @@ export function stepsRail(d) {
 }
 /** how deep the outdoor steps are: the landing and the treads */
 export const stepsDepth = (d) => { const s = stepsSize(d); return r2(s.land + (s.n - 1) * s.tread); };
+/** where the outdoor steps d meet the ground: [foot (just inside their lowest step), back (just behind their top, where they lead to)] */
+export function stepsEnds(d) {
+  const half = (stepsDepth(d) * (+d?.scale || 1) * (+d?.sz || 1)) / 2, a = ((+d?.rot || 0) * Math.PI) / 180, ux = Math.sin(a), uz = Math.cos(a);
+  const x = +d?.x || 0, z = +d?.z || 0, f = half - 0.05, b = half + 0.05;
+  return [[x + ux * f, z + uz * f], [x - ux * b, z - uz * b]];
+}
 /** the boxes of the outdoor steps in their own frame (x across, y up from the lawn, z outwards from the edge of the plateau at z0 = -depth/2,
  *  the middle of the device at 0): [{ kind: land | step | post | rail | bar, x0, x1, y0, y1, z0, z1 }]; a rail (and a bar of a stainless
  *  railing) runs from post to post (from, to) */

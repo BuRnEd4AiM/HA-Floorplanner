@@ -6,17 +6,21 @@ export const SITE = 'https://burned4aim.github.io/HA-Floorplanner/guide/';
 /** the videos exist with a German and an English interface: German for German, English for everybody else */
 export const guideLang = (lang) => (String(lang || '').toLowerCase().startsWith('de') ? 'de' : 'en');
 
-/** the address of the guide's page in the window: the saved copy (st.local) or the internet; maybe a search or a clip */
+/** the address of the guide's page in the window: the saved copy (st.local) or the internet; maybe a search or a clip. opt.ui: the
+ *  panel this device edits with ('classic' or 'v2', 5.39.0): the page then shows the videos of that panel (docs/ideen-5.39) */
 export function guideSrc(st, lang, opt = {}) {
   const q = new URLSearchParams({ embed: '1', lang: guideLang(lang) });
+  if (opt.ui === 'v2' || opt.ui === 'classic') q.set('ui', opt.ui);
   if (opt.q) q.set('q', opt.q);
   return `${st?.local ? 'guide/' : SITE}?${q}${opt.clip ? `#${encodeURIComponent(opt.clip)}` : ''}`;
 }
 
-/** how many MB the saved copy in this language will be (guide.json of the site: the small videos plus their pictures) */
+/** how many MB the saved copy in this language will be (guide.json of the site: the small videos plus their pictures; a video filmed
+ *  with both panels, 5.39.0, twice) */
 export function sizeMb(data, lang) {
   const l = guideLang(lang);
-  const kb = (data?.clips || []).reduce((s, c) => s + (c.v?.[l] ? (+c.v[l].kb || 0) + 60 : 0), 0);
+  const one = (v) => (v?.[l] ? (+v[l].kb || 0) + 60 : 0);
+  const kb = (data?.clips || []).reduce((s, c) => s + (c.v?.[l] ? one(c.v) + one(c.v2) : 0), 0);
   return kb ? Math.max(1, Math.round(kb / 1024)) : 0;
 }
 
