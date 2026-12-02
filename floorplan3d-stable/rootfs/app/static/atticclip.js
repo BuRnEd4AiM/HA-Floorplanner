@@ -1,5 +1,5 @@
 /* Cutting walls at the roof (#260, #265): a wall material gets a few lines of shader that drop every pixel above the roof surface,
- * except inside a dormer (under a shed dormer up to its sloping roof, #339). Three's own clipping planes cannot keep a dormer (they only cut), so this is done by hand. The maths is the
+ * not outside the roofs (#858: a balcony's railing beside the house), except inside a dormer (under a shed dormer up to its sloping roof, #339). Three's own clipping planes cannot keep a dormer (they only cut), so this is done by hand. The maths is the
  * same as keptAt in attic.js (unit tested there). */
 import * as THREE from './vendor/three.module.min.js';
 
@@ -46,11 +46,12 @@ uniform int atticNR;
 varying vec3 vAtticPos;`;
 const CUT = `
   {
-    bool under = false;                                                    // under one of the roofs (several: an L-shaped house, #621)
+    bool under = false, inAny = false;                                     // under one of the roofs (several: an L-shaped house, #621); inside the box of one
     for (int g = 0; g < ${MAX_ROOFS}; g++) {
       if (g >= atticNG || under) break;
       vec4 G = atticRoof[g];
       if (vAtticPos.x < G.x || vAtticPos.x > G.y || vAtticPos.z < G.z || vAtticPos.z > G.w) continue;
+      inAny = true;
       bool above = false;
       for (int i = 0; i < ${MAX_PLANES}; i++) {
         if (i >= atticNP) break;
@@ -61,7 +62,7 @@ const CUT = `
       }
       if (!above) under = true;
     }
-    if (!under) {
+    if (!under && inAny) {                                                // outside every roof nothing is over it: kept (#858)
       bool inside = false;
       for (int i = 0; i < ${MAX_ROOMS}; i++) {
         if (i >= atticNR) break;
