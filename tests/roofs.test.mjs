@@ -78,3 +78,18 @@ test('balcony railing: glass panes and wood are their own meshes (#646)', async 
   assert.deepEqual(kinds('glass'), ['glass', 'metal']);
   assert.deepEqual(kinds('wood'), ['wood']);
 });
+test('wallClip (#858): a roof cuts the walls only over its box with the overhang; a flat main roof cuts nothing, as before', async () => {
+  const T = await import(`${dir}/vendor/three.module.min.js`);
+  const A = await import(`${dir}/attic.js`);
+  const ring = sq(1.64, 0, 9.64, 8), walls = ring.map((a, k) => ({ id: `w${k}`, a, b: ring[(k + 1) % 4], thickness: 0.3 }));
+  const L = { floors: [{ id: 'eg', kind: 'floor', walls, rooms: [{ id: 'r', points: ring }] },
+    { id: 'd', kind: 'roof', walls: [], rooms: [], roof: { type: 'gable', pitch: 40, overhang: 0.4, ridge: 'z', knee: 1 } }] };
+  const ui = R.initRoofs({ layout: () => L, elev: (i) => i * 2.8, mat: () => new T.MeshBasicMaterial(), HOLO: {}, camera: () => null, settings: () => ({}), wallSee: 0.3, editingRoof: () => false });
+  const clip = ui.wallClip(0), box = clip.groups[0].box;
+  assert.ok(Math.abs(box.x0 - 1.24) < 1e-9 && Math.abs(box.x1 - 10.04) < 1e-9 && Math.abs(box.z0 + 0.4) < 1e-9, JSON.stringify(box));
+  const kept = (x, y, z) => A.keptAt(clip.planes, clip.rooms, x, y, z, clip.groups);
+  assert.ok(kept(0.1, 0.85, 3) && kept(5, 0.85, 9), 'the railing of a balcony beside the house stands whole');
+  assert.ok(kept(1.64, 1.2, 3) && !kept(1.64, 2.5, 3), 'the wall of the house is cut at the slope (the knee wall 1 m)');
+  L.floors[1].roof.type = 'flat';
+  assert.equal(ui.wallClip(0), null);
+});

@@ -219,18 +219,21 @@ export function initRoofs(ctx) {
   /** where the walls of floor i are cut at the roof over them (#260, #265), in the world frame: { planes (the slopes), rooms (inside the
    *  dormers, kept), groups (one per roof, see joinCuts) }; for the walls of the roof floor itself, and of the storeys under the slopes
    *  when the roof starts on a knee wall lower down; null when nothing cuts them. The further roofs cut too, each over its own box: under
-   *  the second wing of an L-shaped house the walls follow its slopes, not those of the main roof (#621) */
+   *  the second wing of an L-shaped house the walls follow its slopes, not those of the main roof (#621). Every roof counts only over
+   *  its box with the overhang (roofReach): a wall outside all of them, the railing of a balcony beside the house, is not cut (#858;
+   *  before, the main roof counted everywhere, as if its slope went on down beyond the eave). A flat main roof counts everywhere, as
+   *  before: then nothing is cut (joinCuts) */
   function wallClip(i) {
     const ri = clipRoofFloor(ctx.layout().floors, i), list = ri < 0 ? [] : roofList(ri);
     const main = list.find((r) => r.tag === 'main');
     if (!main) return null;
-    const cut = (R, box) => {
+    const cut = (R) => {
       const E = ctx.elev(ri) + liftOf(R);
-      return { planes: roofPlanes(R.bb, R.spec, R.y0).map(([x, y, z, d, ...range]) => [x, y, z, d - y * E, ...range]),
-        rooms: dormerRooms(R.bb, R.spec, R.y0).map((q) => ({ ...q, top: q.top + E })), box };
+      const planes = roofPlanes(R.bb, R.spec, R.y0).map(([x, y, z, d, ...range]) => [x, y, z, d - y * E, ...range]);
+      return { planes, rooms: dormerRooms(R.bb, R.spec, R.y0).map((q) => ({ ...q, top: q.top + E })), box: R === main && !planes.length ? null : roofReach(R.bb, R.spec) };
     };
     const rank = (R) => (R.spec.level === 'main' ? 0 : R.spec.level ? 2 : 1);   // when not all fit into the shader: the wings first
-    return joinCuts([cut(main, null), ...list.filter((R) => R !== main).sort((a, b) => rank(a) - rank(b)).map((R) => cut(R, roofReach(R.bb, R.spec)))]);
+    return joinCuts([cut(main), ...list.filter((R) => R !== main).sort((a, b) => rank(a) - rank(b)).map(cut)]);
   }
   /** is the roof of roof floor ri drawn over a focused room of floor i (outline pts): only when it cuts that floor or has a dormer over the room */
   function overRoom(ri, i, pts) {

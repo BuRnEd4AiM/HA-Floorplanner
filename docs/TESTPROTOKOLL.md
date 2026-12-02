@@ -566,7 +566,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 5 | 0 | 0 | 0 | – |
 | 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 5 | 0 | 0 | 0 | – |
 | 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 4 | 0 | 0 | 0 | – |
-| **Zusammen** | **1509** | **2** | **164** | **92** | |
+| 253. Repariert in 5.41.5: eine niedrige Wand neben dem Haus bleibt unter einem Dach auf Kniestock ganz (#858) | 2 | 0 | 1 | 0 | 253.3 |
+| **Zusammen** | **1511** | **2** | **165** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3730,3 +3731,12 @@ Aus Marios Antwort in #786 (01.12.): der First rückte zum Balkon; zwischen KG u
 | 252.3 | Demo: ein Haus mit Keller, unter „Grundstück“ „▲ Plateau unter das Haus“, Höhe 0,65; dann „Ganzes Haus“ von der Seite, einmal ohne und einmal mit „Ansicht“ → „Aufeinander“ | Zwischen Keller und Erdgeschoss keine große Lücke: unter dem Erdgeschoss ein Sockel in Fassadenfarbe, die Lücke (bzw. die Decke) so groß wie zwischen den anderen Etagen | ✅ (2026-12-02, Claude, Demo) |
 | 252.4 | Marios Haus (#786): bei der Etage „Dachstuhl“ „Größe selbst festlegen“ ausschalten | Der First in der Mitte, vorne der normale Überstand, hinten über den Balkon | ✅ (2026-12-02, Claude, Marios nachgebautes Haus) |
 
+
+## 253. Repariert in 5.41.5: eine niedrige Wand neben dem Haus bleibt unter einem Dach auf Kniestock ganz (#858)
+Aus rhiermeis Issue #858 (02.12.): seine Balkon-Brüstung (drei 0,9 m hohe Wände neben dem Haus, außerhalb des Dachs) wurde nicht mehr gezeichnet.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 253.1 | Unit-Tests `tests/attic.test.mjs`, `tests/roofs.test.mjs`; Browser-Test Teile `121_roof_outside` (neu), `10_roofs`, `66_gables`, `118_loft_ceiling`, `81_roof_lock`, `82_stacked_openings` | Alles grün | ✅ (2026-12-02, Claude: lokal, Unit-Tests und 213 von 213 Browser-Prüfungen; ohne die Reparatur wird `121_roof_outside` rot) |
+| 253.2 | Demo, Bearbeiten: im Erdgeschoss neben dem Haus einen Balkon mit drei 0,9 m hohen Wänden zeichnen; beim Dach „Ausgebauter Dachstuhl“ (Kniestock 1 m) und „Größe selbst festlegen“ nur über das Haus; das Erdgeschoss von der Balkonseite anschauen | Die Brüstung steht ganz da (vorher schräg oder ganz weg); die Hauswände enden weiter an der Dachschräge | ✅ (2026-12-02, Claude, Demo: Vorher-Nachher-Bild) |
+| 253.3 | Bei rhiermei (#858): sein Haus nach dem Update | Die Betonbrüstung am Balkon ist wieder da | ❓ |

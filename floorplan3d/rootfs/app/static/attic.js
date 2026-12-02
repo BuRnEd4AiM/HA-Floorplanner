@@ -147,10 +147,12 @@ function lineInBox([ax, az], [bx, bz], q, eps = 1e-6) {
  *  in front of the dormer's window and hid it (a knee wall 0.3 m in front of the dormer) */
 export const roomsOfWall = (rooms, a, b) => (rooms || []).filter((q) => lineInBox(a, b, q));
 
-/** where a roof counts when several roofs cut the walls together (see joinCuts): its base box and the overhang all round */
+/** where a roof counts when it cuts the walls (see joinCuts): its base box and the overhang all round, on a side whose eave goes out
+ *  further (a step, #342; over a balcony under the roof, #786) as far as it goes */
 export function roofReach(bb, spec) {
-  const F = roofFrame(bb, spec);
-  return { x0: F.x0, x1: F.x1, z0: F.z0, z1: F.z1 };
+  const F = roofFrame(bb, spec), out = (side) => Math.max(0, ...sectionsOf(bb, spec, side).map((q) => q.out));
+  const lo = F.shed ? 0 : out(0), hi = F.shed ? 0 : out(1);
+  return F.alongX ? { x0: F.x0, x1: F.x1, z0: F.z0 - lo, z1: F.z1 + hi } : { x0: F.x0 - lo, x1: F.x1 + hi, z0: F.z0, z1: F.z1 };
 }
 
 /** several roofs cut the walls together (#621: an L-shaped house, the main roof over one wing and a further roof over the other, on the
@@ -171,8 +173,10 @@ function eachRoof(planes, groups) {
 }
 
 /** is the point (x, y, z) kept: under the roof (all planes, see roofPlanes; with several roofs, groups from joinCuts: under one of them)
- *  or inside a dormer room (see dormerRooms). The wall shader in atticclip.js does the same per pixel */
+ *  or inside a dormer room (see dormerRooms); also when it lies outside the boxes of all the roofs (#858: no roof is over it, like the
+ *  railing of a balcony beside the house; the slope does not go on beyond the roof). The wall shader in atticclip.js does the same per pixel */
 export function keptAt(planes, rooms, x, y, z, groups = null) {
+  if (!eachRoof(planes, groups).some(({ box }) => inBox(box, x, z))) return true;
   if (eachRoof(planes, groups).some(({ own, box }) => inBox(box, x, z) && own.every((p) => !counts(p, x, z) || p[0] * x + p[1] * y + p[2] * z + p[3] >= -1e-9))) return true;
   return rooms.some((q) => {
     if (x < q.x0 || x > q.x1 || z < q.z0 || z > q.z1) return false;
