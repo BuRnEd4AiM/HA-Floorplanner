@@ -197,3 +197,28 @@ test('joining cuts: nothing is cut when a roof without slopes counts everywhere 
   assert.ok(A.keptAt(flatWing.planes, [], 25, 9, 4, flatWing.groups), 'under a flat further roof nothing is cut');
   assert.deepEqual(A.roofReach(bb, { overhang: 0.5 }), { x0: -0.5, x1: 10.5, z0: -0.5, z1: 8.5 });
 });
+
+test('a wall outside every roof is not cut (#858: the railing of a balcony beside the house; the slope does not go on beyond the eave)', () => {
+  // the house 1.64..9.64 x 0..8, ridge along z, 40°, overhang 0.4, on a knee wall (y 0); the balcony beside it at x 0..1.64
+  const hb = { x0: 1.64, x1: 9.64, z0: 0, z1: 8 }, spec = { type: 'gable', pitch: 40, overhang: 0.4, ridge: 'z' };
+  const P = A.roofPlanes(hb, spec), reach = A.roofReach(hb, spec);
+  near(reach.x0, 1.24); near(reach.x1, 10.04); near(reach.z0, -0.4); near(reach.z1, 8.4);
+  const clip = A.joinCuts([{ planes: P, rooms: [], box: reach }]);
+  const kept = (x, y, z) => A.keptAt(clip.planes, clip.rooms, x, y, z, clip.groups);
+  assert.ok(!A.keptAt(P, [], 0.1, 0.05, 3), 'counting everywhere, the slope went on down beyond the eave and cut the railing to nothing');
+  assert.ok(kept(0.1, 0.05, 3) && kept(0.1, 0.89, 3) && kept(1.2, 0.89, 3) && kept(5, 0.5, -1), 'outside the roof it stands whole');
+  const t = Math.tan((40 * Math.PI) / 180), slope = (x) => (x - 1.24) * t - 0.03;   // from the eave up (the walls end 3 cm under it)
+  assert.ok(kept(1.4, slope(1.4) - 0.02, 3) && !kept(1.4, slope(1.4) + 0.02, 3), 'under the overhang the roof is over it: cut at the slope');
+  assert.ok(kept(5, slope(5) - 0.02, 3) && !kept(5, slope(5) + 0.02, 3), 'in the house as before');
+});
+
+test('the reach of a roof with steps (#342) goes out as far as its eave', () => {
+  const spec = { type: 'gable', pitch: 45, overhang: 0, ridge: 'x', steps: [{ side: 0, at: 5, out: 1 }] };   // 10 x 8 m, side A 1 m out from x 5
+  assert.deepEqual(A.roofReach(bb, spec), { x0: 0, x1: 10, z0: -1, z1: 8 });
+  assert.deepEqual(A.roofReach(bb, { ...spec, steps: [{ side: 1, at: 0, out: 0.5 }] }), { x0: 0, x1: 10, z0: 0, z1: 8.5 });
+  const P = A.roofPlanes(bb, spec), clip = A.joinCuts([{ planes: P, rooms: [], box: A.roofReach(bb, spec) }]);
+  const kept = (x, y, z) => A.keptAt(clip.planes, clip.rooms, x, y, z, clip.groups);
+  assert.ok(kept(8, 0.1, -0.5) && !kept(8, 0.5, -0.5), 'under the wide part beyond the box: still cut at its slope');
+  assert.ok(!kept(2, 0.1, -0.5), 'the reach is a box: beside the narrow part, inside it, its slope still cuts (as before)');
+  assert.ok(kept(2, 3, -1.5), 'beyond the wide eave nothing is cut');
+});

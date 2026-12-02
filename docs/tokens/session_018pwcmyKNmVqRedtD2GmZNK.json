@@ -1,0 +1,20 @@
+{
+ "session": "session_018pwcmyKNmVqRedtD2GmZNK",
+ "start": "2026-12-02",
+ "updated": "2026-12-02T13:31:00Z",
+ "branch": "claude/peaceful-darwin-noffu2",
+ "source": "counted",
+ "input": 225,
+ "cache_write": 257905,
+ "cache_read": 25800438,
+ "output": 104910,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 225,
+   "cache_write": 257905,
+   "cache_read": 25800438,
+   "output": 104910,
+   "requests": 117
+  }
+ }
+}

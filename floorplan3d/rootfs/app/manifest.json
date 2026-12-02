@@ -1,6 +1,6 @@
 {
- "version": "5.41.4",
- "buildHash": "d8da454f756037f4a88c3faabe001b6371341e88dc2c08bdd61d828b3a60a823",
+ "version": "5.41.5",
+ "buildHash": "8e1072c5c01b65622f94d13baab07a95b277a8d0ade40f7b6ae33d01de01eae9",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -168,8 +168,8 @@
   "static/appshell.js": "d0d2c2158d6f4053a5f36e50d99e1388ba819b6e5483e8c3e659a0eddf852e14",
   "static/appstate.js": "6b853f99a4412599b7b2538d7363faaa4eab8eab89da39326eb29ca1cf463050",
   "static/appui.js": "3cc3e724c2382a01dc60b4d14d68dcee8bf0da5113ab32b441cbf0641d016c4c",
-  "static/attic.js": "6dfd88898cef9c3d5ffc99056ddc300927a19af2fe959f1d7ccc9fa1ccc97d37",
-  "static/atticclip.js": "4707adb16cbeaaba6e1d07a798d3aa422bf1032df88281012cd6d8ff742c57d3",
+  "static/attic.js": "a90002958246b5afb5382d654ff2d2fbe52bbbd0094c30613a984fe0c71f6aef",
+  "static/atticclip.js": "630ed69d01f2e66a0e080669a2f9f36b2decdad3c8a082ed8ffdf0ca173ad3a1",
   "static/autoplace.js": "0fcb6f7947f8b878a19c79ee4e90165394ae1702627795d60989f8961cd5a93e",
   "static/background.js": "6ccd7fd8e2e076b02317a864f0957ebe16af4faac9c9dacda16ae11b6e86b172",
   "static/backups.js": "2aa46045ad23e7970c51b1bdc37e721fecc38e873fbe287e76eb23f43a363955",
@@ -415,7 +415,7 @@
   "static/rooflook.js": "68626b51de347897873518bded499299d83e632443069a79959cb8b5322bf544",
   "static/roofmove.js": "1b8cecb2cf56f26bc73378be957b79397514cd305186ef6bb264eac279dcc835",
   "static/roofover.js": "2c7aa8ec1e0730e0c3f1106e2eab8ce3c4945021524c137f01476f41e7bdc0b9",
-  "static/roofs.js": "d093889c44f7815cca40147c02c6e3cf0ccea2452705bc1ed4a269b5ed709907",
+  "static/roofs.js": "fcf69dee1ae0f0d638eab96b14498e3cb4b4cc6eaebaa036c9d526c2ac92cf19",
   "static/roofshape.js": "e6c71ac4f81cd45ae6753f2a67c448c9ee858eeeacf0586aff57e23a23fffc23",
   "static/roofsteps.js": "ded88c95bf84efaa6e0e20a13485ad250c86606fb55b19d5185c8f47cac10153",
   "static/rooftemplates.js": "e74370a4caec0bd554c6c4f2bd22ece31dd020789e76e7cf3e89a21e8aa27449",
