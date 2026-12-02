@@ -1,0 +1,20 @@
+{
+ "session": "session_018pwcmyL1DuHqukfFFKqTDR",
+ "start": "2026-12-01",
+ "updated": "2026-12-02T06:41:49Z",
+ "branch": "claude/sweet-turing-2g6prv",
+ "source": "counted",
+ "input": 376,
+ "cache_write": 440428,
+ "cache_read": 47500246,
+ "output": 112475,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 376,
+   "cache_write": 440428,
+   "cache_read": 47500246,
+   "output": 112475,
+   "requests": 183
+  }
+ }
+}
