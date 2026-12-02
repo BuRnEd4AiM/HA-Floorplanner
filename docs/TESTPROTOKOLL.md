@@ -6,6 +6,8 @@ Legende: ✅ geht · ❌ geht nicht · ❓ noch nicht getestet · ➖ in der Dem
 
 ## Kurze Prüfliste: nur noch der Feinschliff für dich (Stand 5.36.1, 2026-11-25)
 
+**Am 2026-12-02 hat Claude die offenen Punkte von 5.38.0 bis 5.41.4 geprüft** (dein Wunsch: „Kannst du irgendwelche Prüfungen machen in der Beta, die noch auf deinem Prüfprotokoll stehen? … wenn dann alles funktioniert, danach den Full Release machen?“): in der Demo von 5.41.4 (am PC mit Mausklicks, in „Klassisch“ und „✨ Neu“, am nachgebauten iPhone 13), an Marios nachgebautem Haus (#786) und in der Anleitung mit den Videos vom 01.12. (244.4 bis 252.4). Alles ✅; gefunden nur #856 (Außentreppe, wenn das Plateau genau auf der Wandmitte gezeichnet ist). Danach ist 5.41.4 für alle freigegeben. Für dich bleibt davon nur 246.2 und 246.3 (iPhone in der Home-Assistant-App).
+
 **Am 2026-11-25 hat Claude wieder alles geprüft, was ohne deine echten Geräte geht** (dein Wunsch: „Mach mal alle Tests, die du machen kannst“): alle automatischen Tests (782 Server-Tests, 1.579 Bausteintests, beide Code-Prüfer, die Browser-Test-Teile zu 5.8.0, der ganze Browser-Test in der CI nach dem Merge von 5.36.0), die offenen Punkte von 5.14.0 bis 5.36.0 in der Demo (am PC mit Mausklicks, am nachgebauten iPhone mit Finger-Tippen und Wischen), im Test-Add-on (PC, iPad, iPhone), die zwei neuen Videos Bild für Bild und auf GitHub (README, Connector-Repository, HACS-Liste). 36 Punkte sind jetzt ✅, offen sind noch 151 (vorher 186). Dabei gefunden und gleich repariert in **5.36.1** (Abschnitt 236): die Frage beim Haus-Löschen endete mit „{name}“ (#803), der grüne rechte Winkel kam mit dem Raster manchmal nicht (#804), „1 Kameras“ / „1 Geräte“ (#805), das englische Video „Edit the pages on the phone“ fehlte (#806). Übrig ist, was dein Haus, deine Geräte, dein Bot, dein Home Assistant oder dein Eindruck braucht: die Übersicht weiter unten zeigt jede Nummer.
 
 **Am 2026-11-12 hat Claude noch einmal alles geprüft, was ohne deine echten Geräte geht** (dein Wunsch: „Kannst du noch Tests machen, die du testen kannst? Und den Rest teste ich dann später“): in der Demo 5.7.1 (am PC mit Mausklicks und am nachgebauten iPad mit Fingertippen), im Test-Add-on (PC, iPad, Wandtablet, Thermostat-Kreis mit dem Finger, ein nachgestelltes Update) und die Videos der Anleitung (aufgenommen nach 5.7.1). 38 Punkte sind jetzt ✅, offen sind noch 71 (vorher 109). Kein Fehler im Add-on; nur im Video „Oberfläche 2: das Haus als Baum“ sagte der erste Satz noch „Version 2“ statt „✨ Neu“ (geändert). Die Liste unten sagt bei jedem Punkt, was davon noch für dich bleibt.
@@ -555,16 +557,16 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 241. Repariert in 5.37.4: Etagen-Kärtchen am Handy, Lampenkarte über der Raumkarte (#816, #817) | 3 | 0 | 1 | 0 | 241.4 |
 | 242. Repariert in 5.37.5: Batteriespeicher kein „Batterie wechseln“ im Haus-Check (#820) | 3 | 0 | 1 | 0 | 242.3 |
 | 243. Repariert in 5.37.6: weiteres Dach / Vordach löschen (#824) | 4 | 0 | 1 | 0 | 243.5 |
-| 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 3 | 0 | 3 | 0 | 244.4 bis 244.6 |
-| 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 1 | 0 | 5 | 0 | 245.2 bis 245.6 |
-| 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 2 | 0 | 3 | 0 | 246.2, 246.3, 246.5 |
-| 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 1 | 0 | 3 | 0 | 247.2 bis 247.4 |
-| 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 1 | 0 | 3 | 0 | 248.2 bis 248.4 |
-| 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 1 | 0 | 3 | 0 | 249.2 bis 249.4 |
-| 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 1 | 0 | 4 | 0 | 250.2 bis 250.5 |
-| 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 4 | 0 | 1 | 0 | 251.3 |
-| 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 0 | 0 | 4 | 0 | 252.1 bis 252.4 |
-| **Zusammen** | **1483** | **2** | **190** | **92** | |
+| 244. Neu in 5.38.0: Gauben mit eigener Farbe, Wangen aus Blech (#823) | 6 | 0 | 0 | 0 | – |
+| 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu) | 5 | 0 | 1 | 0 | 245.6 |
+| 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830) | 3 | 0 | 2 | 0 | 246.2, 246.3 |
+| 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786) | 4 | 0 | 0 | 0 | – |
+| 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“ | 4 | 0 | 0 | 0 | – |
+| 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833) | 4 | 0 | 0 | 0 | – |
+| 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842) | 5 | 0 | 0 | 0 | – |
+| 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 5 | 0 | 0 | 0 | – |
+| 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 4 | 0 | 0 | 0 | – |
+| **Zusammen** | **1509** | **2** | **164** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3639,9 +3641,9 @@ Wunsch von rhiermei (30.11.): Hauptdach rote Ziegel, die Gauben ganz mit Blech v
 | 244.1 | Unit-Test `tests/rooflook.test.mjs`; `tests/test_import.py`; Browser-Test Teil `117_dormer_look` (neu, mit „✨ Neu“), dazu `10_roofs`, `66_gables`, `90_looks`, `81_roof_lock` | Alles grün | ✅ (2026-11-30, Claude) |
 | 244.2 | Demo: Bearbeiten → Etage „Dach“ → aufs Dach klicken → „🎨 Farbe & Deckung“ → Haken „Gaubendächer mit eigener Farbe & Deckung“ → Zinkgrau, Deckung „Blech (Stehfalz)“, „Wangen & Front der Gauben“ → „Blech“ | Beide Gauben zinkgrau mit Blech (Dach, Wangen und Front), das Hauptdach bleibt rot | ✅ (2026-11-30, Claude, Demo) |
 | 244.3 | Demo: Reiter „Auf dem Dach“ → eine Gaube antippen → „Eigene Farbe & Deckung (nur diese Gaube)“ → Kupfer, „Wangen & Front“ → „Blech“ | Nur diese Gaube kupfern, die andere bleibt zinkgrau; ihre Zeile zeigt 🎨 | ✅ (2026-11-30, Claude, Demo) |
-| 244.4 | Demo: den Haken wieder wegnehmen | Die Gauben wieder wie das Hauptdach, etwas dunkler | ❓ |
-| 244.5 | Dasselbe in „✨ Neu“ | Dieselben Felder im Dach-Editor | ❓ |
-| 244.6 | Video „Gauben mit eigener Farbe (z. B. Blech)“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |
+| 244.4 | Demo: den Haken wieder wegnehmen | Die Gauben wieder wie das Hauptdach, etwas dunkler | ✅ (2026-12-02, Claude, Demo: Gaubendächer wieder dunkelrot wie das Hauptdach; „Wangen & Front“ bleibt Blech, das ist ein eigenes Feld) |
+| 244.5 | Dasselbe in „✨ Neu“ | Dieselben Felder im Dach-Editor | ✅ (2026-12-02, Claude, Demo „✨ Neu“) |
+| 244.6 | Video „Gauben mit eigener Farbe (z. B. Blech)“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ✅ (2026-12-02, Claude, Video vom 01.12. angesehen) |
 
 ## 245. Neu in 5.39.0: die Video-Anleitung richtet sich nach der Leiste (Klassisch / ✨ Neu)
 Dein Wunsch (30.11.): viele Videos sind „im klassischen Modus verfilmt“, die Anleitung soll merken, ob du das Neue oder Alte benutzt; deine Wahl aus den Bildern in `docs/ideen-5.39`. Die Schilder kommen erst nach dem Merge, wenn der Workflow „Video guide“ alle Videos neu aufgenommen hat.
@@ -3649,11 +3651,11 @@ Dein Wunsch (30.11.): viele Videos sind „im klassischen Modus verfilmt“, die
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | 245.1 | Unit-Tests `tests/guide.test.mjs`, `tests/test_guide.py`, `tests/test_make_guide.py`; Browser-Test Teil `65_guide`; die Seite mit nachgebauten Videos durchgeklickt (23 Prüfungen, auch Handy-Breite) | Alles grün | ✅ (2026-11-30, Claude) |
-| 245.2 | Demo: Bearbeiten → oben „✨ Neu“ → „⋯“ → 🎬 Anleitung | Oben in der Anleitung ist „✨ Neu“ gewählt, darunter „Du bearbeitest mit „✨ Neu““ | ❓ |
-| 245.3 | Dasselbe mit „Klassisch“ | „Klassisch“ gewählt, die Zeile sagt „Klassisch“ | ❓ |
-| 245.4 | Nach dem Merge und den neuen Videos: in der Anleitung „Fenster“ suchen | Fenster-Videos tragen das Schild „Klassisch“, mit „✨ Neu“ das gelbe „Klassisch · ✨ Neu kommt noch“; „Licht“-Videos haben kein Schild | ❓ |
-| 245.5 | Ein Video mit Schild öffnen | Unter dem Video steht, welche Leiste es zeigt (gelb, wenn deine noch fehlt) | ❓ |
-| 245.6 | Die Anleitung am Handy öffnen | Der Schalter „Klassisch \| ✨ Neu“ steht in einer eigenen Zeile, DE / EN und ◐ sind ganz zu sehen | ❓ |
+| 245.2 | Demo: Bearbeiten → oben „✨ Neu“ → „⋯“ → 🎬 Anleitung | Oben in der Anleitung ist „✨ Neu“ gewählt, darunter „Du bearbeitest mit „✨ Neu““ | ✅ (2026-12-02, Claude, Demo) |
+| 245.3 | Dasselbe mit „Klassisch“ | „Klassisch“ gewählt, die Zeile sagt „Klassisch“ | ✅ (2026-12-02, Claude, Demo) |
+| 245.4 | Nach dem Merge und den neuen Videos: in der Anleitung „Fenster“ suchen | Fenster-Videos tragen das Schild „Klassisch“, mit „✨ Neu“ das gelbe „Klassisch · ✨ Neu kommt noch“; „Licht“-Videos haben kein Schild | ✅ (2026-12-02, Claude: Fenster-Videos jetzt „✨ Neu“, andere „Klassisch · ✨ Neu kommt noch“, Licht ohne Schild) |
+| 245.5 | Ein Video mit Schild öffnen | Unter dem Video steht, welche Leiste es zeigt (gelb, wenn deine noch fehlt) | ✅ (2026-12-02, Claude) |
+| 245.6 | Die Anleitung am Handy öffnen | Der Schalter „Klassisch \| ✨ Neu“ steht in einer eigenen Zeile, DE / EN und ◐ sind ganz zu sehen | ✅ (2026-12-02, Claude, nachgebautes iPhone 13) |
 
 ## 246. Repariert in 5.39.1: „Benutzer & Tablets“ am Handy leer (#829), Klima seitlich verschiebbar (#830)
 Deine Funde (30.11.) am iPhone: ⚙ Einstellungen → „Benutzer & Tablets“ zeigte als Admin eine leere Seite; die Seite Klima ließ sich seitlich verschieben.
@@ -3664,7 +3666,7 @@ Deine Funde (30.11.) am iPhone: ⚙ Einstellungen → „Benutzer & Tablets“ z
 | 246.2 | Am iPhone in der Home-Assistant-App: Mehr → Einstellungen → „Benutzer & Tablets“ | Deine Benutzer stehen da, „+ Benutzer“, darunter Code für das Vollbild, Sicherung und Gast-Zugang | ❓ |
 | 246.3 | Dort bei einem Benutzer Raum oder Ansicht ändern, dann am PC nachsehen | Die Änderung ist auch am PC da | ❓ |
 | 246.4 | Browser-Test Teil `101_phone_app` (neue Prüfung #830, ohne die Reparatur rot); alle Seiten der Handy-App in der Demo am nachgebauten iPhone 13 gemessen, normal und Glas | Keine Seite lässt sich seitlich schieben | ✅ (2026-11-30, Claude) |
-| 246.5 | Am iPhone: Mehr → 🌡️ Klima, mit dem Finger nach links und rechts wischen, auch in Heiz-Regeln und Heizplan | Die Seite bleibt stehen, die Knöpfe oben stehen in zwei Reihen | ❓ |
+| 246.5 | Am iPhone: Mehr → 🌡️ Klima, mit dem Finger nach links und rechts wischen, auch in Heiz-Regeln und Heizplan | Die Seite bleibt stehen, die Knöpfe oben stehen in zwei Reihen | ✅ (2026-12-02, Claude, nachgebautes iPhone 13 mit Wischen; in „Alle Räume“ drei Reihen Knöpfe) |
 
 ## 247. Neu in 5.40.0: Speicher, eine Decke nur über einem Teil des Dachgeschosses (#786)
 Marios Wunsch (30.11.): eine Betondecke über dem Dachgeschoss nur vorne, neben dem Treppenhaus je 1 m, hinten offen; deine Wahl: „So bauen“ (Bilder in `docs/ideen-5.40`).
@@ -3672,9 +3674,9 @@ Marios Wunsch (30.11.): eine Betondecke über dem Dachgeschoss nur vorne, neben 
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | 247.1 | Browser-Test Teil `118_loft_ceiling` (neu, auch Hologramm und „✨ Neu“), dazu `10_roofs`; Marios Haus in der Demo nachgebaut und von vorne, oben und im Hologramm angesehen | Alles grün, nichts ragt aus dem Dach | ✅ (2026-11-30, Claude) |
-| 247.2 | Demo: Bearbeiten → Etage „Dach“ → Werkzeug „Raum“ → nur über der vorderen Hälfte einen Raum zeichnen | Rechts steht „🧱 Ein Raum auf der Dach-Etage ist auch die Decke …“ | ❓ |
-| 247.3 | Dann „Ganzes Haus“ von vorne und von der Seite ansehen | Die Decke ragt nicht aus dem Dach, das Dach bleibt zu | ❓ |
-| 247.4 | Video „Speicher: eine Decke nur über einem Teil des Dachgeschosses“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ❓ |
+| 247.2 | Demo: Bearbeiten → Etage „Dach“ → Werkzeug „Raum“ → nur über der vorderen Hälfte einen Raum zeichnen | Rechts steht „🧱 Ein Raum auf der Dach-Etage ist auch die Decke …“ | ✅ (2026-12-02, Claude, Demo) |
+| 247.3 | Dann „Ganzes Haus“ von vorne und von der Seite ansehen | Die Decke ragt nicht aus dem Dach, das Dach bleibt zu | ✅ (2026-12-02, Claude, Demo) |
+| 247.4 | Video „Speicher: eine Decke nur über einem Teil des Dachgeschosses“ in der Anleitung ansehen (nach dem Merge) | Zeigt die Schritte oben, Untertitel stimmen | ✅ (2026-12-02, Claude, Video vom 01.12. angesehen) |
 
 ## 248. Neu in 5.41.0: die Fenster- und Tür-Videos auch mit „✨ Neu“, bis 8 Flügel in „✨ Neu“
 Schritt 2 des Plans (`docs/ideen-5.39`), nachts gebaut; dein „konzentrier dich erstmal auf die Fenster und Türen und schau, was alles nicht geht“.
@@ -3682,9 +3684,9 @@ Schritt 2 des Plans (`docs/ideen-5.39`), nachts gebaut; dein „konzentrier dich
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | 248.1 | Die 7 Videos mit „✨ Neu“ aufgenommen (`--ui v2`); Felder von 11 Türen und Fenstern der Demo in beiden Leisten verglichen; Browser-Test `79_ui_v2` (8 Flügel) | Alle Videos laufen durch, nur die Flügelzahl fehlte | ✅ (2026-12-01, Claude) |
-| 248.2 | Demo, „✨ Neu“: ein Fenster anklicken → „Flügel & Öffnen“ → „4“, dann „5“ … bis „8“ | 8 Flügel im Bild, kein „9“ | ❓ |
-| 248.3 | Nach dem Merge und den neuen Videos: Anleitung mit „✨ Neu“, „Fenster“ suchen | Die Fenster-Videos tragen das Schild „✨ Neu“ und zeigen die neue Leiste | ❓ |
-| 248.4 | Dasselbe mit „Klassisch“ | Dieselben Videos mit der klassischen Leiste, unten „▶ Dasselbe mit „✨ Neu““ | ❓ |
+| 248.2 | Demo, „✨ Neu“: ein Fenster anklicken → „Flügel & Öffnen“ → „4“, dann „5“ … bis „8“ | 8 Flügel im Bild, kein „9“ | ✅ (2026-12-02, Claude, Demo) |
+| 248.3 | Nach dem Merge und den neuen Videos: Anleitung mit „✨ Neu“, „Fenster“ suchen | Die Fenster-Videos tragen das Schild „✨ Neu“ und zeigen die neue Leiste | ✅ (2026-12-02, Claude, Video „Bodentief, unten fest“ mit „✨ Neu“ angesehen) |
+| 248.4 | Dasselbe mit „Klassisch“ | Dieselben Videos mit der klassischen Leiste, unten „▶ Dasselbe mit „✨ Neu““ | ✅ (2026-12-02, Claude) |
 
 ## 249. Repariert in 5.41.1: zwei Plateaus übereinander, ein Haus auf seinem Plateau auf einem erhöhten Grundstück (#833)
 Dein Fund (30.11.): das zweite Grundstück 40 cm höher (oben Rasen), darauf das zweite Haus auf einem eigenen Plateau, die Garagen daneben auf dem erhöhten Rasen. Der Rasen deckte das Plateau des Hauses zu und schien in die Räume.
@@ -3692,9 +3694,9 @@ Dein Fund (30.11.): das zweite Grundstück 40 cm höher (oben Rasen), darauf das
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | 249.1 | Unit-Test `levels.test.mjs` (zwei neue Tests), Browser-Test Teil `119_stacked_plateaus` (neu, auch in ✨ Neu) | Alles grün | ✅ (2026-11-30, Claude) |
-| 249.2 | Werkzeug „Grundstück“: Belag 🌱 Rasen, eine Fläche über das ganze zweite Grundstück, „Höhe über dem Rasen“ 0,40, Rand 🧱 Mauer; danach (oder vorher) eine Fläche nur unter Haus 2, Höhe z. B. 0,70 | Haus 1 unten, Haus 2 auf seinem Plateau, die Garagen auf dem erhöhten Rasen; egal in welcher Reihenfolge gezeichnet | ❓ |
-| 249.3 | Im 3D-Bild flach von der Seite in die Garage und in Haus 2 schauen | Der Boden der Räume ist zu sehen, kein Rasen und keine Platten darin | ❓ |
-| 249.4 | Das Plateau von Haus 2 antippen, „＋ Außentreppe an die Haustür“ | Die Treppe steht auf dem erhöhten Rasen und geht nur die Stufe zum Haus hoch (bei 0,40 und 0,70: 2 Stufen) | ❓ |
+| 249.2 | Werkzeug „Grundstück“: Belag 🌱 Rasen, eine Fläche über das ganze zweite Grundstück, „Höhe über dem Rasen“ 0,40, Rand 🧱 Mauer; danach (oder vorher) eine Fläche nur unter Haus 2, Höhe z. B. 0,70 | Haus 1 unten, Haus 2 auf seinem Plateau, die Garagen auf dem erhöhten Rasen; egal in welcher Reihenfolge gezeichnet | ✅ (2026-12-02, Claude, Demo, beide Reihenfolgen) |
+| 249.3 | Im 3D-Bild flach von der Seite in die Garage und in Haus 2 schauen | Der Boden der Räume ist zu sehen, kein Rasen und keine Platten darin | ✅ (2026-12-02, Claude, Demo) |
+| 249.4 | Das Plateau von Haus 2 antippen, „＋ Außentreppe an die Haustür“ | Die Treppe steht auf dem erhöhten Rasen und geht nur die Stufe zum Haus hoch (bei 0,40 und 0,70: 2 Stufen) | ✅ (2026-12-02, Claude, Demo; das Plateau muss über die Wände hinaus gehen, genau auf der Wandmitte gezeichnet findet es keine Tür: #856) |
 
 ## 250. Repariert in 5.41.2: die Listen im Ablauf- und Szenen-Editor springen nicht mehr nach oben (#842)
 Gefunden, als das englische Video „flow“ der Anleitung den falschen Baustein angeklickt hat.
@@ -3702,10 +3704,10 @@ Gefunden, als das englische Video „flow“ der Anleitung den falschen Baustein
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | 250.1 | Browser-Test Teile `50_rules` und `52_scenes` (je eine neue Prüfung, ohne die Reparatur rot) | Alles grün | ✅ (2026-12-01, Claude) |
-| 250.2 | Demo: ▶ Abläufe → „＋ Neuer Ablauf“ → links nach unten scrollen → „🪟 Rollladen“ antippen | Die Liste links bleibt unten stehen, springt nicht nach oben | ❓ |
-| 250.3 | Dort rechts in der Geräteliste nach unten scrollen und etwa eine halbe Minute warten | Die Liste bleibt stehen | ❓ |
-| 250.4 | Demo: ▶ Abläufe → bei „Szenen“ „＋ Neue Szene“ → in der Geräteliste rechts weit nach unten scrollen und ein Gerät antippen | Die Liste bleibt da, wo das Gerät war | ❓ |
-| 250.5 | Wie 250.2, dann rechts in der Geräteliste einen Rollladen weit unten anhaken | Er rückt oben in die Liste (die gewählten zuerst), und die Liste zeigt ihn mit Haken | ❓ |
+| 250.2 | Demo: ▶ Abläufe → „＋ Neuer Ablauf“ → links nach unten scrollen → „🪟 Rollladen“ antippen | Die Liste links bleibt unten stehen, springt nicht nach oben | ✅ (2026-12-02, Claude, Demo) |
+| 250.3 | Dort rechts in der Geräteliste nach unten scrollen und etwa eine halbe Minute warten | Die Liste bleibt stehen | ✅ (2026-12-02, Claude, Demo) |
+| 250.4 | Demo: ▶ Abläufe → bei „Szenen“ „＋ Neue Szene“ → in der Geräteliste rechts weit nach unten scrollen und ein Gerät antippen | Die Liste bleibt da, wo das Gerät war | ✅ (2026-12-02, Claude, Demo) |
+| 250.5 | Wie 250.2, dann rechts in der Geräteliste einen Rollladen weit unten anhaken | Er rückt oben in die Liste (die gewählten zuerst), und die Liste zeigt ihn mit Haken | ✅ (2026-12-02, Claude, Demo) |
 
 ## 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand
 Aus Marios Bildern in #786: das Plateau über den Lichtschächten aufgeschnitten; und dein Hinweis: das Dach ist von der Seite nur ein Strich.
@@ -3714,7 +3716,7 @@ Aus Marios Bildern in #786: das Plateau über den Lichtschächten aufgeschnitten
 |---|---|---|---|
 | 251.1 | Unit-Tests `tests/lightwell.test.mjs`, `tests/roofedge.test.mjs` (neu); Browser-Test Teile `120_light_well_plateau` (neu, ohne die Reparatur rot), `109_light_wells`, `66_gables`, `10_roofs` und die Plateau- und Dach-Teile | Alles grün | ✅ (2026-12-01, Claude) |
 | 251.2 | Demo, Bearbeiten: ein Haus mit Keller und Kellerfenster, unter „Grundstück“ „▲ Plateau unter das Haus“ → „Anlegen“, Höhe 0,65; dann Erdgeschoss, 3D, vor das Kellerfenster drehen | Der Lichtschacht liegt oben auf dem Plateau (Gitterrost 10 cm über der Oberseite), die Steinmauer geht um ihn herum; kein Schlitz und kein Loch im Plateau | ✅ (2026-12-01, Claude, Demo) |
-| 251.3 | Dein Haus mit Plateau (oder Marios Haus): vorne und hinten an die Kellerfenster drehen | Wie 251.2, kein Loch neben der Hauswand | ❓ |
+| 251.3 | Dein Haus mit Plateau (oder Marios Haus): vorne und hinten an die Kellerfenster drehen | Wie 251.2, kein Loch neben der Hauswand | ✅ (2026-12-02, Claude, Marios nachgebautes Haus) |
 | 251.4 | Demo: „Ganzes Haus“, von der Seite auf das Dach schauen (Traufe und Giebel) | Unter dem Dachrand ein dunkelrotes Band, das Dach ist kein dünner Strich mehr; an den Gauben auch | ✅ (2026-12-01, Claude, Demo) |
 | 251.5 | Dein Eindruck: gefällt dir der Dachrand so (Breite 20 cm, Farbe etwas dunkler als das Dach)? | Passt so, oder: breiter / schmaler / andere Farbe | ✅ (2026-12-01, „finde den Rand cool“) |
 
@@ -3723,8 +3725,8 @@ Aus Marios Antwort in #786 (01.12.): der First rückte zum Balkon; zwischen KG u
 
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| 252.1 | Unit-Tests `tests/roofover.test.mjs` (neu), `tests/roofs.test.mjs`; Browser-Test Teile `110_entrance`, `09_floors`, `106_garage_slab`, `93_plateau_more`, `10_roofs`, `66_gables` | Alles grün | ❓ |
-| 252.2 | Demo, Bearbeiten: im Obergeschoss hinten einen Balkon über die ganze Breite zeichnen, „Balkon / Dachterrasse“ und „Hausdach reicht darüber“ ankreuzen; dann „Ganzes Haus“ und von der Seite (auf den Giebel) schauen | Der First liegt über der Mitte des Hauses, nur hinten reicht das Dach über den Balkon; vorne ist der Überstand wie vorher | ❓ |
-| 252.3 | Demo: ein Haus mit Keller, unter „Grundstück“ „▲ Plateau unter das Haus“, Höhe 0,65; dann „Ganzes Haus“ von der Seite, einmal ohne und einmal mit „Ansicht“ → „Aufeinander“ | Zwischen Keller und Erdgeschoss keine große Lücke: unter dem Erdgeschoss ein Sockel in Fassadenfarbe, die Lücke (bzw. die Decke) so groß wie zwischen den anderen Etagen | ❓ |
-| 252.4 | Marios Haus (#786): bei der Etage „Dachstuhl“ „Größe selbst festlegen“ ausschalten | Der First in der Mitte, vorne der normale Überstand, hinten über den Balkon | ❓ |
+| 252.1 | Unit-Tests `tests/roofover.test.mjs` (neu), `tests/roofs.test.mjs`; Browser-Test Teile `110_entrance`, `09_floors`, `106_garage_slab`, `93_plateau_more`, `10_roofs`, `66_gables` | Alles grün | ✅ (2026-12-02, Claude: alle 125 CI-Jobs nach dem Merge grün, Unit-Tests) |
+| 252.2 | Demo, Bearbeiten: im Obergeschoss hinten einen Balkon über die ganze Breite zeichnen, „Balkon / Dachterrasse“ und „Hausdach reicht darüber“ ankreuzen; dann „Ganzes Haus“ und von der Seite (auf den Giebel) schauen | Der First liegt über der Mitte des Hauses, nur hinten reicht das Dach über den Balkon; vorne ist der Überstand wie vorher | ✅ (2026-12-02, Claude, Demo) |
+| 252.3 | Demo: ein Haus mit Keller, unter „Grundstück“ „▲ Plateau unter das Haus“, Höhe 0,65; dann „Ganzes Haus“ von der Seite, einmal ohne und einmal mit „Ansicht“ → „Aufeinander“ | Zwischen Keller und Erdgeschoss keine große Lücke: unter dem Erdgeschoss ein Sockel in Fassadenfarbe, die Lücke (bzw. die Decke) so groß wie zwischen den anderen Etagen | ✅ (2026-12-02, Claude, Demo) |
+| 252.4 | Marios Haus (#786): bei der Etage „Dachstuhl“ „Größe selbst festlegen“ ausschalten | Der First in der Mitte, vorne der normale Überstand, hinten über den Balkon | ✅ (2026-12-02, Claude, Marios nachgebautes Haus) |
 
