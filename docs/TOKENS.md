@@ -2,15 +2,15 @@
 
 <!-- Wird von tools/tokens.py erzeugt (Workflow „Token count“ nach jedem Merge). Nicht von Hand ändern. -->
 
-Stand: 2026-12-01 · 167 Sitzungen
+Stand: 2026-12-02 · 168 Sitzungen
 
-**Insgesamt: 11,62 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
+**Insgesamt: 11,66 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
 
 | | Tokens | Was ist das? |
 |---|---:|---|
-| Geschrieben | 30,4 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
-| Neu gelesen | 107,7 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
-| Wieder gelesen | 11,48 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
+| Geschrieben | 30,5 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
+| Neu gelesen | 108,2 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
+| Wieder gelesen | 11,53 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
 
 Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal mit welchem Zugang). Was nach dem letzten Commit einer Sitzung noch verbraucht wird, fehlt; die Zahl ist also eher zu klein.
 
@@ -18,7 +18,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Monat | Sitzungen | Tokens | davon geschrieben |
 |---|---:|---:|---:|
-| 2026-12 | 2 | 142,4 Mio. | 321 Tsd. |
+| 2026-12 | 3 | 190,4 Mio. | 434 Tsd. |
 | 2026-11 | 79 | 5,35 Mrd. | 12,3 Mio. |
 | 2026-10 | 73 | 4,13 Mrd. | 11,7 Mio. |
 | geschätzt | 13 | 2,00 Mrd. | 6,0 Mio. |
@@ -27,6 +27,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Beginn | Sitzung | Worum es ging | Tokens | davon geschrieben | Quelle |
 |---|---|---|---:|---:|---|
+| 2026-12-01 | [018pwcmy…](https://claude.ai/code/session_018pwcmyL1DuHqukfFFKqTDR) | claude/sweet-turing-2g6prv | 48,1 Mio. | 112 Tsd. | gezählt |
 | 2026-12-01 | [018pwcmv…](https://claude.ai/code/session_018pwcmvV3cXVFM66SuGarUu) | claude/modest-ritchie-ftx99k | 83,0 Mio. | 181 Tsd. | gezählt |
 | 2026-12-01 | [018pwcmz…](https://claude.ai/code/session_018pwcmzDAz3kidHkJfgFGdq) | claude/quirky-volta-fqb1h7 | 59,4 Mio. | 140 Tsd. | gezählt |
 | 2026-11-30 | [018pwcmw…](https://claude.ai/code/session_018pwcmwdB2unCkWP6JEE51b) | claude/blissful-heisenberg-kl9hg8 | 326,0 Mio. | 518 Tsd. | gezählt |
