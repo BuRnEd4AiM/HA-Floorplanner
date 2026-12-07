@@ -2,14 +2,14 @@
 
 <!-- Wird von tools/tokens.py erzeugt (Workflow „Token count“ nach jedem Merge). Nicht von Hand ändern. -->
 
-Stand: 2026-12-04 · 169 Sitzungen
+Stand: 2026-12-07 · 170 Sitzungen
 
 **Insgesamt: 11,71 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
 
 | | Tokens | Was ist das? |
 |---|---:|---|
 | Geschrieben | 30,7 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
-| Neu gelesen | 108,5 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
+| Neu gelesen | 108,6 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
 | Wieder gelesen | 11,57 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
 
 Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal mit welchem Zugang). Was nach dem letzten Commit einer Sitzung noch verbraucht wird, fehlt; die Zahl ist also eher zu klein.
@@ -18,7 +18,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Monat | Sitzungen | Tokens | davon geschrieben |
 |---|---:|---:|---:|
-| 2026-12 | 4 | 233,3 Mio. | 565 Tsd. |
+| 2026-12 | 5 | 239,9 Mio. | 606 Tsd. |
 | 2026-11 | 79 | 5,35 Mrd. | 12,3 Mio. |
 | 2026-10 | 73 | 4,13 Mrd. | 11,7 Mio. |
 | geschätzt | 13 | 2,00 Mrd. | 6,0 Mio. |
@@ -27,6 +27,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Beginn | Sitzung | Worum es ging | Tokens | davon geschrieben | Quelle |
 |---|---|---|---:|---:|---|
+| 2026-12-07 | [012p9z3M…](https://claude.ai/code/session_012p9z3MwPDNZz73dgDSNp54) | claude/intelligent-tesla-jr6a94 | 6,6 Mio. | 41 Tsd. | gezählt |
 | 2026-12-02 | [018pwcmy…](https://claude.ai/code/session_018pwcmyKNmVqRedtD2GmZNK) | claude/peaceful-darwin-noffu2 | 42,9 Mio. | 132 Tsd. | gezählt |
 | 2026-12-01 | [018pwcmy…](https://claude.ai/code/session_018pwcmyL1DuHqukfFFKqTDR) | claude/sweet-turing-2g6prv | 48,1 Mio. | 112 Tsd. | gezählt |
 | 2026-12-01 | [018pwcmv…](https://claude.ai/code/session_018pwcmvV3cXVFM66SuGarUu) | claude/modest-ritchie-ftx99k | 83,0 Mio. | 181 Tsd. | gezählt |
