@@ -180,3 +180,94 @@ test('the tab bar and the wall tablet (#479): off unless asked for, the tab bar 
   assert.equal(Card.kioskWanted({ kiosk: true }, tablet, '?edit=1&kiosk=0'), false);
   assert.equal(Card.kioskWanted({ kiosk: true }, tablet, '?kiosk=offline'), true);
 });
+
+/* ---- opening the add-on: a stand-in of Home Assistant's websocket (#861). Each test loads the card afresh: it remembers the add-on,
+ * the session and which commands Home Assistant knows for the whole page. ---- */
+function load() {
+  const own = {};
+  const document = { addEventListener() {}, cookie: '' };
+  vm.runInNewContext(readFileSync(file, 'utf8'), {
+    window: { customCards: [] }, HTMLElement: class {}, CustomEvent: class {}, URLSearchParams, setInterval, clearInterval, setTimeout, clearTimeout,
+    customElements: { get: (n) => own[n], define: (n, c) => { own[n] = c; } },
+    document, navigator: { language: 'de-DE' }, location: { protocol: 'https:' },
+  });
+  return { Card: own['floorplan3d-card'], document };
+}
+/** Home Assistant 2026.<month> as it answers the card: since 2026.11 the commands supervisor/ingress/... (an add-on whose panel is not
+ *  for administrators only, for every user), since 2026.12 supervisor/api for administrators only (homeassistant/components/hassio) */
+function homeAssistant({ month, admin, installed, panels = {} }) {
+  const calls = [];
+  const fail = (code, message) => Promise.reject({ code, message });
+  const info = (slug) => {
+    const a = installed[slug];
+    return a ? Promise.resolve({ name: '3D Floorplan', slug, version: a.version, state: a.state || 'started', ingress_url: `/api/hassio_ingress/${slug}-token/` })
+      : fail('unknown_error', `App ${slug} does not exist`);
+  };
+  const mayOpen = (slug) => admin || (installed[slug] && !installed[slug].panel_admin);
+  const hass = {
+    panels, user: { is_admin: admin },
+    callWS(msg) {
+      calls.push(`${msg.type}${msg.endpoint ? ` ${msg.endpoint}` : ''}`);
+      if (msg.type.startsWith('supervisor/ingress/') && month < 11) return fail('unknown_command', 'Unknown command.');
+      if (msg.type === 'supervisor/ingress/info') return mayOpen(msg.slug) ? info(msg.slug) : fail('unauthorized', 'Unauthorized');
+      if (msg.type === 'supervisor/ingress/session') return mayOpen(msg.slug) ? Promise.resolve({ session: 'new-session' }) : fail('unauthorized', 'Unauthorized');
+      if (msg.type === 'supervisor/ingress/validate_session') return Promise.resolve(null);
+      if (msg.type !== 'supervisor/api') return fail('unknown_command', 'Unknown command.');
+      const open = /^\/ingress\/(session|validate_session)$|^\/addons\/[^/]+\/info$/.test(msg.endpoint);
+      if (!admin && (month >= 12 || !open)) return fail('unauthorized', 'Unauthorized');
+      const m = msg.endpoint.match(/^\/addons\/([^/]+)\/info$/);
+      if (m) return info(m[1]);
+      if (msg.endpoint === '/ingress/session') return Promise.resolve({ session: 'old-session' });
+      if (msg.endpoint === '/addons') return Promise.resolve({ addons: Object.keys(installed).map((slug) => ({ slug })) });
+      return fail('unknown_error', 'not here');
+    },
+  };
+  return { hass, calls };
+}
+const PANEL = { '05edeb72_floorplan3d': { component_name: 'app', url_path: '05edeb72_floorplan3d', config: { addon: '05edeb72_floorplan3d' } } };
+const INSTALLED = { '05edeb72_floorplan3d': { version: '5.41.6' } };
+
+test('Home Assistant 2026.12, a user without admin rights (#861): the card opens the add-on as the sidebar does, not through supervisor/api', async () => {
+  const { Card, document } = load();
+  const { hass, calls } = homeAssistant({ month: 12, admin: false, installed: INSTALLED, panels: PANEL });
+  const addon = await Card.open(hass, {});
+  eq(addon, { slug: '05edeb72_floorplan3d', ingressUrl: '/api/hassio_ingress/05edeb72_floorplan3d-token/', version: '5.41.6' });
+  assert.match(document.cookie, /^ingress_session=new-session;path=\/api\/hassio_ingress\/;SameSite=Strict;Secure$/);
+  eq(calls, ['supervisor/ingress/info', 'supervisor/ingress/session']);
+});
+test('the same user with an add-on hidden from the sidebar: found by its usual name, or a clear message with what was tried', async () => {
+  let { Card } = load();
+  let { hass } = homeAssistant({ month: 12, admin: false, installed: INSTALLED });
+  assert.equal((await Card.open(hass, {})).slug, '05edeb72_floorplan3d');
+  ({ Card } = load());
+  ({ hass } = homeAssistant({ month: 12, admin: false, installed: { '0badc0de_floorplan3d': { version: '5.41.6' } } }));
+  const e = await Card.open(hass, {}).then(() => null, (x) => x);
+  assert.equal(e.kind, 'noAccess');
+  assert.ok(e.tried.includes('05edeb72_floorplan3d'));
+  ({ Card } = load());                                                    // ... the card option "addon" opens it
+  assert.equal((await Card.open(hass, { addon: '0badc0de_floorplan3d' })).slug, '0badc0de_floorplan3d');
+  ({ Card } = load());                                                    // a panel for administrators only stays closed
+  ({ hass } = homeAssistant({ month: 12, admin: false, installed: { '05edeb72_floorplan3d': { version: '5.41.6', panel_admin: true } }, panels: PANEL }));
+  assert.equal((await Card.open(hass, {}).then(() => null, (x) => x)).kind, 'noAccess');
+});
+test('an administrator on Home Assistant 2026.12: the add-on under another repository name is found in the list of installed add-ons', async () => {
+  const { Card } = load();
+  const { hass, calls } = homeAssistant({ month: 12, admin: true, installed: { '0badc0de_floorplan3d_beta': { version: '5.41.6' } } });
+  assert.equal((await Card.open(hass, {})).slug, '0badc0de_floorplan3d_beta');
+  assert.ok(calls.includes('supervisor/api /addons'));
+});
+test('Home Assistant 2026.10 and older does not know the new commands: supervisor/api as before, the new ones asked only once', async () => {
+  const { Card, document } = load();
+  const { hass, calls } = homeAssistant({ month: 10, admin: false, installed: INSTALLED, panels: PANEL });
+  assert.equal((await Card.open(hass, {})).slug, '05edeb72_floorplan3d');
+  assert.match(document.cookie, /^ingress_session=old-session;/);
+  eq(calls, ['supervisor/ingress/info', 'supervisor/api /addons/05edeb72_floorplan3d/info', 'supervisor/api /ingress/session']);
+});
+test('a stopped or too old add-on says so, also through the new commands', async () => {
+  let { Card } = load();
+  let { hass } = homeAssistant({ month: 12, admin: false, installed: { '05edeb72_floorplan3d': { version: '5.41.6', state: 'stopped' } }, panels: PANEL });
+  assert.equal((await Card.open(hass, {}).then(() => null, (x) => x)).kind, 'notRunning');
+  ({ Card } = load());
+  ({ hass } = homeAssistant({ month: 12, admin: false, installed: { '05edeb72_floorplan3d': { version: '3.70.0' } }, panels: PANEL }));
+  assert.equal((await Card.open(hass, {}).then(() => null, (x) => x)).kind, 'tooOld');
+});

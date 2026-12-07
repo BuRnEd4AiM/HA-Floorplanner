@@ -1,20 +1,33 @@
 """Dashboard card (#13): the Lovelace card dist/floorplan3d-card.js on a stand-in dashboard, the add-on page in it (?card=1), errors of the card.
 """
 # The card runs on a stand-in page of the add-on's own address with a fake `hass`: the Supervisor answers with the add-on (Ingress address
-# "/", the add-on itself) and a session. The add-on page in the card is the real one.
+# "/", the add-on itself) and a session. The add-on page in the card is the real one. The fake is Home Assistant 2026.11 or newer with its
+# own commands for Ingress (supervisor/ingress/..., #861), answered like the Supervisor's endpoints (window.calls has the endpoint,
+# window.types the command); ha 'user': a user without admin rights on 2026.12 (supervisor/api says "Unauthorized"), 'old': a Home
+# Assistant before 2026.11 that does not know the new commands.
 CARD_JS = (Path(S).parent.parent / "dist" / "floorplan3d-card.js").read_text(encoding="utf-8")
 HOST = """<!doctype html><html><head><meta charset="utf-8"><script src="/__card.js"></script></head><body style="margin:0;width:900px">
 <script>
-window.calls = [];
-window.fakeHass = (answer, panel = true) => ({ language: 'en', locale: { language: 'en' }, themes: { darkMode: false },
+window.calls = []; window.types = [];
+const ENDPOINT = { 'supervisor/ingress/info': (m) => `/addons/${m.slug}/info`, 'supervisor/ingress/session': () => '/ingress/session',
+  'supervisor/ingress/validate_session': () => '/ingress/validate_session' };
+window.fakeHass = (answer, panel = true, ha = 'new') => ({ language: 'en', locale: { language: 'en' }, themes: { darkMode: false },
+  user: { name: 'Test', is_admin: ha !== 'user' },
   panels: { lovelace: { url_path: 'lovelace', config: {} }, ...(panel ? { abcd1234_floorplan3d: { component_name: 'app', url_path: 'abcd1234_floorplan3d', config: { addon: 'abcd1234_floorplan3d' } } } : {}) },
-  callWS: async (m) => { window.calls.push(m.endpoint); return answer(m); } });
-window.okHass = window.fakeHass((m) => {
+  callWS: async (m) => {
+    const endpoint = ENDPOINT[m.type] ? ENDPOINT[m.type](m) : m.endpoint;
+    window.calls.push(endpoint); window.types.push(m.type);
+    if (ENDPOINT[m.type] && ha === 'old') throw { code: 'unknown_command', message: 'Unknown command.' };
+    if (m.type === 'supervisor/api' && ha === 'user') throw { code: 'unauthorized', message: 'Unauthorized' };
+    return answer({ ...m, endpoint });
+  } });
+window.okAnswer = (m) => {
   if (m.endpoint === '/addons/abcd1234_floorplan3d/info') return { state: 'started', version: '3.75.0', ingress_url: '/' };
   if (m.endpoint === '/ingress/session') return { session: 'sess1' };
   if (m.endpoint === '/ingress/validate_session') return {};
   throw { code: 'unknown_error', message: 'Addon does not exist' };
-});
+};
+window.okHass = window.fakeHass(window.okAnswer);
 window.addCard = (config, hass) => { const c = document.createElement('floorplan3d-card'); c.setConfig(config); c.hass = hass; document.body.append(c); return c; };
 window.cardMsg = (c) => { const m = c.shadowRoot.querySelector('.msg'); return m.hidden ? '' : m.textContent; };
 window.cardSrc = (c) => c.shadowRoot.querySelector('iframe').getAttribute('src') || '';
@@ -31,6 +44,8 @@ pgC.wait_for_function("cardSrc(window.c1) !== ''", timeout=10000)
 src = pgC.evaluate("cardSrc(window.c1)")
 calls = pgC.evaluate("window.calls")
 check("card (#13): it finds the add-on by its sidebar panel and opens an Ingress session", calls[:2] == ["/addons/abcd1234_floorplan3d/info", "/ingress/session"], calls)
+types = pgC.evaluate("window.types")
+check("card (#861): with Home Assistant's own commands for Ingress, as its sidebar panel", types[:2] == ["supervisor/ingress/info", "supervisor/ingress/session"], types)
 check("card (#13): the frame opens the add-on with ?card=1 and the options", src.startswith("/?card=1") and all(x in src for x in ["floor=house", "theme=light", "heatmap=temp", "room_panel=0", "idle_return=1"]), src)
 check("card (#13): the height and the title", pgC.evaluate("window.c1.shadowRoot.querySelector('.box').style.height") == "400px"
       and pgC.evaluate("window.c1.shadowRoot.querySelector('ha-card').getAttribute('header')") == "Haus")
@@ -154,4 +169,18 @@ msgs = pgC.evaluate("[c2, c3, c4, c5].map(c => [cardMsg(c), cardSrc(c)])")
 check("card (#13): add-on not installed, not running, too old, no access: the card says so and opens nothing",
       "not found" in msgs[0][0] and "local_floorplan3d" in msgs[0][0] and "not running" in msgs[1][0] and "3.60.0" in msgs[2][0] and "does not let this user" in msgs[3][0]
       and all(s == "" for _, s in msgs), msgs)
+# a user without admin rights on Home Assistant 2026.12 (#861): supervisor/api says "Unauthorized", the card opens the add-on all the same
+pgC.goto(BASE + "cardhost.html")
+pgC.evaluate("window.c8 = addCard({}, fakeHass(okAnswer, true, 'user'))")
+pgC.wait_for_timeout(1500)
+check("card (#861): a user without admin rights on Home Assistant 2026.12 sees the add-on in the card",
+      pgC.evaluate("cardSrc(window.c8)").startswith("/?card=1") and pgC.evaluate("cardMsg(window.c8)") in ("", "Loading 3D Floorplan …")
+      and "supervisor/api" not in pgC.evaluate("window.types"), [pgC.evaluate("cardMsg(window.c8)"), pgC.evaluate("window.types")])
+# a Home Assistant before 2026.11: the new commands unknown, the card asks supervisor/api as before
+pgC.goto(BASE + "cardhost.html")
+pgC.evaluate("window.c9 = addCard({}, fakeHass(okAnswer, true, 'old'))")
+pgC.wait_for_timeout(1500)
+check("card (#861): a Home Assistant before 2026.11 (without the new commands): through supervisor/api as before",
+      pgC.evaluate("cardSrc(window.c9)").startswith("/?card=1") and pgC.evaluate("window.calls")[:3] == ["/addons/abcd1234_floorplan3d/info"] * 2 + ["/ingress/session"]
+      and pgC.evaluate("window.types")[1:3] == ["supervisor/api", "supervisor/api"], [pgC.evaluate("window.calls"), pgC.evaluate("window.types")])
 pgC.close()

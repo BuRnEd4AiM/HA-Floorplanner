@@ -567,7 +567,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 251. Repariert in 5.41.3: Lichtschacht am Plateau ohne Loch (#844), das Dach mit Dicke am Rand | 5 | 0 | 0 | 0 | – |
 | 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 4 | 0 | 0 | 0 | – |
 | 253. Repariert in 5.41.5: eine niedrige Wand neben dem Haus bleibt unter einem Dach auf Kniestock ganz (#858) | 2 | 0 | 1 | 0 | 253.3 |
-| **Zusammen** | **1511** | **2** | **165** | **92** | |
+| 254. Repariert in 5.41.6: die Dashboard-Karte für Benutzer ohne Admin-Rechte mit Home Assistant 2026.12 (#861) | 1 | 0 | 3 | 0 | 254.2 bis 254.4 |
+| **Zusammen** | **1512** | **2** | **168** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3740,3 +3741,14 @@ Aus rhiermeis Issue #858 (02.12.): seine Balkon-Brüstung (drei 0,9 m hohe Wänd
 | 253.1 | Unit-Tests `tests/attic.test.mjs`, `tests/roofs.test.mjs`; Browser-Test Teile `121_roof_outside` (neu), `10_roofs`, `66_gables`, `118_loft_ceiling`, `81_roof_lock`, `82_stacked_openings` | Alles grün | ✅ (2026-12-02, Claude: lokal, Unit-Tests und 213 von 213 Browser-Prüfungen, ohne die Reparatur wird `121_roof_outside` rot; nach dem Merge alle 126 CI-Jobs grün) |
 | 253.2 | Demo, Bearbeiten: im Erdgeschoss neben dem Haus einen Balkon mit drei 0,9 m hohen Wänden zeichnen; beim Dach „Ausgebauter Dachstuhl“ (Kniestock 1 m) und „Größe selbst festlegen“ nur über das Haus; das Erdgeschoss von der Balkonseite anschauen | Die Brüstung steht ganz da (vorher schräg oder ganz weg); die Hauswände enden weiter an der Dachschräge | ✅ (2026-12-02, Claude: in der von GitHub gebauten Demo 5.41.5 wie im Vorher-Nachher-Bild; das Dachgeschoss des Demo-Hauses mit Kniestock und Gauben in drei Ansichten Bildpunkt für Bildpunkt wie in 5.41.4) |
 | 253.3 | Bei rhiermei (#858): sein Haus nach dem Update | Die Betonbrüstung am Balkon ist wieder da | ❓ |
+
+
+## 254. Repariert in 5.41.6: die Dashboard-Karte für Benutzer ohne Admin-Rechte mit Home Assistant 2026.12 (#861)
+Aus FrankBeckers Issue #861 (07.12.): die Karte sagte einem eingeschränkten Tablet-Benutzer „Unauthorized“, die Seitenleiste ging.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 254.1 | Unit-Test `tests/card.test.mjs` (ein nachgebautes Home Assistant 2026.10, 2026.11 und 2026.12, mit und ohne Admin-Rechte); Browser-Test Teil `13_card` | Alles grün | ✅ (2026-12-07, Claude: lokal 21 von 21 Unit-Tests und 116 von 116 Browser-Prüfungen; mit der alten Karte sagt das nachgebaute 2026.12 „Unauthorized“ wie bei Frank) |
+| 254.2 | In deinem Home Assistant (2026.12): die Karte in HACS aktualisieren, Browser neu laden; das Dashboard mit der Karte als Benutzer **ohne** Admin-Rechte öffnen (z. B. der Tablet-Benutzer) | Die Karte zeigt das Haus, keine Meldung „Unauthorized“ | ❓ |
+| 254.3 | Dasselbe als Admin | Die Karte zeigt das Haus wie bisher | ❓ |
+| 254.4 | Bei FrankBecker (#861): seine Karte am iPad nach dem Update | Die Karte geht auch für seinen eingeschränkten Benutzer | ❓ |
