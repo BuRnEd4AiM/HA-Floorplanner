@@ -3748,7 +3748,7 @@ Aus FrankBeckers Issue #861 (07.12.): die Karte sagte einem eingeschränkten Tab
 
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| 254.1 | Unit-Test `tests/card.test.mjs` (ein nachgebautes Home Assistant 2026.10, 2026.11 und 2026.12, mit und ohne Admin-Rechte); Browser-Test Teil `13_card` | Alles grün | ✅ (2026-12-07, Claude: lokal 21 von 21 Unit-Tests und 116 von 116 Browser-Prüfungen; mit der alten Karte sagt das nachgebaute 2026.12 „Unauthorized“ wie bei Frank) |
+| 254.1 | Unit-Test `tests/card.test.mjs` (ein nachgebautes Home Assistant 2026.10, 2026.11 und 2026.12, mit und ohne Admin-Rechte); Browser-Test Teil `13_card` | Alles grün | ✅ (2026-12-07, Claude: lokal 21 von 21 Unit-Tests und 116 von 116 Browser-Prüfungen; mit der alten Karte sagt das nachgebaute 2026.12 „Unauthorized“ wie bei Frank; alle 127 CI-Jobs des Pull Requests und die CI nach dem Merge grün; die Karte im Release v5.41.6 ist die neue Datei) |
 | 254.2 | In deinem Home Assistant (2026.12): die Karte in HACS aktualisieren, Browser neu laden; das Dashboard mit der Karte als Benutzer **ohne** Admin-Rechte öffnen (z. B. der Tablet-Benutzer) | Die Karte zeigt das Haus, keine Meldung „Unauthorized“ | ❓ |
 | 254.3 | Dasselbe als Admin | Die Karte zeigt das Haus wie bisher | ❓ |
 | 254.4 | Bei FrankBecker (#861): seine Karte am iPad nach dem Update | Die Karte geht auch für seinen eingeschränkten Benutzer | ❓ |
