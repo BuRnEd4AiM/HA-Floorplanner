@@ -10,8 +10,8 @@
  * /local/floorplan3d-card.js as a dashboard resource (JavaScript module). One plain file, no build step, no imports.
  *
  * How it works: the card shows the add-on's own page in a frame through Home Assistant Ingress, the same way the add-on's sidebar panel
- * does. It asks the Supervisor for the add-on's Ingress address (/addons/<slug>/info) and an Ingress session (a cookie), and checks the
- * session every minute so it stays valid. The page reads the card's options from its address (?card=1&floor=..., cardmode.js in the
+ * does. It asks Home Assistant for the add-on's Ingress address (supervisor/ingress/info) and an Ingress session (a cookie), and checks
+ * the session every minute so it stays valid. The page reads the card's options from its address (?card=1&floor=..., cardmode.js in the
  * add-on): a live view like a wall tablet, the look for this screen only. The parts without the page (finding the add-on, the address,
  * the size, the editor's fields) are static methods of the card class (unit test: tests/card.test.mjs).
  *
@@ -51,7 +51,7 @@
       notFound: 'The 3D Floorplan add-on was not found. Install and start it (Settings → Apps, formerly Add-ons), or enter its slug in the card option "addon". Tried: {tried}',
       notRunning: 'The 3D Floorplan add-on is not running. Start it in Settings → Apps (formerly Add-ons).',
       tooOld: 'The 3D Floorplan add-on is version {v}. The card needs {min} or newer: update the add-on.',
-      noAccess: 'Home Assistant does not let this user open the add-on: {e}',
+      noAccess: 'Home Assistant does not let this user open the add-on: {e}. For a user without admin rights the card finds the add-on through the sidebar ("Show in sidebar" on) or its slug in the card option "addon". Tried: {tried}',
       failed: 'The 3D Floorplan add-on could not be opened: {e}',
       title: 'Title', house: 'House', floor: 'Floor', room: 'Room (a room tablet)', height: 'Height', fill: 'Fill the screen',
       view: 'Show', 'view.3d': 'The 3D view', 'view.room': 'Only the room in 3D (stays in the room, choose a room)',
@@ -78,7 +78,7 @@
       notFound: 'Das Add-on 3D Floorplan wurde nicht gefunden. Installiere und starte es (Einstellungen → Apps, früher Add-ons) oder trage seinen Slug in der Karten-Option „addon“ ein. Gesucht: {tried}',
       notRunning: 'Das Add-on 3D Floorplan läuft nicht. Starte es unter Einstellungen → Apps (früher Add-ons).',
       tooOld: 'Das Add-on 3D Floorplan hat die Version {v}. Die Karte braucht {min} oder neuer: bitte das Add-on aktualisieren.',
-      noAccess: 'Home Assistant lässt diesen Benutzer das Add-on nicht öffnen: {e}',
+      noAccess: 'Home Assistant lässt diesen Benutzer das Add-on nicht öffnen: {e}. Für einen Benutzer ohne Admin-Rechte findet die Karte das Add-on über die Seitenleiste („In der Seitenleiste anzeigen“ an) oder über seinen Slug in der Karten-Option „addon“. Gesucht: {tried}',
       failed: 'Das Add-on 3D Floorplan konnte nicht geöffnet werden: {e}',
       title: 'Titel', house: 'Haus', floor: 'Etage', room: 'Raum (Raum-Tablet)', height: 'Höhe', fill: 'Bildschirm füllen',
       view: 'Anzeige', 'view.3d': '3D-Ansicht', 'view.room': 'Nur der Raum in 3D (bleibt im Raum, Raum wählen)',
@@ -104,27 +104,45 @@
   const texts = (hass) => TEXT[String(hass?.locale?.language || hass?.language || navigator.language || 'en').slice(0, 2)] || TEXT.en;
   const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
-  /* ---- the Ingress session: one for all cards of the page, checked every minute while a card is shown ---- */
-  const ingress = { id: null, pending: null, timer: null, users: 0, hass: null };
+  /* ---- Home Assistant's commands for an add-on's Ingress (#861). Since 2026.11 it has its own, the ones its sidebar panel uses:
+   * supervisor/ingress/info, /session and /validate_session, for every user who may open the add-on's panel (panel_admin: false).
+   * Since 2026.12 the general supervisor/api is for administrators only: a user without admin rights got "Unauthorized" there.
+   * An older Home Assistant does not know the new commands ("unknown_command"): then supervisor/api as before. ---- */
   const supervisor = (hass, endpoint, method = 'get', data) => hass.callWS({ type: 'supervisor/api', endpoint, method, ...(data ? { data } : {}) });
+  const api = { old: false };                       // true once Home Assistant did not know the new commands
+  async function ingressCall(hass, msg, endpoint, method, data) {
+    if (!api.old) {
+      try { return await hass.callWS(msg); }
+      catch (e) { if (e?.code !== 'unknown_command') throw e; api.old = true; }
+    }
+    return supervisor(hass, endpoint, method, data);
+  }
+  /** { slug, state, version, ingress_url, ... } of an installed add-on */
+  const addonInfo = (hass, slug) => ingressCall(hass, { type: 'supervisor/ingress/info', slug }, `/addons/${slug}/info`, 'get');
+  const newSession = (hass, slug) => ingressCall(hass, { type: 'supervisor/ingress/session', slug }, '/ingress/session', 'post');
+  const checkSession = (hass, session) => ingressCall(hass, { type: 'supervisor/ingress/validate_session', session }, '/ingress/validate_session', 'post', { session });
+
+  /* ---- the Ingress session: one for all cards of the page, checked every minute while a card is shown ---- */
+  const ingress = { id: null, slug: null, pending: null, timer: null, users: 0, hass: null };
   function setCookie(id) {
     document.cookie = `ingress_session=${id};path=/api/hassio_ingress/;SameSite=Strict${location.protocol === 'https:' ? ';Secure' : ''}`;
   }
-  function session(hass) {
-    ingress.hass = hass;
+  /** the session (asked for the add-on `slug`: Home Assistant checks that this user may open it) */
+  function session(hass, slug) {
+    ingress.hass = hass; ingress.slug = slug;
     if (ingress.id) return Promise.resolve(ingress.id);
     if (!ingress.pending) {
-      ingress.pending = supervisor(hass, '/ingress/session', 'post')
+      ingress.pending = newSession(hass, slug)
         .then((r) => { ingress.id = r.session; setCookie(r.session); return r.session; })
         .finally(() => { ingress.pending = null; });
     }
     return ingress.pending;
   }
   async function refresh() {
-    const { hass, id } = ingress;
+    const { hass, id, slug } = ingress;
     if (!hass || !id) return;
-    try { await supervisor(hass, '/ingress/validate_session', 'post', { session: id }); setCookie(id); }
-    catch { ingress.id = null; try { await session(hass); } catch { /* again in a minute */ } }
+    try { await checkSession(hass, id); setCookie(id); }
+    catch { ingress.id = null; try { await session(hass, slug); } catch { /* again in a minute */ } }
   }
   function hold(on) {
     ingress.users = Math.max(0, ingress.users + (on ? 1 : -1));
@@ -164,6 +182,12 @@
 
   /* ---- the add-on: looked up once per page and slug (cards asking at the same time share the answer; a failure is asked again) ---- */
   const found = new Map();
+  /** the running add-on and an Ingress session for it, all a card or the editor needs to load the add-on's page */
+  async function openAddon(hass, config) {
+    const addon = await findAddon(hass, config);
+    await session(hass, addon.slug);
+    return addon;
+  }
   /** { slug, ingressUrl, version } of the running add-on; throws { kind: notFound | notRunning | tooOld | noAccess | failed, message, tried } */
   function findAddon(hass, config) {
     const key = config.addon || '';
@@ -178,8 +202,8 @@
         if (tried.includes(slug)) continue;
         tried.push(slug);
         let info;
-        try { info = await supervisor(hass, `/addons/${slug}/info`); }
-        catch (e) {
+        try { info = await addonInfo(hass, slug); }
+        catch (e) {                                                    // a user without admin rights gets "unauthorized" for a name not installed
           if (/unauthori[sz]ed|forbidden/i.test(`${e?.code} ${e?.message}`)) denied = e;
           else if (!KNOWN.includes(slug)) other = e;                   // the card option, the sidebar panel or the list named it: a real failure
           continue;                                                    // a usual name that is not installed here
@@ -197,7 +221,7 @@
       hit = await attempt(Floorplan3dCard.slugsFromList(list));
     }
     if (hit) return hit;
-    if (denied) throw { kind: 'noAccess', message: denied.message || denied.code };
+    if (denied) throw { kind: 'noAccess', message: denied.message || denied.code, tried };
     if (other) throw { kind: 'failed', message: other.message || other.code || String(other) };
     throw { kind: 'notFound', tried };
   }
@@ -218,6 +242,9 @@
     static slugsFromList(data) {
       return normalFirst(new Set([].concat(data?.addons || data?.apps || []).map((a) => a?.slug).filter(isOurs)));
     }
+
+    /** the running add-on and an Ingress session for it (tests/card.test.mjs with a stand-in of Home Assistant) */
+    static open(hass, config = {}) { return openAddon(hass, config); }
 
     /** true when version a is older than b ("3.74.2" < "3.75.0"); an unknown version is not older (a dev build) */
     static olderThan(a, b) {
@@ -400,9 +427,8 @@
       this._dark = !!hass.themes?.darkMode;
       const frame = root.querySelector('iframe');
       try {
-        const addon = await findAddon(hass, this._config);
+        const addon = await openAddon(hass, this._config);
         if (Floorplan3dCard.needsNewer(this._config, addon.version)) throw { kind: 'tooOld', version: addon.version, min: MIN_VIEW };
-        await session(hass);
         if (run !== this._run) return;                                  // a newer config came in meanwhile
         const url = Floorplan3dCard.frameUrl(addon.ingressUrl, this._config, this._dark);
         if (frame.getAttribute('src') !== url) { this._message(T.loading); frame.setAttribute('src', url); }
@@ -438,8 +464,7 @@
     /** the houses, floors and rooms of the add-on for the drop-downs; without them the fields stay free text */
     async _loadPlan() {
       try {
-        const addon = await findAddon(this._hass, this._config || {});
-        await session(this._hass);
+        const addon = await openAddon(this._hass, this._config || {});
         const get = async (path) => { const r = await fetch(addon.ingressUrl.replace(/\/?$/, '/') + path, { credentials: 'same-origin' }); if (!r.ok) throw new Error(r.status); return r.json(); };
         const houses = await get('api/houses').catch(() => []);
         const want = String(this._config?.house || '').trim().toLowerCase();
