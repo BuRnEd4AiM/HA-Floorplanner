@@ -1,0 +1,20 @@
+{
+ "session": "session_012p9z3MonKK6mjSrJ3dij7Y",
+ "start": "2026-12-08",
+ "updated": "2026-12-08T21:22:52Z",
+ "branch": "claude/bold-allen-ymm2ih",
+ "source": "counted",
+ "input": 99,
+ "cache_write": 136394,
+ "cache_read": 7106642,
+ "output": 29900,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 99,
+   "cache_write": 136394,
+   "cache_read": 7106642,
+   "output": 29900,
+   "requests": 49
+  }
+ }
+}
