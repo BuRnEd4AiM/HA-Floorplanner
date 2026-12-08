@@ -4152,4 +4152,5 @@ export default {
   'roof.lookDormers': '老虎窗：{x}',
   'roof.partDelete': '删除此屋顶', 'roof.mainNoDelete': '主屋顶属于“屋顶”楼层：只能随楼层一起删除（管理楼层 → 删除楼层）。Del 键可删除其他屋顶和雨棚。',
   'room.loftCeiling': '🧱 屋顶层上的房间同时也是下面一层的天花板（例如阁楼层上方的储藏阁楼）：在与坡屋面相交处被裁掉。没有画出的部分一直开放到屋顶下；检修口：“楼板开洞”。',
+  'set.symbols': '符号', 'set.symbols.emoji': '表情符号', 'set.symbols.icons': '图标',
 };

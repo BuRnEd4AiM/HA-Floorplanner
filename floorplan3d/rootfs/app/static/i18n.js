@@ -1640,6 +1640,7 @@ const DICT = {
     'roof.partDelete': 'Dieses Dach löschen',
     'roof.mainNoDelete': 'Das Hauptdach gehört zur Etage „Dach“: Es geht nur mit der Etage weg (Etage verwalten → Etage löschen). Weitere Dächer und Vordächer löscht Entf.',
     'room.loftCeiling': '🧱 Ein Raum auf der Dach-Etage ist auch die Decke über dem Geschoss darunter (z. B. ein Speicher über dem Dachgeschoss): sie wird an den Dachschrägen abgeschnitten. Was du nicht zeichnest, bleibt offen bis unters Dach; eine Luke: „Bodenöffnung“.',
+    'set.symbols': 'Symbole', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Icons',
   },
   en: {
     'prop.barCeiling': 'From the ceiling', 'prop.barCeilingHint': 'Hangs from the ceiling over the counter (made for a 2.6 m high room) and follows its shape, straight or round the corner. Its light can get a light of its own below under “Link the LEDs one by one” as “Ceiling part”.', 'var.none': 'Nothing', 'var.rack': 'Glass rack with hanging glasses', 'var.canopy': 'Ceiling panel with LED', 'var.pendants': 'Pendant lamps', 'led.ceiling': 'Ceiling part',
@@ -3221,6 +3222,7 @@ const DICT = {
     'roof.partDelete': 'Delete this roof',
     'roof.mainNoDelete': 'The main roof belongs to the floor “Roof”: it only goes with the floor (Manage floor → Delete floor). Del deletes further roofs and canopies.',
     'room.loftCeiling': '🧱 A room on the roof floor is also the ceiling over the storey below (e.g. a loft over the attic storey): it is cut where it meets the slopes. What you do not draw stays open up to the roof; a hatch: “Floor opening”.',
+    'set.symbols': 'Symbols', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Icons',
   },
 };
 

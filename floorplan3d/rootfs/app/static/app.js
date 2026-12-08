@@ -202,7 +202,7 @@ import { initLogin } from './login.js';
 import { initRoomLock } from './roomlockui.js';
 import { initRoofEdit } from './roofeditui.js';
 import { showStatus } from './statusline.js';
-import { decorateIcons, setIconText } from './icons.js';
+import { setIconMode, setIconText } from './icons.js';
 window.fp3dBooted = true;           // every module is loaded: the boot guard (bootguard.js) stands down (#328)
 window.fp3dReadySupported = true;   // init() will report fp3dReady: the integration's boot splash can wait for it instead of guessing
 
@@ -1643,7 +1643,6 @@ $('#dormerBtn').addEventListener('click', () => {
 });
 $('#importBtn').addEventListener('click', () => $('#importOpen').click());
 decorateTools(TOOLS.map(([id]) => id), (id) => $('#tools').querySelector(TOOLS.find(([k]) => k === id)[1]), $('#toolsMoreBtn'));   // icons and groups (#422), toolicons.js
-decorateIcons();                                                                  // the icons of the fixed controls (data-ico in index.html), icons.js
 const toolbarUi = initToolbar({ t, onApply: (shown) => markGroups(shown, t) });
 
 function setMode(next) {
@@ -2051,6 +2050,8 @@ function syncGlass() {                                // 🍏 glass only while l
 function applySettings(prev = {}) {
   setLanguage(settings.language);
   document.documentElement.dataset.theme = baseTheme(settings.theme);   // 🍏 the glass designs: dark / light plus data-glass (glasstheme.js)
+  setIconMode(settings.symbols === 'icons');                          // ⚙ → Symbole: emojis or icons (icons.js), the buttons of the page at once
+  if (prev.symbols !== settings.symbols) { tabsUi.redraw(); tabsUi.render(tabsUi.open()); }   // … the bar and the open page too (a page that opens later draws anew)
   syncGlass();
   const rs = document.documentElement.style;
   rs.setProperty('--bg-top', settings.bgTop); rs.setProperty('--bg-bottom', settings.bgBottom); rs.setProperty('--bg-glow', settings.bgGlow); rs.setProperty('--bg-glow-s', String(settings.bgGlowStrength ?? 0));

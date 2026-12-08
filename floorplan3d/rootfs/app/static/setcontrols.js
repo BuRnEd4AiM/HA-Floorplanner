@@ -5,7 +5,7 @@
  * still pick from it; a pick there moves the buttons along. What the buttons say is pure (segItems, tests/setcontrols.test.mjs). */
 
 /** the drop-downs that become buttons (when their choices are short enough, segItems) */
-export const SEG_IDS = ['setTheme', 'setUnits', 'setGrid', 'setPerf', 'setLabels', 'setBelowMode', 'setHouseFloors', 'setWindowFrames', 'setEarth', 'setSky',
+export const SEG_IDS = ['setTheme', 'setSymbols', 'setUnits', 'setGrid', 'setPerf', 'setLabels', 'setBelowMode', 'setHouseFloors', 'setWindowFrames', 'setEarth', 'setSky',
   'setNightDim', 'setUi', 'setPresenceRule', 'setSaver', 'setSaverSpeed'];
 /** colour samples of some choices: [background] or [background, accent] (a background may be a gradient: the glass designs) */
 export const SWATCH = {

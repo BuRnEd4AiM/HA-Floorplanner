@@ -6,7 +6,7 @@ import { startPreset, forSaving, keepSession } from './viewprefs.js';
 
 /** setting -> form field */
 export const BINDINGS = {
-  language: '#setLanguage', theme: '#setTheme', units: '#setUnits', grid: '#setGrid',
+  language: '#setLanguage', theme: '#setTheme', symbols: '#setSymbols', units: '#setUnits', grid: '#setGrid',
   wallHeight: '#setWallHeight', wallThickness: '#setWallThickness', autosaveSeconds: '#setAutosave',
   shadows: '#setShadows', labelMode: '#setLabels', cameraImages: '#setCameraImages', earth: '#setEarth', earthMargin: '#setEarthMargin', lowWalls: '#setLowWalls', sky: '#setSky', energyCard: '#setEnergyCard', roomTiles: '#setRoomTiles', roomLabels: '#setRoomLabels', windowFrames: '#setWindowFrames',
   alerts: '#setAlerts', alertJump: '#setAlertJump', tabBar: '#setTabBar', weatherEntity: '#setWeather', idleReturn: '#setIdleReturn', saver: '#setSaver', saverAfter: '#setSaverAfter', saverSpeed: '#setSaverSpeed', saverClock: '#setSaverClock', nightDim: '#setNightDim', nightFrom: '#setNightFrom', nightTo: '#setNightTo', dimAfter: '#setDimAfter', dimLevel: '#setDimLevel', dimClock: '#setDimClock', wakeEntity: '#setWakeEntity', keepAwake: '#setKeepAwake', reloadAt: '#setReloadAt', cleanBtn: '#setCleanBtn', cleanSecs: '#setCleanSecs', cutaway: '#setCutaway', seeThrough: '#setSeeThrough', belowLabels: '#setBelowLabels', wallStop: '#setWallStop', placeSelect: '#setPlaceSelect', updateCheck: '#setUpdateCheck', autoBackup: '#setAutoBackup', backupEveryHours: '#setBackupEvery', backupKeepDays: '#setBackupKeepDays', backupKeepCount: '#setBackupKeepCount', backupRecording: '#setBackupRecording', backupSecrets: '#setBackupSecrets', timelineOn: '#setTimelineOn', timelineKeepDays: '#setTimelineKeep',

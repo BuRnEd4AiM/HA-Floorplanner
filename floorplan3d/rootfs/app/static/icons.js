@@ -1,8 +1,9 @@
 /* Icons instead of emojis (phase 1): the symbols of the fixed controls (top bar, tabs, page heads, room cards) as Material Design Icons,
  * the same set Home Assistant uses (`mdi:…`, Pictogrammers, Apache-2.0, see NOTICE.md). Only the icons needed are here, as SVG paths
- * (viewBox 24, filled with the text colour), copied from @mdi/js 7.4.47: no CDN, no build step. The places still keep their emoji in the
- * data (tabs.js, roomcard.js, appshell.js …), the drawing swaps it for the icon via EMOJI; an emoji without an icon stays as it is (own
- * pages of an admin, for example). Unit test: tests/icons.test.mjs. */
+ * (viewBox 24, filled with the text colour), copied from @mdi/js 7.4.47: no CDN, no build step. The setting ⚙ → General → „Symbole“
+ * (settings.symbols: 'emoji', the default while the phases come in, or 'icons') says which: the places keep their emoji in the data and in
+ * index.html (tabs.js, roomcard.js, appshell.js …, data-ico on the buttons), the drawing swaps it for the icon only with 'icons' (setIconMode),
+ * and back without a reload. An emoji without an icon stays as it is (own pages of an admin, for example). Unit test: tests/icons.test.mjs. */
 
 /** the icons by their MDI name: the `d` of the one path */
 export const ICONS = {
@@ -97,27 +98,47 @@ export function icon(name, { size, title } = {}) {
   return `<svg class="ico" viewBox="0 0 24 24"${s}${a} fill="currentColor">${title ? `<title>${esc(title)}</title>` : ''}<path d="${d}"/></svg>`;
 }
 
-/** put the icon of `s` (an emoji or a name) into element `el`, else the text `s` itself; returns el */
-export function setIcon(el, s, opts) {
-  const svg = icon(s, opts);
-  if (svg) el.innerHTML = svg;
-  else el.textContent = s ?? '';
+let iconsOn = false;
+/** icons (true) or emojis (false, the default); everything drawn with setIcon / setIconText and the buttons of index.html follow at once,
+ *  also on a page that is not open */
+export function setIconMode(on, root = globalThis.document) {
+  iconsOn = !!on;
+  if (root) decorateIcons(root);
+}
+export const iconMode = () => iconsOn;
+
+/** one element with data-ico (its emoji in data-emoji): the icon while icons are on and there is one, else the emoji */
+function paint(e) {
+  if (e.dataset.emoji == null) e.dataset.emoji = e.textContent;
+  const svg = iconsOn ? icon(e.dataset.ico) : '';
+  if (svg) { if (!e.querySelector(':scope > svg.ico')) e.innerHTML = svg; }
+  else if (e.textContent !== e.dataset.emoji || e.querySelector(':scope > svg.ico')) e.textContent = e.dataset.emoji;
+}
+/** one element with data-ico-text ('🌡️ Klima'): the icon and the rest of the text while icons are on, else the text as it is */
+function paintText(e) {
+  const text = e.dataset.icoText, m = /^(\S+)\s+(.*)$/su.exec(text);
+  if (!iconsOn || !m || !iconName(m[1])) { e.textContent = text; return; }
+  e.innerHTML = icon(m[1]);
+  e.append(document.createTextNode(` ${m[2]}`));
+}
+
+/** put the symbol `s` (an emoji or an icon name) into element `el`: its icon while icons are on, else `s` itself; returns el */
+export function setIcon(el, s) {
+  el.dataset.ico = iconName(s) || '';
+  el.dataset.emoji = s ?? '';
+  paint(el);
   return el;
 }
 
-/** a text that starts with an emoji ('🌡️ Klima') into `el`: the icon and the rest of the text; without an icon the text as it is */
+/** a text that starts with an emoji ('🌡️ Klima') into `el`: while icons are on the icon and the rest of the text, else the text as it is */
 export function setIconText(el, text) {
-  const m = /^(\S+)\s+(.*)$/su.exec(text || '');
-  if (!m || !iconName(m[1])) { el.textContent = text ?? ''; return el; }
-  el.innerHTML = icon(m[1]);
-  el.append(document.createTextNode(` ${m[2]}`));
+  el.dataset.icoText = text ?? '';
+  paintText(el);
   return el;
 }
 
-/** the elements with data-ico="<name>" (index.html) get their icon, once */
+/** every element drawn with setIcon / setIconText and the buttons of index.html (data-ico, their emoji is their text) in the mode now */
 export function decorateIcons(root = document) {
-  root.querySelectorAll('[data-ico]').forEach((e) => {
-    if (e.querySelector(':scope > svg.ico')) return;
-    setIcon(e, e.dataset.ico);
-  });
+  root.querySelectorAll('[data-ico]').forEach(paint);
+  root.querySelectorAll('[data-ico-text]').forEach(paintText);
 }

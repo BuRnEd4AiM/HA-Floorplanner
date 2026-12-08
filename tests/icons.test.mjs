@@ -44,12 +44,24 @@ test('the tabs, the room card, the room symbols and the chips on Start all have 
   statusChips(all, (k) => k).forEach((c) => assert.ok(I.iconName(c.icon), `chip ${c.key}`));
 });
 
-test('every data-ico of index.html names an icon, no emoji is left on the fixed buttons', () => {
+test('every data-ico of index.html names an icon, the buttons keep their emoji as text (right before the scripts have loaded)', () => {
   const html = readFileSync(`${dir}/index.html`, 'utf8');
-  const names = [...html.matchAll(/data-ico="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(names.length >= 30);
-  names.forEach((n) => assert.ok(I.ICONS[n], `icon ${n}`));
-  ['undoBtn', 'redoBtn', 'settingsBtn', 'toolsEditBtn', 'findBtn'].forEach((id) => {
-    assert.match(html, new RegExp(`id="${id}"[^>]*data-ico="[a-z-]+"></button>`), id);
+  const tags = [...html.matchAll(/data-ico="([^"]+)">([^<]*)</g)];
+  assert.ok(tags.length >= 30);
+  tags.forEach(([, n, text]) => {
+    assert.ok(I.ICONS[n], `icon ${n}`);
+    assert.equal(I.iconName(text), n, `the emoji ${text} goes with ${n}`);
   });
+  ['undoBtn', 'redoBtn', 'settingsBtn', 'toolsEditBtn', 'findBtn'].forEach((id) => {
+    assert.match(html, new RegExp(`id="${id}"[^>]*data-ico="[a-z-]+">[^<]+</button>`), id);
+  });
+  assert.match(html, /<select id="setSymbols"><option value="emoji"[^>]*><\/option><option value="icons"/, 'the setting, emojis first');
+});
+
+test('the mode: emojis by default, icons when switched on and back (without a page: only the state)', () => {
+  assert.equal(I.iconMode(), false);
+  I.setIconMode(true, null);
+  assert.equal(I.iconMode(), true);
+  I.setIconMode(false, null);
+  assert.equal(I.iconMode(), false);
 });
