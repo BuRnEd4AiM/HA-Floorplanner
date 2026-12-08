@@ -202,6 +202,7 @@ import { initLogin } from './login.js';
 import { initRoomLock } from './roomlockui.js';
 import { initRoofEdit } from './roofeditui.js';
 import { showStatus } from './statusline.js';
+import { decorateIcons, setIconText } from './icons.js';
 window.fp3dBooted = true;           // every module is loaded: the boot guard (bootguard.js) stands down (#328)
 window.fp3dReadySupported = true;   // init() will report fp3dReady: the integration's boot splash can wait for it instead of guessing
 
@@ -951,7 +952,7 @@ function appHero(fi, id) {
   if (!r) return;
   const sub = [r.temp == null ? '' : `${fmtNum(r.temp, 1, 1)} °C`, r.lights ? t('app.nOn', { n: r.lights }) : t('app.off'), r.open ? `🪟 ${t('app.open', { n: r.open })}` : ''].filter(Boolean).join(' · ');
   const b = document.createElement('b'), sm = document.createElement('small');
-  b.textContent = `${roomIcon(r.name)} ${r.name}`; sm.textContent = sub;
+  setIconText(b, `${roomIcon(r.name)} ${r.name}`); sm.textContent = sub;
   hero.replaceChildren(Object.assign(document.createElement('i'), { className: 'fade' }), b, sm);
   hero.dataset.room = `${fi}/${id}`;
 }
@@ -1642,6 +1643,7 @@ $('#dormerBtn').addEventListener('click', () => {
 });
 $('#importBtn').addEventListener('click', () => $('#importOpen').click());
 decorateTools(TOOLS.map(([id]) => id), (id) => $('#tools').querySelector(TOOLS.find(([k]) => k === id)[1]), $('#toolsMoreBtn'));   // icons and groups (#422), toolicons.js
+decorateIcons();                                                                  // the icons of the fixed controls (data-ico in index.html), icons.js
 const toolbarUi = initToolbar({ t, onApply: (shown) => markGroups(shown, t) });
 
 function setMode(next) {

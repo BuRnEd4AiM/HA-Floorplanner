@@ -2,6 +2,7 @@
  * shows it in the house, "✓ Erledigt" starts a reminder anew, "＋ Erinnerung" and "Vorschläge für meine Geräte" add one. The rules are
  * housecheck.js (tested). */
 import { check, cleanReminders, suggestions, markDone, newId, dayOf } from './housecheck.js';
+import { setIconText } from './icons.js';
 
 /** ctx: t, el, data() ({ batteries, offline, radio, updates }), reminders(), save(list) (the reminders into the settings), canEdit(),
  *  devices() (the plan's devices [{ id, name, type, entity, dc }]), locate(id) */
@@ -71,7 +72,7 @@ export function initCheckPage(ctx) {
     if (!force && sig === drawn) return;
     drawn = sig;
     const head = make('div', 'hcHead');
-    head.append(make('h2', '', `🩺 ${t('hc.title')}`), make('p', 'tpSub', t('hc.sub')));
+    head.append(setIconText(make('h2'), `🩺 ${t('hc.title')}`), make('p', 'tpSub', t('hc.sub')));
     const chips = make('div', 'hcChips');
     [['urgent', r.urgent.length], ['soon', r.soon.length]].forEach(([k, n]) => chips.append(make('span', `hcChip ${k}`, t(`hc.n.${k}`, { n }))));
     head.append(chips);

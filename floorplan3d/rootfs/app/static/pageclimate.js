@@ -12,6 +12,7 @@ import { roomEntityIds } from './roomtiles.js';
 import { sourceOf } from './roomsource.js';
 import { roomOpenings } from './roompanel.js';
 import { openingEntities } from './openings.js';
+import { setIconText } from './icons.js';
 
 /** ctx: t, el (the page), lang(), settings(), states(), layout() (the building shown), placed(floor) (its devices with entities),
  *  areaEntities(room), partOf() (the sensors of thermostats, roomReading), isOpen(entity), nameOf(entity), callService(entity, service, data), openRoom(floorIndex, roomId), board (pageboard.js,
@@ -118,7 +119,7 @@ export function initClimatePage(ctx) {
   /** the head of the page: the title, the outside temperature, the filters (rooms) and the views (#546) */
   function head(m) {
     const h = make('div', 'tpHead');
-    h.append(make('h2', '', `🌡️ ${t('tab.climate')}`));
+    h.append(setIconText(make('h2'), `🌡️ ${t('tab.climate')}`));
     if (m.outside !== null) h.append(make('span', 'tpSub', t('cl.outside', { v: deg(m.outside) })));
     const tools = make('div', 'tpTools');
     if (view === 'rooms') FILTERS.forEach((f) => { const b = btn(`tpChip${f === filter ? ' on' : ''}`, t(`cl.filter.${f}`), () => { filter = f; draw(true); }); b.dataset.filter = f; tools.append(b); });
