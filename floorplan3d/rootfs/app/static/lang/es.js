@@ -2735,4 +2735,5 @@ export default {
   'roof.partDelete': 'Eliminar este tejado',
   'roof.mainNoDelete': 'El tejado principal pertenece a la planta «Tejado»: solo se va con la planta (Gestionar planta → Eliminar planta). Supr borra los demás tejados y marquesinas.',
   'room.loftCeiling': '🧱 Una habitación en la planta del tejado es también el techo de la planta de abajo (p. ej. un desván sobre el ático): se corta donde toca los faldones. Lo que no dibujes queda abierto hasta el tejado; una trampilla: «Hueco en el suelo».',
+  'set.symbols': 'Símbolos', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Iconos',
 };

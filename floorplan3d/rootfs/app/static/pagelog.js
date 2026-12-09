@@ -5,6 +5,7 @@
  * everything shown, only the faults, or one device). Only for who may edit (it says when somebody was at home): the server answers
  * api/log only them. The words and the numbers come from devlog.js (tested); the add-on keeps the events in the files of 🛡 Sicherheit. */
 import { KINDS, KIND_ICON, WHO, filterEvents, tiles, rowOf, deviceDay, toCsv, report, dayText, clock, stateWord, isError } from './devlog.js';
+import { setIconText } from './icons.js';
 
 const SHOW = 150;              // rows shown first ("Mehr zeigen": more)
 const FRESH = 15000;           // ms: today is asked again this often while the page is shown
@@ -195,7 +196,7 @@ export function initLogPage(ctx) {
     if (!data) { load(); el.replaceChildren(make('p', 'tpSub', t('ub.loading'))); return; }
     if (data.forbidden || !ctx.canEdit()) { el.replaceChildren(make('p', 'tpSub', t('log.onlyAdmins'))); return; }
     const head = make('div', 'tpHead lgHead');
-    head.append(make('h2', '', `📜 ${t('tab.log')}`), make('span', 'tpSub', t('log.sub')));
+    head.append(setIconText(make('h2'), `📜 ${t('tab.log')}`), make('span', 'tpSub', t('log.sub')));
     const bar = make('div', 'lgBtns');
     const cp = btn('bdBtn', `📋 ${t('hd.copy')}`, (e) => quickCopy(e.currentTarget)); cp.dataset.act = 'copy';
     const ex = btn('bdBtn', `⬇ ${t('log.export')}`, openExport); ex.dataset.act = 'export';

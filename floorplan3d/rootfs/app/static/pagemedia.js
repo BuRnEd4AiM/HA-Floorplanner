@@ -2,6 +2,7 @@
  * source, the volume), "Alles stopp" (pauses what plays), "Räume zusammen" (players that can play together: Sonos, Music Assistant …)
  * and the radio stations of ⚙ (a tap asks on which player, when there is more than one). The rules are in media.js (tested). */
 import { players, stopCalls, groupsOf, joinCall, cleanStations, stationCall, picUrl, tone, hasMedia } from './media.js';
+import { setIconText } from './icons.js';
 
 /** ctx: t, el (the page), states(), names() ({ entity: name }), roomOf(entity) (the room in the plan or Home Assistant's area),
  *  settings(), canEdit(), callService(entity, service, data) (-> true when Home Assistant took it), board (pageboard.js, #484: keys
@@ -145,7 +146,7 @@ export function initMediaPage(ctx) {
     if (!force && sig === drawn) return;
     drawn = sig;
     const head = make('div', 'tpHead');
-    head.append(make('h2', '', `🎵 ${t('tab.media')}`));
+    head.append(setIconText(make('h2'), `🎵 ${t('tab.media')}`));
     const tools = make('div', 'tpTools');
     if (canJoin) { const j = btn('bdBtn', `🔗 ${t('mp.together')}`, together); j.dataset.act = 'together'; tools.append(j); }
     if (playing) {

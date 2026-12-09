@@ -4,6 +4,7 @@
  * (the rooms with somebody in them). The add-on finds the pictures, phones and sources (api/family, asked again every few minutes and when
  * somebody moves); the rules are in family.js (tested). */
 import { familyRows, avatarHue, whenOf, hasFamily, LOW_PHONE } from './family.js';
+import { setIconText } from './icons.js';
 
 const AGAIN = 5 * 60000, MOVED = 30000;
 
@@ -102,7 +103,7 @@ export function initFamilyPage(ctx) {
   }
   /** the skeleton once (the pinboard's form keeps what is typed), the people and the notes again when they changed */
   function build() {
-    const head = make('div', 'tpHead'); head.append(make('h2', '', `👨‍👩‍👧 ${t('tab.family')}`));
+    const head = make('div', 'tpHead'); head.append(setIconText(make('h2'), `👨‍👩‍👧 ${t('tab.family')}`));
     box = make('div', 'fmGrid');
     board = make('div', 'tpCard pbBoard'); board.append(make('h3', 'peH', `📌 ${t('pb.title')}`));
     notesBox = make('div'); form = ctx.pinboard.form();

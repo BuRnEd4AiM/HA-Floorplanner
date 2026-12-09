@@ -1785,3 +1785,12 @@ async def test_an_alarm_card_gets_the_alarm_message(monkeypatch):
     pics = await server.alarm_pics(None, {"via": "tgbot", "cards": {"water": "wasser"}}, [], {"kind": "water", "eid": "binary_sensor.w", "name": "Wassermelder"},
                                    "de", "Wasser erkannt: Wassermelder")
     assert pics == [b"PNG"] and seen["text"] == "Wasser erkannt: Wassermelder" and seen["kind"] == "water" and seen["name"] == "Wassermelder"
+
+
+async def test_settings_symbols_emoji_or_icons(client):
+    s = await (await client.get("/api/settings")).json()
+    assert s["symbols"] == "emoji"                                         # emojis by default while the icons come in phases
+    s = await (await client.put("/api/settings", json={"symbols": "icons"})).json()
+    assert s["symbols"] == "icons"
+    s = await (await client.put("/api/settings", json={"symbols": "bogus"})).json()
+    assert s["symbols"] == "emoji"                                         # an unknown value falls back

@@ -2,6 +2,7 @@
  * own on the phone. The rules (which tabs, the order of the rooms, the chips) are appshell.js (tested); tabsui.js puts the bar together;
  * app.js gives what this needs through ctx. */
 import { START, ROOMS, MORE, HOUSE, PIN_KEY, START_MIN, greeting, startRooms, byFloor, statusChips, moreItems, togglePin, pinsOf, withPins, roomActions } from './appshell.js';
+import { setIcon, setIconText } from './icons.js';
 
 /**
  * ctx: t, lang(), host (#tabPages), rooms() ([{ fi, floor, id, name, temp, lights, open, occupied }] of the house shown), ground(),
@@ -51,7 +52,7 @@ export function initAppUi(ctx) {
       sec.items.forEach((x) => {
         const b = button(`apItem${x.on ? ' on' : ''}${x.soft ? ' soft' : ''}`, '', () => { if (!x.keep) closeSheet(); x.act(); });
         Object.entries(x.data || {}).forEach(([k, v]) => { b.dataset[k] = v; });
-        b.append(make('span', 'apItemIcon', x.icon || ''), make('span', '', x.text), make('i', '', x.right ?? '›'));
+        b.append(setIcon(make('span', 'apItemIcon'), x.icon || ''), make('span', '', x.text), make('i', '', x.right ?? '›'));
         list.append(b);
       });
       box.append(list);
@@ -126,7 +127,7 @@ export function initAppUi(ctx) {
     const tg = button('apToggle', r.lights ? '💡' : r.all ? '⏻' : '⋯', (e) => { e.stopPropagation(); roomSheet(r); });
     tg.title = t('app.roomActs'); tg.dataset.act = 'roomActs';
     const sub = [r.temp == null ? '' : `${ctx.num(r.temp)}°`, r.lights ? t('app.nOn', { n: r.lights }) : t('app.off'), r.open ? '🪟' : ''].filter(Boolean).join(' · ');
-    b.append(make('span', 'apRoomIcon', ctx.icon(r.name)), tg, make('b', '', `${r.pin ? '📌 ' : ''}${r.name}`), make('small', '', sub));
+    b.append(setIcon(make('span', 'apRoomIcon'), ctx.icon(r.name)), tg, make('b', '', `${r.pin ? '📌 ' : ''}${r.name}`), make('small', '', sub));
     const go = () => ctx.openRoom(r.fi, r.id);
     b.addEventListener('click', go);
     b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -144,7 +145,7 @@ export function initAppUi(ctx) {
     top.append(make('div', 'apDate', date), ...(place ? [place] : []));                 // the date and the house in one line (5.36.0: more room)
     head.append(top, make('h1', 'apHello', `${t(`app.hello.${greeting(now.getHours())}`)} 👋`));
     const chipRow = make('div', 'apChips');
-    chips.forEach((c) => { const b = button(`apChip ${c.tone}`, `${c.icon} ${c.text}`, () => chip(c.key)); b.dataset.chip = c.key; chipRow.append(b); });
+    chips.forEach((c) => { const b = setIconText(button(`apChip ${c.tone}`, '', () => chip(c.key)), `${c.icon} ${c.text}`); b.dataset.chip = c.key; chipRow.append(b); });
     const house = button('apHouse', '', () => (ctx.openHouse ? ctx.openHouse() : ctx.show(HOUSE))); house.dataset.act = 'appHouse';
     const spin = ctx.spin?.();                                     // the whole building shown, turning (housespinui.js, 5.28.0)
     if (spin) house.append(spin);

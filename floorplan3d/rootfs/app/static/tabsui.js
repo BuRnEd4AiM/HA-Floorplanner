@@ -5,6 +5,7 @@
  * edit mode (tabedit.js) the tabs are dragged and "＋ Seite" makes a new page. */
 import { HOME, shownTabs, barShown, startTab, keepTab, barTabs } from './tabs.js';
 import { START, ROOMS, MORE, barItems, activeItem } from './appshell.js';
+import { setIcon, iconMode } from './icons.js';
 
 const APP_ICON = { [START]: '🏠', [ROOMS]: '🚪', [HOME]: '🧊', energy: '⚡', [MORE]: '☰' };
 
@@ -32,7 +33,7 @@ export function initTabsUi(ctx) {
   document.body.append(appEdit);
   /** 📱 the app's bar: Start, Räume, 3D-Haus, Energie, Mehr (appshell.js) */
   function drawApp() {
-    const sig = JSON.stringify(['app', tabs, shown, t('app.tab.start')]);
+    const sig = JSON.stringify(['app', tabs, shown, t('app.tab.start'), iconMode()]);
     if (sig === drawn) { mark(); return; }
     drawn = sig;
     bar.hidden = !shown;
@@ -40,7 +41,7 @@ export function initTabsUi(ctx) {
     bar.classList.add('appBar');
     bar.replaceChildren(...barItems(tabs).map((k) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.tab = k;
-      const i = document.createElement('span'); i.className = 'ti'; i.textContent = APP_ICON[k];
+      const i = document.createElement('span'); i.className = 'ti'; setIcon(i, APP_ICON[k]);
       b.append(i, document.createTextNode(t(`app.tab.${k}`)));
       b.addEventListener('click', () => (k === MORE ? ctx.app.more() : show(k)));
       return b;
@@ -53,14 +54,14 @@ export function initTabsUi(ctx) {
     const all = order().filter((x) => tabs.includes(x.key)), editor = !!ctx.edit?.can(), moving = !!ctx.tabEdit?.on();
     const full = ctx.full, fs = full?.can() ? [full.isFull(), full.state()] : null, ps = pages();
     const badges = all.map((x) => ps[x.key]?.badge?.() || 0);         // a number on a tab: machines done on 🧺 Haushalt (#490)
-    const sig = JSON.stringify([all, shown, fs, editor, moving, badges, t('tab.house')]);      // the language too: the names follow a change in ⚙
+    const sig = JSON.stringify([all, shown, fs, editor, moving, badges, t('tab.house'), iconMode()]);      // the language too: the names follow a change in ⚙
     if (sig === drawn) { mark(); return; }
     drawn = sig;
     bar.hidden = !shown;
     document.body.classList.toggle('hasTabs', shown);
     bar.replaceChildren(...all.map((x, n) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.tab = x.key;
-      const i = document.createElement('span'); i.className = 'ti'; i.textContent = x.icon;
+      const i = document.createElement('span'); i.className = 'ti'; setIcon(i, x.icon);
       if (badges[n]) { const d = document.createElement('span'); d.className = 'tbBadge'; d.textContent = String(badges[n]); i.append(d); }
       b.append(i, document.createTextNode(nameOf(x)));
       b.addEventListener('click', () => { if (!ctx.tabEdit?.on()) show(x.key); });
@@ -68,7 +69,7 @@ export function initTabsUi(ctx) {
     }));
     if (moving) {
       const n = document.createElement('button'); n.type = 'button'; n.className = 'tbNew'; n.dataset.act = 'newPage';
-      n.innerHTML = '<span class="ti">＋</span>'; n.append(document.createTextNode(t('te.newShort')));
+      n.append(setIcon(Object.assign(document.createElement('span'), { className: 'ti' }), '＋')); n.append(document.createTextNode(t('te.newShort')));
       n.addEventListener('click', () => ctx.tabEdit.newPage());
       bar.append(n);
     }

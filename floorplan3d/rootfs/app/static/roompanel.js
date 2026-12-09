@@ -16,6 +16,7 @@ import { coverControls } from './rpcover.js';
 import { readingFrom, sourceOf } from './roomsource.js';
 import { roomTabs, pickTab, tabGroup, roomChips, roomPower, quickKeys, quickTab, roomIcon, TAB_ICON } from './roomcard.js';
 import { initRoomCardUi } from './roomcardui.js';
+import { iconMode } from './icons.js';
 
 export const RP_GROUPS = [['light', 'rp.light'], ['cover', 'rp.cover'], ['climate', 'rp.climate'], ['media_player', 'rp.media'], ['switch', 'rp.switch'], ['camera', 'rp.camera'], ['sensor', 'rp.sensor'], ['scene', 'rp.scene']];
 /** the group of the room panel a domain is listed under */
@@ -130,7 +131,7 @@ export function initRoomPanel(ctx) {
   function viewKey(room, f, states, op, m) {
     const ids = [...m.devs.map((d) => d.entity), ...m.lights.map((d) => d.entity), ...m.scenes, ...m.ops.flatMap((o) => openingIds(o, op))];
     return JSON.stringify([forId, room.name, room.points, m.devs.map((d) => [d.entity, d.name, d.opening?.id]), m.ops, ids.map((id) => states[id] ?? null),
-      [...openCtl], ctx.imperial(), !!ctx.settings().cameraImages, t('rp.light'), matchMedia(SHEET_MEDIA).matches, !!ctx.alone?.(), tab, full, colorsOpen,
+      [...openCtl], ctx.imperial(), !!ctx.settings().cameraImages, t('rp.light'), iconMode(), matchMedia(SHEET_MEDIA).matches, !!ctx.alone?.(), tab, full, colorsOpen,
       m.chips, m.line, m.climates.length ? ctx.heat?.sig?.(room.id, m.climates[0].entity) ?? null : null]);
   }
   /** the text on a row of the room panel */
