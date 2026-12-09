@@ -8,7 +8,7 @@ const S = await import(`${process.env.STATIC_DIR || '/tmp/static'}/statusline.js
 function fake() {
   const vars = {};
   const stage = { style: { setProperty: (k, v) => { vars[k] = v; } } };
-  return { vars, el: { textContent: '', parentElement: stage, get offsetHeight() { return this.textContent ? 27 : 0; } } };
+  return { vars, el: { textContent: '', dataset: {}, parentElement: stage, get offsetHeight() { return this.textContent ? 27 : 0; } } };
 }
 
 test('the floor rail keeps room for the line: its height and a gap, nothing while it is empty', () => {
@@ -47,6 +47,10 @@ test('in the live view a message goes again by itself, in the editor it stays', 
     S.showStatus(el, 'zwei', true);                         // a newer message is not taken away by the timer of the older one
     timers[1][0]();
     assert.equal(el.textContent, 'zwei');
+    S.showStatus(el, '💡 11 Lichter aus', true);
+    el.textContent = ' 11 Lichter aus';                     // „Symbole: Icons“ (icons.js): the 💡 became an icon, not text
+    timers[timers.length - 1][0]();
+    assert.equal(el.textContent, '');                       // it goes all the same (5.43.0)
   } finally {
     globalThis.setTimeout = orig;
   }

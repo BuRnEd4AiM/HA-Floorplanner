@@ -569,7 +569,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 253. Repariert in 5.41.5: eine niedrige Wand neben dem Haus bleibt unter einem Dach auf Kniestock ganz (#858) | 2 | 0 | 1 | 0 | 253.3 |
 | 254. Repariert in 5.41.6: die Dashboard-Karte für Benutzer ohne Admin-Rechte mit Home Assistant 2026.12 (#861) | 1 | 0 | 3 | 0 | 254.2 bis 254.4 |
 | 255. Neu in 5.42.0: Symbole „Emojis | Icons“ (#864, #865, gebaut von SunFloat), die Zahl am Reiter bleibt (#866) | 4 | 0 | 2 | 0 | 255.5, 255.6 |
-| **Zusammen** | **1516** | **2** | **170** | **92** | |
+| 256. Verbessert in 5.43.0: „Symbole: Icons“ jetzt überall (Phase 2 von #864/#865) | 4 | 0 | 2 | 0 | 256.1, 256.6 |
+| **Zusammen** | **1520** | **2** | **172** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3765,3 +3766,15 @@ SunFloats Vorschlag (08.12.): statt der bunten Emojis die Icons von Home Assista
 | 255.4 | Demo: unten am Reiter „Haushalt“ steht eine „1“; in ⚙ das Design auf „Hell“ und zurück auf „Dunkel“ | Die Zahl bleibt stehen, mit „Emojis“ und mit „Icons“ (#866) | ✅ (2026-12-09, Claude in der Demo: Haushalt 1, Haus-Check 2 vorher und nachher) |
 | 255.5 | Dein Eindruck in der Demo oder am Handy: „Icons“ einschalten und ein wenig herumtippen | Gefällt es dir? Soll SunFloat mit Phase 2 weitermachen (die übrigen Emojis, danach „Icons“ als Voreinstellung)? | ❓ |
 | 255.6 | Die Anleitung (🎬): das Video „Symbole: Emojis oder Icons“ (nach dem Merge) | Es zeigt den Schalter, die Leisten und die Raumkarte mit Icons und zurück | ❓ |
+
+## 256. Verbessert in 5.43.0: „Symbole: Icons“ jetzt überall (Phase 2 von #864/#865)
+Deine Frage zu 5.42.0 (09.12.): „sind die nicht ersetzt worden die anderen Emojis“. Deine Wahl: den Rest baut Claude, voreingestellt bleiben die Emojis. Bilder vorher/nachher: `docs/ideen-5.43`.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 256.1 | Unit-Test `tests/icons.test.mjs` (jedes Emoji des Add-ons hat ein Icon oder steht auf der kurzen Liste, die Emojis bleiben); Browser-Test Teil `122_symbols` und die Teile mit eigenen Seiten und der Handy-App | Alles grün | ❓ |
+| 256.2 | Demo: ⚙ → Allgemein → „Symbole“ → „Icons“, dann schließen | Oben die Anzeigen (Alarm, Lichter, Geräte, Bewegung, Funk), Sonne, Mond und Wetter, die Schilder im Bild, die Kacheln und die Szenen-Leiste sind Icons, kein buntes Emoji mehr | ✅ (2026-12-09, Claude in der Demo, Bild 2) |
+| 256.3 | Demo mit „Icons“: die Seiten durchtippen (Heute, Energie, Klima, Haushalt, Abläufe, Familie, Haus-Check, Protokoll) und eine Raumkarte öffnen | Überall Icons, auch in den Zeilen der Lampen und den Szenen-Knöpfen der Raumkarte | ✅ (2026-12-09, Claude in der Demo: auf keiner Seite ein Emoji mit Icon übrig, Bild 3) |
+| 256.4 | Demo mit „Icons“ am Handy (oder schmales Fenster): Start und „Mehr“ | Die Chips, die Räume und die Liste „Mehr“ mit Icons; „Batterie leer“ zeigt eine leere Batterie | ✅ (2026-12-09, Claude in der Demo, Bild 4) |
+| 256.5 | Demo: zurück auf „Emojis“ | Alles wieder wie vorher, ohne Neuladen; die Videos der Anleitung passen weiter | ✅ (2026-12-09, Claude in der Demo: kein Icon übrig, der Suchhinweis wieder mit 🔍) |
+| 256.6 | Dein Eindruck mit „Icons“ in deinem Add-on (Beta) am Tablet und am Handy | Gefällt es dir überall? Fällt dir ein Icon auf, das nicht passt (dann sag, wo)? | ❓ |
