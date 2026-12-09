@@ -77,12 +77,12 @@ def _(r):
 
 @clip("symbols", "settings",
       {"de": "Symbole: Emojis oder Icons", "en": "Symbols: emojis or icons"},
-      {"de": "⚙ → Allgemein → Symbole: „Icons“ zeigt statt der bunten Emojis schlichte Icons wie in Home Assistant, in der Farbe der Schrift: "
-             "oben die Knöpfe, die Reiter unten, die Gruppen in ⚙, die Köpfe der Seiten und die Raumkarte. Zurück geht es genauso, ohne Neuladen. "
-             "Voreingestellt bleibt „Emojis“, bis alle Teile ein Icon haben (Phase 1, gebaut von SunFloat).",
-       "en": "⚙ → General → Symbols: “Icons” shows plain icons like Home Assistant's in the colour of the text instead of the colourful emojis: "
-             "the buttons at the top, the tabs at the bottom, the groups in ⚙, the heads of the pages and the room card. Back the same way, "
-             "without a reload. “Emojis” stays the default until every part has an icon (phase 1, built by SunFloat)."},
+      {"de": "⚙ → Allgemein → Symbole: „Icons“ zeigt statt der bunten Emojis überall schlichte Icons wie in Home Assistant, in der Farbe der "
+             "Schrift: die Knöpfe und Anzeigen oben, Sonne, Mond und Wetter, die Schilder im Bild, die Kacheln, die Szenen, die Reiter, die Seiten, "
+             "die Raumkarte und ⚙. Zurück geht es genauso, ohne Neuladen. Voreingestellt bleibt „Emojis“ (die Idee und der erste Teil: SunFloat).",
+       "en": "⚙ → General → Symbols: “Icons” shows plain icons like Home Assistant's in the colour of the text everywhere instead of the colourful "
+             "emojis: the buttons and pills at the top, sun, moon and weather, the labels in the picture, the tiles, the scenes, the tabs, the pages, "
+             "the room card and ⚙. Back the same way, without a reload. “Emojis” stays the default (the idea and the first part: SunFloat)."},
       "Symbole Icons Emojis Material Design Home Assistant Aussehen symbols icons emojis material design look")
 def _(r):
     sym = lambda v: f".segBtns[data-for=setSymbols] button[data-value={v}]"
@@ -96,13 +96,19 @@ def _(r):
     r.wait(2200)
     r.key("Escape")
     r.wait(1200)
-    r.say("Oben die Knöpfe, unten die Reiter: alles Icons.", "The buttons at the top, the tabs at the bottom: all icons.")
-    r.wait(2000)
+    r.say("Die Anzeigen oben, das Wetter, die Schilder, die Kacheln, die Szenen und die Reiter: alles Icons.",
+          "The pills at the top, the weather, the labels, the tiles, the scenes and the tabs: all icons.")
+    r.wait(2600)
     r.poster()
     r.say("Die Raumkarte: das Symbol des Raums, die Werte und die Reiter.", "The room card: the room's symbol, the values and the tabs.")
     r.click(".rtTile[data-room]")
     r.wait(2600)
     r.key("Escape")
+    r.wait(800)
+    r.say("Auch die Seiten, hier 🧺 Haushalt.", "The pages too, here 🧺 Household.")
+    r.click("#tabBar [data-tab=household]")
+    r.wait(2400)
+    r.click("#tabBar [data-tab=house]")
     r.wait(800)
     r.say("Zurück zu „Emojis“ geht genauso, ohne Neuladen. Voreingestellt bleiben die Emojis.",
           "Back to “Emojis” the same way, without a reload. Emojis stay the default.")

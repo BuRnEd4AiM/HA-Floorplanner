@@ -75,8 +75,8 @@ export function initTabEdit(ctx) {
     field(t('te.name'), name);
     let icon = page?.icon || ICONS[0];
     const grid = make('div', 'teIcons');
-    const mark = () => grid.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.textContent === icon));
-    ICONS.forEach((i) => grid.append(btn('', i, () => { icon = i; mark(); })));
+    const mark = () => grid.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.icon === icon));   // not its text: with „Symbole: Icons“ it shows an icon (icons.js)
+    ICONS.forEach((i) => { const b = btn('', i, () => { icon = i; mark(); }); b.dataset.icon = i; grid.append(b); });
     mark();
     field(t('te.icon'), grid);
     const bs = ctx.buildings?.() || [];                                    // a page of one building: shows only with it (#677)

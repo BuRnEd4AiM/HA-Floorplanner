@@ -1,4 +1,4 @@
-"""Icons instead of emojis, phase 1 (static/icons.js): ⚙ → Allgemein → „Symbole: Emojis | Icons“, next to „Design“. Emojis by default while
+"""Icons instead of emojis, phase 1 (5.42.0) and phase 2 (5.43.0, every other emoji; static/icons.js): ⚙ → Allgemein → „Symbole: Emojis | Icons“, next to „Design“. Emojis by default while
 the phases come in: the buttons keep their emoji in index.html. „Icons“ swaps the symbols of the fixed controls (top bar, groups of ⚙,
 tabs, page heads, room card) for Material Design Icons, „Emojis“ brings them back, both without a reload. The settings search finds the
 row; the same in the new panel („✨ Neu“, ?ui=2).
@@ -14,6 +14,13 @@ text_of = lambda sel: pgY.evaluate("(s) => document.querySelector(s)?.textConten
 icons_shown = lambda: pgY.evaluate("[...document.querySelectorAll('svg.ico')].length")
 icons_where = lambda: pgY.evaluate("[...document.querySelectorAll('svg.ico')].map((e) => { const p = e.parentElement; return `${p.tagName}#${p.id}.${p.className}<${p.parentElement?.id || p.parentElement?.className}`; })")
 
+# the visible texts that still hold an emoji with an icon (what icons.js leaves alone: fields, drop-downs, SVG, canvas, .noIco)
+LEFT_SYM = """async () => { const I = await import('./icons.js');
+  const SKIP = 'script,style,textarea,input,select,option,svg,canvas,[data-ico],[data-ico-text],[contenteditable],.noIco';
+  const w = document.createTreeWalker(document.body, 4), out = [];
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const p = n.parentElement;
+    if (p && !p.closest(SKIP) && p.getClientRects().length && I.splitEmoji(n.data)) out.push(`${p.id || p.className}: ${n.data.trim().slice(0, 30)}`); }
+  return out; }"""
 
 def load_sym(ui2=False):
     pgY.goto(BASE + "?debug=1&mode=live" + ("&ui=2" if ui2 else "")); pgY.wait_for_function("window.__fp && window.__fp.ready()", timeout=60000)
@@ -60,6 +67,23 @@ for ui2 in (False, True):
           and svg_in("#settingsDialog details[data-group=general] .sgIcon") and svg_in("#settingsDialog .dlgClose")
           and pgY.get_attribute("#undoBtn", "aria-label") == "Undo", api("api/settings")["symbols"])
     close_sym()
+    # 5.43.0, phase 2: every other emoji of the page with an icon is swapped too (icons.js, swapAll and a MutationObserver)
+    left = pgY.evaluate(LEFT_SYM)
+    check(f"{panel}: with „Icons“ no emoji with an icon is left in the text of the page (status pills, weather, labels, tiles, scenes …)",
+          left == [] and pgY.evaluate("document.querySelectorAll('svg.ico.auto').length") > 10
+          and pgY.evaluate("document.documentElement.classList.contains('icons')"), left[:8])
+    check(f"{panel}: with „Icons“ the grey hint of the settings search has no emoji, it comes back with „Emojis“",
+          not pgY.get_attribute("#setSearch", "placeholder").startswith("🔍"), pgY.get_attribute("#setSearch", "placeholder"))
+    if not ui2:
+        pgY.click("#tabBar [data-tab=household]"); pgY.wait_for_timeout(1200)
+        left = pgY.evaluate(LEFT_SYM)
+        check("Klassisch: with „Icons“ a page drawn later (🧺 Haushalt) gets its icons at once", left == [], left[:8])
+        pgY.click("#tabBar [data-tab=house]"); pgY.wait_for_timeout(800)
+        pgY.evaluate("window.__fp.setStatus('💡 11 Lichter aus: Ganzes Haus')"); pgY.wait_for_timeout(300)
+        shown = pgY.evaluate("!!document.querySelector('#status svg.ico.auto')")
+        pgY.wait_for_timeout(6600)                                                      # statusline.js: STATUS_LIVE_MS
+        check("Klassisch: with „Icons“ the status line shows its icon and still goes away by itself",
+              shown and pgY.evaluate("document.querySelector('#status').textContent") == "", [shown, pgY.evaluate("document.querySelector('#status').textContent")])
     if not ui2:
         pgY.click("#tabBar [data-tab=climate]"); pgY.wait_for_timeout(1000)
         check("Klassisch: the tabs and the head of the page 🌡 Klima show icons, the names stay",
@@ -94,7 +118,9 @@ for ui2 in (False, True):
         load_sym(True)
         check("✨ Neu: stored „Icons“ shows the icons right after loading", svg_in("#undoBtn") and svg_in("#settingsBtn"))
         settings_sym(); pick_sym("emoji"); close_sym()
-        check("✨ Neu: back to „Emojis“ without a reload", api("api/settings")["symbols"] == "emoji" and text_of("#undoBtn") == "↶" and icons_shown() == 0, icons_where())
+        check("✨ Neu: back to „Emojis“ without a reload", api("api/settings")["symbols"] == "emoji" and text_of("#undoBtn") == "↶" and icons_shown() == 0
+              and pgY.get_attribute("#setSearch", "placeholder").startswith("🔍") and not pgY.evaluate("document.documentElement.classList.contains('icons')"),
+              [icons_where(), pgY.get_attribute("#setSearch", "placeholder")])
 
 pgY.evaluate("localStorage.removeItem('fp.ui'); localStorage.removeItem('fp.ui.open')")   # the next parts get the classic panel
 check("symbols: no errors on the page", not own_sym, own_sym[:5])

@@ -7,6 +7,7 @@ import { HOLD_MS } from './buttonlook.js';
 import { sceneIcon, shortName, sheetMove } from './roomcard.js';
 import { setIcon } from './icons.js';
 
+const CHIP_ICON = { co2: 'molecule-co2' };   // with „Symbole: Icons“: 🫧 is the washing machine elsewhere (iconset.js)
 const LIGHT_ICON = { strip: '✨', ledring: '✨', nanoleaf: '🔷', ledpanel: '🔷', lamp: '💡', light: '💡' };
 
 /** ctx: t, states(), callService(entity, service, data), live (initLiveControls: detailsButton, lightControls, sceneButtons, scenesWith, nameOf) */
@@ -38,7 +39,7 @@ export function initRoomCardUi(ctx) {
     list.forEach((c) => {
       const b = button(`rpChip ${c.tone || ''}`.trim(), '', () => onTab(c.tab));
       b.dataset.k = c.key;
-      b.append(setIcon(make('i'), c.icon), document.createTextNode(c.key === 'open' ? t('rp.nOpen', { n: c.n }) : c.text));
+      b.append(setIcon(make('i'), c.icon, CHIP_ICON[c.key]), document.createTextNode(c.key === 'open' ? t('rp.nOpen', { n: c.n }) : c.text));
       box.append(b);
     });
     return box;

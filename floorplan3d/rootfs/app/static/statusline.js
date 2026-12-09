@@ -10,6 +10,7 @@ export const statusGap = (h) => (h > 0 ? Math.ceil(h) + 8 : 0);
 /** el shows txt; the floor rail of its stage ends above it (--status-gap, style.css) */
 function put(el, txt) {
   el.textContent = txt;
+  el.dataset.txt = txt;                                   // what it says: its text may show icons instead of emojis (icons.js)
   el.parentElement?.style.setProperty('--status-gap', `${statusGap(txt ? el.offsetHeight : 0)}px`);
 }
 /** show txt in el ('' hides it); live: the live view is shown (the message goes again by itself) */
@@ -17,5 +18,5 @@ export function showStatus(el, txt, live) {
   if (!el) return;
   put(el, txt);
   clearTimeout(timer);
-  if (txt && live) timer = setTimeout(() => { if (el.textContent === txt) put(el, ''); }, STATUS_LIVE_MS);
+  if (txt && live) timer = setTimeout(() => { if (el.dataset.txt === txt) put(el, ''); }, STATUS_LIVE_MS);
 }
