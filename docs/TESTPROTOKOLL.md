@@ -568,7 +568,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 4 | 0 | 0 | 0 | – |
 | 253. Repariert in 5.41.5: eine niedrige Wand neben dem Haus bleibt unter einem Dach auf Kniestock ganz (#858) | 2 | 0 | 1 | 0 | 253.3 |
 | 254. Repariert in 5.41.6: die Dashboard-Karte für Benutzer ohne Admin-Rechte mit Home Assistant 2026.12 (#861) | 1 | 0 | 3 | 0 | 254.2 bis 254.4 |
-| **Zusammen** | **1512** | **2** | **168** | **92** | |
+| 255. Neu in 5.42.0: Symbole „Emojis | Icons“ (#864, #865, gebaut von SunFloat), die Zahl am Reiter bleibt (#866) | 4 | 0 | 2 | 0 | 255.5, 255.6 |
+| **Zusammen** | **1516** | **2** | **170** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3752,3 +3753,15 @@ Aus FrankBeckers Issue #861 (07.12.): die Karte sagte einem eingeschränkten Tab
 | 254.2 | In deinem Home Assistant (2026.12): die Karte in HACS aktualisieren, Browser neu laden; das Dashboard mit der Karte als Benutzer **ohne** Admin-Rechte öffnen (z. B. der Tablet-Benutzer) | Die Karte zeigt das Haus, keine Meldung „Unauthorized“ | ❓ |
 | 254.3 | Dasselbe als Admin | Die Karte zeigt das Haus wie bisher | ❓ |
 | 254.4 | Bei FrankBecker (#861): seine Karte am iPad nach dem Update | Die Karte geht auch für seinen eingeschränkten Benutzer | ❓ |
+
+## 255. Neu in 5.42.0: Symbole „Emojis | Icons“ (#864, #865, gebaut von SunFloat), die Zahl am Reiter bleibt (#866)
+SunFloats Vorschlag (08.12.): statt der bunten Emojis die Icons von Home Assistant, in der Schriftfarbe. Phase 1: ⚙ → Allgemein → „Symbole“, voreingestellt „Emojis“. Bilder vorher/nachher: `docs/ideen-5.42`.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 255.1 | Unit-Test `tests/icons.test.mjs`; Browser-Test Teil `122_symbols` („Klassisch“ und „✨ Neu“) | Alles grün; die neue Prüfung der Zahl am Reiter ist ohne die Reparatur rot | ✅ (2026-12-09, Claude: 6 von 6 Unit-Tests, 104 von 104 Browser-Prüfungen; ohne die Reparatur 103 von 104) |
+| 255.2 | Demo: ⚙ → Allgemein → „Symbole“ → „Icons“, dann schließen | Oben die Knöpfe (⚙, Lupe, Mikrofon), unten die Reiter und links in ⚙ die Gruppen sind schlichte Icons in der Schriftfarbe; zurück auf „Emojis“ ist alles wie vorher, ohne Neuladen | ✅ (2026-12-09, Claude in der Demo, Bilder 1 bis 3) |
+| 255.3 | Demo mit „Icons“: eine Raum-Kachel antippen (z. B. Wohnzimmer) | Die Raumkarte zeigt ihr Symbol, die Werte und die Reiter als Icons; die Zeilen der Lampen und die Szenen-Knöpfe sind noch Emojis (Phase 2) | ✅ (2026-12-09, Claude in der Demo, Bild 4) |
+| 255.4 | Demo: unten am Reiter „Haushalt“ steht eine „1“; in ⚙ das Design auf „Hell“ und zurück auf „Dunkel“ | Die Zahl bleibt stehen, mit „Emojis“ und mit „Icons“ (#866) | ✅ (2026-12-09, Claude in der Demo: Haushalt 1, Haus-Check 2 vorher und nachher) |
+| 255.5 | Dein Eindruck in der Demo oder am Handy: „Icons“ einschalten und ein wenig herumtippen | Gefällt es dir? Soll SunFloat mit Phase 2 weitermachen (die übrigen Emojis, danach „Icons“ als Voreinstellung)? | ❓ |
+| 255.6 | Die Anleitung (🎬): das Video „Symbole: Emojis oder Icons“ (nach dem Merge) | Es zeigt den Schalter, die Leisten und die Raumkarte mit Icons und zurück | ❓ |

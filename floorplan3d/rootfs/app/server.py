@@ -90,6 +90,7 @@ DEFAULT_SETTINGS = {
     "language": "auto",        # auto (language of the browser) | de | en | fr | es | it | nl | pl | zh
     "langChosen": False,       # true once somebody picked a language; until then every start follows the browser (older installs had "de" stored by default)
     "theme": "dark",           # holo | dark | light | glass | glasslight (🍏 5.37.0, only a choice)
+    "symbols": "emoji",        # emoji | icons: the symbols of the controls (static/icons.js); emoji until every part has its icon
     "units": "metric",         # metric | imperial
     "grid": 0.25,              # meters
     "wallHeight": 2.6,
@@ -1010,6 +1011,8 @@ def validate_settings(data: dict) -> dict:
         out["language"] = DEFAULT_SETTINGS["language"]
     if out["theme"] not in ("holo", "dark", "light", "glass", "glasslight"):
         out["theme"] = DEFAULT_SETTINGS["theme"]
+    if out["symbols"] not in ("emoji", "icons"):
+        out["symbols"] = DEFAULT_SETTINGS["symbols"]
     if out["units"] not in ("metric", "imperial"):
         out["units"] = DEFAULT_SETTINGS["units"]
     if out["labelMode"] not in ("none", "important", "all"):

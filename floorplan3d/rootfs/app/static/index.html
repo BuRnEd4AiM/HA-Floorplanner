@@ -37,7 +37,7 @@
       <button id="importBtn" type="button" data-i18n-title="tip.import" data-full="tool.import"><span class="tLabel" data-i18n="tool.s.import"></span></button>
       <button id="toolsMoreBtn" type="button" hidden aria-haspopup="true" aria-expanded="false" data-i18n-title="tip.more" data-full="tool.more"><span class="tLabel" data-i18n="tool.s.more"></span></button>
       <div id="toolsMore" hidden></div>
-      <button id="toolsEditBtn" type="button" class="icon" data-i18n-title="tbar.edit" aria-label="Customise tools">✎</button>
+      <button id="toolsEditBtn" type="button" class="icon" data-i18n-title="tbar.edit" aria-label="Customise tools" data-ico="pencil">✎</button>
     </div>
     <div class="group">
       <button id="view2d" data-i18n="view.2d"></button>
@@ -59,10 +59,10 @@
       <button id="betaPill" class="pill" type="button" hidden></button>
       <button id="guideBtn" class="admin-only" type="button" data-i18n="vg.btn" data-i18n-title="vg.tip"></button>
       <button id="backupBtn" class="admin-only" data-i18n="bk.btn" data-i18n-title="bk.tip"></button>
-      <button id="undoBtn" class="icon edit-only" type="button" disabled data-i18n-title="tip.undo" aria-label="Undo">↶</button>
-      <button id="redoBtn" class="icon edit-only" type="button" disabled data-i18n-title="tip.redo" aria-label="Redo">↷</button>
+      <button id="undoBtn" class="icon edit-only" type="button" disabled data-i18n-title="tip.undo" aria-label="Undo" data-ico="undo">↶</button>
+      <button id="redoBtn" class="icon edit-only" type="button" disabled data-i18n-title="tip.redo" aria-label="Redo" data-ico="redo">↷</button>
       <button id="saveBtn" class="primary edit-only" data-i18n="save"></button>
-      <button id="settingsBtn" class="icon" data-i18n-title="settings" aria-label="Settings">⚙</button>
+      <button id="settingsBtn" class="icon" data-i18n-title="settings" aria-label="Settings" data-ico="cog">⚙</button>
       <button id="logoutBtn" type="button" data-i18n="login.out" hidden></button>
     </div>
   </header>
@@ -73,7 +73,7 @@
       <div id="wxFall" hidden><i></i></div>
       <div id="tabPages" hidden><section class="tabPage" data-page="today" hidden></section><section class="tabPage" data-page="energy" hidden></section><section class="tabPage" data-page="climate" hidden></section><section class="tabPage" data-page="cameras" hidden></section><section class="tabPage" data-page="media" hidden></section><section class="tabPage" data-page="household" hidden></section><section class="tabPage" data-page="routines" hidden></section><section class="tabPage" data-page="family" hidden></section><section class="tabPage" data-page="check" hidden></section><section class="tabPage" data-page="log" hidden></section></div>
       <div id="welcome" hidden>
-        <button id="welClose" type="button" class="dlgClose" aria-label="Close" data-i18n-title="close">✕</button>
+        <button id="welClose" type="button" class="dlgClose" aria-label="Close" data-i18n-title="close" data-ico="close">✕</button>
         <h2 data-i18n="wel.title"></h2>
         <p data-i18n="wel.text"></p>
         <div class="welBtns">
@@ -90,7 +90,7 @@
         <button id="energyPill" class="pill" hidden type="button"></button>
         <span id="meterPill" class="pill" hidden></span>
         <span class="spacer"></span>
-        <button id="cleanBtn" class="pill" hidden type="button" data-i18n-title="ks.cleanTip">🧽</button>
+        <button id="cleanBtn" class="pill" hidden type="button" data-i18n-title="ks.cleanTip" data-ico="broom">🧽</button>
         <button id="guardBtn" class="pill" hidden type="button" data-i18n-title="gd.btnTip"></button>
         <button id="houseToggle" class="pill" hidden></button>
         <button id="lightsPill" class="pill" hidden type="button" aria-haspopup="true" aria-expanded="false"></button>
@@ -132,10 +132,10 @@
       <div id="compass" aria-hidden="true"><svg viewBox="-32 -32 64 64"><g id="compassRose"><circle r="29" class="cRing"/><text y="-19" class="cL cLn">N</text><text x="21" y="3" class="cL">O</text><text y="25" class="cL">S</text><text x="-21" y="3" class="cL">W</text></g><g id="compassNeedle"><path d="M0 -15 L4.5 0 L-4.5 0 Z" class="cN"/><path d="M0 12 L4.5 0 L-4.5 0 Z" class="cS"/><circle r="1.8" class="cHub"/></g></svg><span id="compassFrom"></span></div>
       <span id="status" role="status"></span>
       <div id="skyLine" hidden></div>
-      <button id="findBtn" type="button" class="pill" data-i18n-title="find.title" aria-label="Search">🔍</button>
-      <button id="voiceBtn" type="button" class="pill" hidden data-i18n-title="vq.mic" aria-label="Voice search">🎤</button>
+      <button id="findBtn" type="button" class="pill" data-i18n-title="find.title" aria-label="Search" data-ico="magnify">🔍</button>
+      <button id="voiceBtn" type="button" class="pill" hidden data-i18n-title="vq.mic" aria-label="Voice search" data-ico="microphone">🎤</button>
       <div id="findBox" hidden>
-        <div class="findRow"><input id="findInput" type="search" autocomplete="off" data-i18n-placeholder="find.placeholder"><button id="findMic" type="button" class="pill" hidden data-i18n-title="vq.mic" aria-label="Voice search">🎤</button></div>
+        <div class="findRow"><input id="findInput" type="search" autocomplete="off" data-i18n-placeholder="find.placeholder"><button id="findMic" type="button" class="pill" hidden data-i18n-title="vq.mic" aria-label="Voice search" data-ico="microphone">🎤</button></div>
         <p id="findAnswer" role="status" hidden></p>
         <ul id="findList"></ul>
         <p id="findNone" class="sub" data-i18n="find.none" hidden></p>
@@ -313,7 +313,7 @@
 
 <dialog id="importDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="imp.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="imp.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <div id="importAi">
       <b class="impAiHead" data-i18n="imp.aiHead"></b>
       <div class="impStep"><span class="impNum">1</span><div><button type="button" id="importPrompt" class="bdBtn primary small" data-i18n="imp.prompt"></button> <span class="impMuted" data-i18n="imp.ai1"></span></div></div>
@@ -352,7 +352,7 @@
 
 <dialog id="keysDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="kc.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="kc.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <p class="sub" data-i18n="kc.hint"></p>
     <div id="keysList"></div>
   </form>
@@ -360,7 +360,7 @@
 
 <dialog id="offlineDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="off.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="off.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <p class="sub" data-i18n="off.hint"></p>
     <p id="offlineNone" data-i18n="off.none" hidden></p>
     <ul id="offlineList"></ul>
@@ -369,14 +369,14 @@
 </dialog>
 
 <dialog id="bellDlg" class="bellDlg">
-  <div class="bellHead"><span class="bellIcon">🔔</span><b id="bellName"></b><span id="bellTime"></span></div>
+  <div class="bellHead"><span class="bellIcon" data-ico="bell">🔔</span><b id="bellName"></b><span id="bellTime"></span></div>
   <div id="bellCam" class="bellCam"></div>
   <div class="bellBtns"><button type="button" id="bellOpen" class="bellOpen"></button><span id="bellHa"></span><button type="button" id="bellClose" class="bellClose" data-i18n="bell.close"></button></div>
 </dialog>
 
 <dialog id="openDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="open.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="open.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <p class="sub" data-i18n="open.hint"></p>
     <p id="openNone" data-i18n="open.allClosed" hidden></p>
     <ul id="openList"></ul>
@@ -385,7 +385,7 @@
 
 <dialog id="versionDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="ver.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="ver.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <div id="versionBody"></div>
     <div class="stopTools">
       <button type="button" id="versionCheck" data-i18n="ver.check"></button>
@@ -396,7 +396,7 @@
 
 <dialog id="toolsDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="tbar.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="tbar.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <p class="hint" data-i18n="tbar.hint"></p>
     <div class="tbHead"><span data-i18n="tbar.show"></span><span data-i18n="tbar.tool"></span><span data-i18n="tbar.fold"></span></div>
     <div id="toolsList"></div>
@@ -406,7 +406,7 @@
 
 <dialog id="backupDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="bk.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button></div>
+    <div class="dlgHead"><h2 data-i18n="bk.title"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button></div>
     <h4 data-i18n="backup.title"></h4>
     <p class="sub" data-i18n="backup.hint"></p>
     <div class="stopTools">
@@ -439,7 +439,7 @@
 </dialog>
 
 <dialog id="energyDialog">
-  <div class="dlgHead"><h2 data-i18n="energy.title"></h2><button type="button" id="energyClose" class="dlgClose" aria-label="Close" data-i18n-title="close">✕</button>
+  <div class="dlgHead"><h2 data-i18n="energy.title"></h2><button type="button" id="energyClose" class="dlgClose" aria-label="Close" data-i18n-title="close" data-ico="close">✕</button>
     <div id="energyBld" class="enBldBar" hidden></div>
     <nav id="energyNav" class="enNav" hidden></nav></div>
   <p class="hint" data-i18n="energy.hint"></p>
@@ -452,17 +452,19 @@
 
 <dialog id="settingsDialog">
   <form method="dialog" novalidate>
-    <div class="dlgHead"><h2 data-i18n="settings"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close">✕</button>
+    <div class="dlgHead"><h2 data-i18n="settings"></h2><button type="submit" class="dlgClose" formnovalidate aria-label="Close" data-i18n-title="close" data-ico="close">✕</button>
       <div class="sgBar"><input id="setSearch" type="search" autocomplete="off" data-i18n-placeholder="sg.search" data-i18n-title="sg.searchTip"><button type="button" id="sgAll"></button></div></div>
     <p id="sgNone" class="hint" data-i18n="sg.none" hidden></p>
 
     <details class="setGroup" data-group="general">
-      <summary><span class="sgIcon">⚙️</span><span class="sgText"><b data-i18n="sg.general"></b><small data-i18n="sg.general.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="cog">⚙️</span><span class="sgText"><b data-i18n="sg.general"></b><small data-i18n="sg.general.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setLanguage" data-i18n="set.language"></label>
           <select id="setLanguage"><option value="auto">Auto</option><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="zh">简体中文</option></select></div>
         <div class="row"><label for="setTheme" data-i18n="set.theme"></label>
           <select id="setTheme"><option value="holo" data-i18n="set.theme.holo"></option><option value="dark" data-i18n="set.theme.dark"></option><option value="light" data-i18n="set.theme.light"></option><option value="glass" data-i18n="set.theme.glass"></option><option value="glasslight" data-i18n="set.theme.glasslight"></option></select></div>
+        <div class="row"><label for="setSymbols" data-i18n="set.symbols"></label>
+          <select id="setSymbols"><option value="emoji" data-i18n="set.symbols.emoji"></option><option value="icons" data-i18n="set.symbols.icons"></option></select></div>
         <div class="row"><label for="setUnits" data-i18n="set.units"></label>
           <select id="setUnits"><option value="metric" data-i18n="set.units.metric"></option><option value="imperial" data-i18n="set.units.imperial"></option></select></div>
         <div class="row check"><input id="setUpdateCheck" type="checkbox"><label for="setUpdateCheck" data-i18n="set.updateCheck"></label></div>
@@ -470,7 +472,7 @@
     </details>
 
     <details class="setGroup" data-group="drawing">
-      <summary><span class="sgIcon">✏️</span><span class="sgText"><b data-i18n="sg.drawing"></b><small data-i18n="sg.drawing.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="pencil">✏️</span><span class="sgText"><b data-i18n="sg.drawing"></b><small data-i18n="sg.drawing.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setGrid" data-i18n="set.grid"></label>
           <select id="setGrid"><option value="0.05">5 cm</option><option value="0.1">10 cm</option><option value="0.25">25 cm</option><option value="0.5">50 cm</option><option value="1">1 m</option></select></div>
@@ -487,7 +489,7 @@
     </details>
 
     <details class="setGroup" data-group="view">
-      <summary><span class="sgIcon">🧊</span><span class="sgText"><b data-i18n="sg.view"></b><small data-i18n="sg.view.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="cube-outline">🧊</span><span class="sgText"><b data-i18n="sg.view"></b><small data-i18n="sg.view.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setPerf" data-i18n="set.perf"></label>
           <select id="setPerf"><option value="auto" data-i18n="set.perf.auto"></option><option value="high" data-i18n="set.perf.high"></option><option value="low" data-i18n="set.perf.low"></option></select></div>
@@ -504,7 +506,7 @@
     </details>
 
     <details class="setGroup" data-group="show">
-      <summary><span class="sgIcon">🏷️</span><span class="sgText"><b data-i18n="sg.show"></b><small data-i18n="sg.show.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="tag-outline">🏷️</span><span class="sgText"><b data-i18n="sg.show"></b><small data-i18n="sg.show.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setLabels" data-i18n="set.labels"></label>
           <select id="setLabels"><option value="important" data-i18n="set.labels.important"></option><option value="all" data-i18n="set.labels.all"></option><option value="none" data-i18n="set.labels.none"></option></select></div>
@@ -516,7 +518,7 @@
     </details>
 
     <details class="setGroup" data-group="quick">
-      <summary><span class="sgIcon">⭐</span><span class="sgText"><b data-i18n="sg.quick"></b><small data-i18n="sg.quick.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="star">⭐</span><span class="sgText"><b data-i18n="sg.quick"></b><small data-i18n="sg.quick.sub"></small></span></summary>
       <div class="sgBody">
         <h4 data-i18n="fav.title"></h4>
         <p class="hint" data-i18n="fav.help"></p>
@@ -533,7 +535,7 @@
     </details>
 
     <details class="setGroup" data-group="voice">
-      <summary><span class="sgIcon">🎤</span><span class="sgText"><b data-i18n="sg.voice"></b><small data-i18n="sg.voice.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="microphone">🎤</span><span class="sgText"><b data-i18n="sg.voice"></b><small data-i18n="sg.voice.sub"></small></span></summary>
       <div class="sgBody">
         <p class="hint" data-i18n="vc.help"></p>
         <div class="row"><label for="setVoiceEngine" data-i18n="vc.engine"></label>
@@ -565,7 +567,7 @@
     </details>
 
     <details class="setGroup" data-group="floors">
-      <summary><span class="sgIcon">🏢</span><span class="sgText"><b data-i18n="sg.floors"></b><small data-i18n="sg.floors.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="office-building">🏢</span><span class="sgText"><b data-i18n="sg.floors"></b><small data-i18n="sg.floors.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setBelowMode" data-i18n="set.belowMode"></label>
           <select id="setBelowMode"><option value="dim" data-i18n="set.belowMode.dim"></option><option value="stacked" data-i18n="set.belowMode.stacked"></option><option value="hidden" data-i18n="set.belowMode.hidden"></option></select></div>
@@ -577,7 +579,7 @@
     </details>
 
     <details class="setGroup" data-group="outside">
-      <summary><span class="sgIcon">🌳</span><span class="sgText"><b data-i18n="sg.outside"></b><small data-i18n="sg.outside.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="tree">🌳</span><span class="sgText"><b data-i18n="sg.outside"></b><small data-i18n="sg.outside.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setFacade" data-i18n="set.facade" data-i18n-title="set.facadeHint"></label><select id="setFacade"></select></div>
         <div class="row"><label for="setFacadeColor" data-i18n="set.facadeColor"></label><input id="setFacadeColor" type="color"></div>
@@ -597,7 +599,7 @@
     </details>
 
     <details class="setGroup" data-group="light">
-      <summary><span class="sgIcon">💡</span><span class="sgText"><b data-i18n="sg.light"></b><small data-i18n="sg.light.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="lightbulb">💡</span><span class="sgText"><b data-i18n="sg.light"></b><small data-i18n="sg.light.sub"></small></span></summary>
       <div class="sgBody">
         <div class="row"><label for="setGlowRadius" data-i18n="set.glowRadius"></label><span class="unitBox"><input id="setGlowRadius" type="number" step="any"><span class="unit" data-unit="len"></span></span></div>
         <div class="row"><label for="setGlowStrength" data-i18n="set.glowStrength"></label><input id="setGlowStrength" type="number" step="any"></div>
@@ -611,10 +613,10 @@
     </details>
 
     <details class="setGroup" data-group="alarm">
-      <summary><span class="sgIcon">🚨</span><span class="sgText"><b data-i18n="sg.alarm"></b><small data-i18n="sg.alarm.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="alarm-light">🚨</span><span class="sgText"><b data-i18n="sg.alarm"></b><small data-i18n="sg.alarm.sub"></small></span></summary>
       <div class="sgBody">
         <details class="sgCard" data-card="warn">
-          <summary><span class="sgCardIcon">⚠️</span><span class="sgCardText"><b data-i18n="sg.card.warn"></b><small class="sgCardSub" data-i18n="sg.card.warnSub"></small></span><span class="sgBadge"></span></summary>
+          <summary><span class="sgCardIcon" data-ico="alert">⚠️</span><span class="sgCardText"><b data-i18n="sg.card.warn"></b><small class="sgCardSub" data-i18n="sg.card.warnSub"></small></span><span class="sgBadge"></span></summary>
           <div class="sgSub">
             <p class="hint" data-i18n="sg.alarm.help"></p>
             <div class="row check"><input id="setAlerts" type="checkbox"><label for="setAlerts" data-i18n="set.alerts"></label></div>
@@ -629,11 +631,11 @@
           </div>
         </details>
         <details class="sgCard" data-card="guard">
-          <summary><span class="sgCardIcon">🛡️</span><span class="sgCardText"><b data-i18n="sg.card.guard"></b><small class="sgCardSub" data-i18n="sg.card.guardSub"></small></span><span class="sgBadge"></span></summary>
+          <summary><span class="sgCardIcon" data-ico="shield-home">🛡️</span><span class="sgCardText"><b data-i18n="sg.card.guard"></b><small class="sgCardSub" data-i18n="sg.card.guardSub"></small></span><span class="sgBadge"></span></summary>
           <div class="sgSub"><div id="guardBox" class="gdBox"></div></div>
         </details>
         <details class="sgCard" data-card="notify">
-          <summary><span class="sgCardIcon">📲</span><span class="sgCardText"><b data-i18n="sg.card.notify"></b><small class="sgCardSub" data-i18n="sg.card.notifySub"></small></span><span class="sgBadge"></span></summary>
+          <summary><span class="sgCardIcon" data-ico="cellphone-message">📲</span><span class="sgCardText"><b data-i18n="sg.card.notify"></b><small class="sgCardSub" data-i18n="sg.card.notifySub"></small></span><span class="sgBadge"></span></summary>
           <div class="sgSub">
             <h4 id="alarmNotifyTitle" data-i18n="an.title" hidden></h4>
             <div id="alarmNotify" hidden></div>
@@ -641,14 +643,14 @@
           </div>
         </details>
         <details class="sgCard" data-card="report">
-          <summary><span class="sgCardIcon">📊</span><span class="sgCardText"><b data-i18n="mr.title"></b><small class="sgCardSub" data-i18n="mr.sub"></small></span><span class="sgBadge"></span></summary>
+          <summary><span class="sgCardIcon" data-ico="chart-bar">📊</span><span class="sgCardText"><b data-i18n="mr.title"></b><small class="sgCardSub" data-i18n="mr.sub"></small></span><span class="sgBadge"></span></summary>
           <div class="sgSub"><div id="monthReport"></div></div>
         </details>
       </div>
     </details>
 
     <details class="setGroup" data-group="tabs">
-      <summary><span class="sgIcon">🗂️</span><span class="sgText"><b data-i18n="sg.tabs"></b><small data-i18n="sg.tabs.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="tab">🗂️</span><span class="sgText"><b data-i18n="sg.tabs"></b><small data-i18n="sg.tabs.sub"></small></span></summary>
       <div class="sgBody">
         <p class="hint" data-i18n="sg.tabs.help"></p>
         <div class="row check"><input id="setTabBar" type="checkbox"><label for="setTabBar" data-i18n="set.tabBar" data-i18n-title="set.tabBarTip"></label></div>
@@ -712,7 +714,7 @@
     </details>
 
     <details class="setGroup" data-group="tablet">
-      <summary><span class="sgIcon">📱</span><span class="sgText"><b data-i18n="sg.tablet"></b><small data-i18n="sg.tablet.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="tablet">📱</span><span class="sgText"><b data-i18n="sg.tablet"></b><small data-i18n="sg.tablet.sub"></small></span></summary>
       <div class="sgBody">
         <p class="hint" data-i18n="sg.tablet.help"></p>
         <details class="tabletGuide sgGuide">
@@ -774,7 +776,7 @@ kiosk: true</pre>
     </details>
 
     <details class="setGroup admin-only" data-group="users">
-      <summary><span class="sgIcon">👥</span><span class="sgText"><b data-i18n="sg.users"></b><small data-i18n="sg.users.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="account-multiple">👥</span><span class="sgText"><b data-i18n="sg.users"></b><small data-i18n="sg.users.sub"></small></span></summary>
       <div class="sgBody">
         <p class="hint" data-i18n="set.tabletHelp"></p>
         <datalist id="haUsers"></datalist><datalist id="fullyBrightList"></datalist><datalist id="fullyScreenList"></datalist>
@@ -791,7 +793,7 @@ kiosk: true</pre>
     </details>
 
     <details class="setGroup" data-group="colors">
-      <summary><span class="sgIcon">🌡️</span><span class="sgText"><b data-i18n="sg.colors"></b><small data-i18n="sg.colors.sub"></small></span></summary>
+      <summary><span class="sgIcon" data-ico="thermometer">🌡️</span><span class="sgText"><b data-i18n="sg.colors"></b><small data-i18n="sg.colors.sub"></small></span></summary>
       <div class="sgBody">
         <h4 data-i18n="set.section.tempColors"></h4>
         <div id="tempStops" class="stops"></div>

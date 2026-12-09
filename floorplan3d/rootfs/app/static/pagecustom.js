@@ -1,6 +1,7 @@
 /* Own pages of the tab bar (#484): an admin makes one with "＋ Seite" (tabedit.js); it holds only own cards (pageboard.js, cardsui.js).
  * One page object per own page, made when it first appears ({ el, render, update, has, reset } like the built-in pages of tabsui.js). */
 import { cleanCustomTabs } from './tabs.js';
+import { setIconText } from './icons.js';
 
 /** ctx: t, host (#tabPages), settings(), board, canEdit(), pageShows(page) (a page of one building only with it, #677) */
 export function initCustomPages(ctx) {
@@ -17,7 +18,7 @@ export function initCustomPages(ctx) {
       const p = info();
       if (!p) return;
       const head = make('div', 'tpHead');
-      head.append(make('h2', '', `${p.icon} ${p.name}`));
+      head.append(setIconText(make('h2'), `${p.icon} ${p.name}`));
       grid = make('div');
       el.replaceChildren(head, grid);
       ctx.board.fill(id, grid, [], { min: 300 });

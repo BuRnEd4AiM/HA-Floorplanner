@@ -2724,4 +2724,5 @@ export default {
   'roof.partDelete': 'Elimina questo tetto',
   'roof.mainNoDelete': 'Il tetto principale appartiene al piano «Tetto»: sparisce solo con il piano (Gestisci piano → Elimina piano). Canc elimina gli altri tetti e le pensiline.',
   'room.loftCeiling': '🧱 Una stanza al piano del tetto è anche il soffitto del piano sotto (ad es. un solaio sopra la mansarda): viene tagliata dove incontra le falde. Ciò che non disegni resta aperto fino al tetto; una botola: «Apertura nel pavimento».',
+  'set.symbols': 'Simboli', 'set.symbols.emoji': 'Emoji', 'set.symbols.icons': 'Icone',
 };

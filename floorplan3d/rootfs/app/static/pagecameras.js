@@ -3,6 +3,7 @@
  * with "show in the plan" and Home Assistant's own dialog. The motion sensors of the plan as a row below. The model is pure (cameraPage in
  * cameras.js, tested); this file draws. */
 import { cameraPage } from './cameras.js';
+import { setIconText } from './icons.js';
 
 /** ctx: t, el (the page), cams (initCameras: list(), camImage, camLive, haButton), layout(), settings(), showDevice(fi, id) (back to the
  *  house with the camera marked), board (pageboard.js), haCameras() ([{ entity, name }] every camera of Home Assistant: those not placed
@@ -16,7 +17,7 @@ export function initCameraPage(ctx) {
 
   function head(title, sub, m) {
     const h = make('div', 'tpHead');
-    h.append(make('h2', '', title));
+    h.append(setIconText(make('h2'), title));
     if (sub) h.append(make('span', 'tpSub', sub));
     if (m?.motion) h.append(make('span', 'tpChip alert', t('tp.cam.motion', { n: m.motion })));
     return h;

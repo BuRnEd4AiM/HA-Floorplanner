@@ -555,7 +555,7 @@ const DEMO_TRAIN = (() => {
   return { rows, mine: rows[1].at };
 })();
 let settings = {
-  language: 'auto', theme: 'dark', units: 'metric', grid: 0.25, wallHeight: 2.6, wallThickness: 0.2,
+  language: 'auto', theme: 'dark', symbols: 'emoji', units: 'metric', grid: 0.25, wallHeight: 2.6, wallThickness: 0.2,
   shadows: true, autosaveSeconds: 1.5, lowWalls: false, labelMode: 'important', belowMode: 'dim', cameraImages: true,
   houseFloors: 'stacked',                                  // the owner, 2026-11-03: a real house, the floors on top of each other, no gap
   cutaway: false, seeThrough: true,                         // 4.54: walls facing the camera turn see-through instead of sinking (the owner: "sieht geiler aus")

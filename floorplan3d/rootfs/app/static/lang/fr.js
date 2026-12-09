@@ -2761,4 +2761,5 @@ export default {
   'roof.partDelete': 'Supprimer ce toit',
   'roof.mainNoDelete': 'Le toit principal appartient à l’étage « Toit » : il ne disparaît qu’avec l’étage (Gérer l’étage → Supprimer l’étage). Suppr efface les autres toits et auvents.',
   'room.loftCeiling': '🧱 Une pièce à l’étage du toit est aussi le plafond de l’étage du dessous (p. ex. un grenier au-dessus des combles) : elle est coupée là où elle touche les pentes. Ce que tu ne dessines pas reste ouvert jusque sous le toit ; une trappe : « Trémie ».',
+  'set.symbols': 'Symboles', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Icônes',
 };

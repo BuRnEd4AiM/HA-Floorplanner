@@ -18,6 +18,9 @@ import make_guide as mg  # noqa: E402
 
 # (what is typed, language of the page, the clip that must be among the first three; several ids: one of them)
 QUERIES = [
+    ("Icons statt Emojis", "de", "symbols"),                       # 5.42.0: ⚙ → Allgemein → Symbole (#865)
+    ("Emojis ausschalten", "de", "symbols"),
+    ("material design icons like home assistant", "en", "symbols"),
     ("Wendeltreppe Dachterrasse", "de", "stairs-height"),          # 5.29.0: a spiral from the garden up to the roof terrace
     ("Treppe Höhe", "de", "stairs-height"),
     ("spiral stair walkway", "en", "stairs-height"),

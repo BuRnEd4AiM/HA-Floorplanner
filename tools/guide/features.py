@@ -199,6 +199,8 @@ f("phonedash", "phone", "📱 Am Handy die Seiten bearbeiten: „✎ Bearbeiten�
   "📱 Edit the pages on the phone: “✎ Edit” on top of every page, “🗂 Tabs” in lines", ["phone-dash"], since="5.36.0")
 f("glass", "settings", "🍏 Design „Glas dunkel“ und „Glas hell“: das eigene Haus verschwommen hinter den Seiten, Milchglas, Szenen und Reiter als schwebende Kapsel, ⚡ Energie mit Ring und weicher Fläche",
   "🍏 “Glass dark” and “Glass light” designs: your own house blurred behind the pages, frosted glass, scenes and tabs as a floating capsule, ⚡ Energy with a ring and a soft area", ["glass-design"], since="5.37.0")
+f("symbols", "settings", "Symbole: Emojis oder Icons (die Icons von Home Assistant in der Schriftfarbe: Knöpfe oben, Reiter, Gruppen in ⚙, Köpfe der Seiten, Raumkarte; Phase 1, voreingestellt Emojis)",
+  "Symbols: emojis or icons (Home Assistant's icons in the text colour: buttons at the top, tabs, groups in ⚙, page heads, room card; phase 1, emojis by default)", ["symbols"], since="5.42.0")
 f("phoneedit", "phone", "Am Handy bearbeiten: Werkzeuge als Leiste, Plan mit dem Finger", "Edit on the phone: the tools as a strip, the plan with the finger",
   ["phone-edit"], since="4.56.0")
 f("cars", "pages", "🚗 Mehrere Autos im Haushalt", "🚗 Several cars on Household", ["cars"], since="4.57.0")

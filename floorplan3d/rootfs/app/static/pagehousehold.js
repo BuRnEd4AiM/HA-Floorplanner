@@ -5,6 +5,7 @@
 import { applianceView, tellButton, doneCount, vacuums, hasHousehold, cleanItem, dayOf, KIND_ICON } from './household.js';
 import { controlPlan } from './devicecontrols.js';
 import { initOutdoorCards } from './outdoorcards.js';
+import { setIconText } from './icons.js';
 
 const POLL_OPEN = 30000, POLL_SHUT = 120000;
 
@@ -165,7 +166,7 @@ export function initHouseholdPage(ctx) {
     if (!force && (sig === drawn || typing)) return;
     drawn = sig;
     const head = make('div', 'tpHead');
-    head.append(make('h2', '', `🧺 ${t('tab.household')}`));
+    head.append(setIconText(make('h2'), `🧺 ${t('tab.household')}`));
     const grid = make('div', 'hhGrid'), items = [];
     const mine = (a) => { const x = ctx.settings().appliances?.[a.kind] || {}, es = [x.power, x.status].filter(Boolean); return !es.length || es.some((e) => ctx.shows?.(e) !== false); };   // #677
     machines.list.filter(mine).forEach((a) => items.push({ key: `ap:${a.kind}`, name: t(`hh.kind.${a.kind}`), el: machineCard(a), width: 1 }));

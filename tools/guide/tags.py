@@ -606,6 +606,13 @@ t("glass-design",
   "glass glass design frosted glass blur Apple iPhone iOS look modern nicer photorealistic background wallpaper blurred "
   "see-through translucent theme appearance dark light energy ring battery how do I make it look modern "
   "capsule floating bar dock bottom bar smaller picture bigger")
+t("symbols",
+  "Symbole Icons Emojis Piktogramme Bildchen Smileys Material Design MDI mdi Home Assistant Look wie Home Assistant schlicht "
+  "einfarbig bunt kindlich altmodisch Aussehen Stil Zeichen Knöpfe Reiter Raumkarte Emojis ausschalten Emojis weg ohne Emojis "
+  "wie bekomme ich Icons statt Emojis",
+  "symbols icons emojis pictograms smileys material design MDI mdi Home Assistant look like Home Assistant plain monochrome "
+  "colourful childish dated appearance style glyphs buttons tabs room card turn off emojis no emojis without emojis "
+  "how do I get icons instead of emojis")
 t("settings-search",
   "Einstellung suchen Einstellungen durchsuchen Option finden wo finde ich Zahnrad Optionen Konfiguration Leistung "
   "Schatten Qualität",
