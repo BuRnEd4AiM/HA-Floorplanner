@@ -111,8 +111,11 @@ export const iconMode = () => iconsOn;
 function paint(e) {
   if (e.dataset.emoji == null) e.dataset.emoji = e.textContent;
   const svg = iconsOn ? icon(e.dataset.ico) : '';
-  if (svg) { if (!e.querySelector(':scope > svg.ico')) e.innerHTML = svg; }
-  else if (e.textContent !== e.dataset.emoji || e.querySelector(':scope > svg.ico')) e.textContent = e.dataset.emoji;
+  const node = svg ? Object.assign(document.createElement('template'), { innerHTML: svg }).content.firstChild : document.createTextNode(e.dataset.emoji);
+  // only the symbol (the first child) is swapped: what was put after it stays, like the number on a tab (🧺 Haushalt, #490), which
+  // went away on every saved setting (5.42.0); a second setIcon on the same element gets its new symbol too
+  const first = e.firstChild;
+  if (first && (first.nodeType === 3 || first.matches?.('svg.ico'))) first.replaceWith(node); else e.prepend(node);
 }
 /** one element with data-ico-text ('🌡️ Klima'): the icon and the rest of the text while icons are on, else the text as it is */
 function paintText(e) {

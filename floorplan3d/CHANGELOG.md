@@ -2,9 +2,9 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
-### Changed
-- **⚙ → General → „Symbols: Emojis | Icons“** (phase 1 of icons instead of emojis): with „Icons“ the top bar (✎ ↶ ↷ ⚙, search, voice, the close buttons of the dialogs), the tabs at the bottom (also the bar of the phone app), the heads of the pages, the groups in ⚙, the room card (its symbol, values and tabs), the rooms list and the chips on Start show Material Design Icons, the same set Home Assistant uses, filled, in the text colour (light, dark and holo alike); the tool bar keeps its own line icons. The default stays „Emojis“ while the other parts follow, and the switch works both ways without a reload. Only the icons needed are bundled as SVG paths (`static/icons.js`, no CDN, no build step); the emojis stay in the page and in the texts of the languages and are swapped while drawing, an emoji without an icon (an own page's symbol, for example) stays as it is. The names for screen readers (`aria-label`, `title`) are kept; push messages and the labels in the 3D view keep their emojis.
+## [5.42.0] - 2026-12-09
+### Added
+- **⚙ → General → „Symbols: Emojis | Icons“** (phase 1 of icons instead of emojis, #864, #865, thanks to @SunFloat, who built it): with „Icons“ the top bar (✎ ↶ ↷ ⚙, search, voice, the close buttons of the dialogs), the tabs at the bottom (also the bar of the phone app), the heads of the pages, the groups in ⚙, the room card (its symbol, values and tabs), the rooms list and the chips on Start show Material Design Icons, the same set Home Assistant uses, filled, in the text colour (light, dark and holo alike); the tool bar keeps its own line icons. The default stays „Emojis“ while the other parts follow, and the switch works both ways without a reload. Only the icons needed are bundled as SVG paths (`static/icons.js`, no CDN, no build step); the emojis stay in the page and in the texts of the languages and are swapped while drawing, an emoji without an icon (an own page's symbol, for example) stays as it is. The names for screen readers (`aria-label`, `title`) are kept; push messages and the labels in the 3D view keep their emojis. Before it went in, a number on a tab (the machines done on 🧺 Household) went away whenever any setting was saved, also with „Emojis“ (#866): only the symbol is swapped now, what stands after it stays.
 
 ## [5.41.6] - 2026-12-07
 ### Fixed

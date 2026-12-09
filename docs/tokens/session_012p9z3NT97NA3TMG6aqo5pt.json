@@ -1,0 +1,20 @@
+{
+ "session": "session_012p9z3NT97NA3TMG6aqo5pt",
+ "start": "2026-12-09",
+ "updated": "2026-12-09T07:40:44Z",
+ "branch": "claude/elegant-euler-ibgymw",
+ "source": "counted",
+ "input": 183,
+ "cache_write": 205200,
+ "cache_read": 15949791,
+ "output": 71166,
+ "models": {
+  "claude-opus-5-5": {
+   "input": 183,
+   "cache_write": 205200,
+   "cache_read": 15949791,
+   "output": 71166,
+   "requests": 90
+  }
+ }
+}

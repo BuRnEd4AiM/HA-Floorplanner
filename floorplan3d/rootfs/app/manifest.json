@@ -1,6 +1,6 @@
 {
- "version": "5.41.6",
- "buildHash": "4f349965fc79729c9927b0e5cd3033b6d6b8b88d6167e3eed2054050f5069c2c",
+ "version": "5.42.0",
+ "buildHash": "690f74cb0e6ccf539486c74b738c764eff283b6d0887685bbf58cb9607dfa4b1",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -297,7 +297,7 @@
   "static/housespin.js": "9f7e3e18cdb197e7c41dc03929a34a1cb76e20ce49799f7b0e554042a1db4bd7",
   "static/housespinui.js": "59c28e2b7d67884c7f8818a01a8ac7f4204d0cd24697da65660cbe7852576043",
   "static/i18n.js": "1ddc692ae3fcdd0ff618312d4b7b53dd496ada85fb5692e45879e1e6c2071668",
-  "static/icons.js": "f5238a9e1795cc33df4554c48699979a5e6d4a9aa3503a33ff294d00f418eb16",
+  "static/icons.js": "441c0a5e5394375373fb330854a5e8fe6617755efd1b375f7ffbec9a45a7c628",
   "static/import.js": "cd2e988f872376fcb8e1685207ae942dab881a9eb8902a357e52e1adad32a05e",
   "static/index.html": "6061e0f22a3e83bded5246216f0a0bb2c0e4d5898a68d74af42205909435e014",
   "static/kelvin.js": "8f61b4b9318e7a016c3c4fa2e5b60ad8ea1d7caeb92cca66182e3472ba3c5655",

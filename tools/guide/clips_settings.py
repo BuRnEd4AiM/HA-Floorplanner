@@ -75,6 +75,43 @@ def _(r):
     r.wait(1500)
 
 
+@clip("symbols", "settings",
+      {"de": "Symbole: Emojis oder Icons", "en": "Symbols: emojis or icons"},
+      {"de": "⚙ → Allgemein → Symbole: „Icons“ zeigt statt der bunten Emojis schlichte Icons wie in Home Assistant, in der Farbe der Schrift: "
+             "oben die Knöpfe, die Reiter unten, die Gruppen in ⚙, die Köpfe der Seiten und die Raumkarte. Zurück geht es genauso, ohne Neuladen. "
+             "Voreingestellt bleibt „Emojis“, bis alle Teile ein Icon haben (Phase 1, gebaut von SunFloat).",
+       "en": "⚙ → General → Symbols: “Icons” shows plain icons like Home Assistant's in the colour of the text instead of the colourful emojis: "
+             "the buttons at the top, the tabs at the bottom, the groups in ⚙, the heads of the pages and the room card. Back the same way, "
+             "without a reload. “Emojis” stays the default until every part has an icon (phase 1, built by SunFloat)."},
+      "Symbole Icons Emojis Material Design Home Assistant Aussehen symbols icons emojis material design look")
+def _(r):
+    sym = lambda v: f".segBtns[data-for=setSymbols] button[data-value={v}]"
+    r.say("⚙ Einstellungen → Allgemein → Symbole: Emojis oder Icons.", "⚙ Settings → General → Symbols: emojis or icons.")
+    r.click("#settingsBtn")
+    r.wait(1000)
+    r.click(sym("icons"))
+    r.wait(1800)
+    r.say("Mit „Icons“ werden die bunten Emojis schlichte Icons wie in Home Assistant, in der Farbe der Schrift; links die Gruppen.",
+          "With “Icons” the colourful emojis become plain icons like Home Assistant's, in the colour of the text; on the left the groups.")
+    r.wait(2200)
+    r.key("Escape")
+    r.wait(1200)
+    r.say("Oben die Knöpfe, unten die Reiter: alles Icons.", "The buttons at the top, the tabs at the bottom: all icons.")
+    r.wait(2000)
+    r.poster()
+    r.say("Die Raumkarte: das Symbol des Raums, die Werte und die Reiter.", "The room card: the room's symbol, the values and the tabs.")
+    r.click(".rtTile[data-room]")
+    r.wait(2600)
+    r.key("Escape")
+    r.wait(800)
+    r.say("Zurück zu „Emojis“ geht genauso, ohne Neuladen. Voreingestellt bleiben die Emojis.",
+          "Back to “Emojis” the same way, without a reload. Emojis stay the default.")
+    r.click("#settingsBtn")
+    r.wait(1000)
+    r.click(sym("emoji"))
+    r.wait(1800)
+
+
 @clip("settings-search", "settings",
       {"de": "Eine Einstellung finden", "en": "Find a setting"},
       {"de": "Die Einstellungen haben eine Suche: ein Wort tippen, die passenden Einstellungen erscheinen.",

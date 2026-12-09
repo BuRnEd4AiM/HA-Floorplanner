@@ -70,6 +70,25 @@ for ui2 in (False, True):
               api("api/settings")["symbols"] == "emoji" and text_of("#undoBtn") == "↶" and not svg_in("#tabBar [data-tab=climate] .ti")
               and pgY.evaluate("[...document.querySelectorAll('.tpHead h2')].some((h) => h.offsetParent && h.textContent.trim() === '🌡️ Klima')")
               and icons_shown() == 0, icons_where())
+        # 5.42.0: the number on a tab (machines done on 🧺 Haushalt, #490) stayed only until any setting was saved: the symbol was
+        # painted again with the whole element, the number inside it went with it (also with „Emojis“, so for everybody)
+        theme0 = api("api/settings")["theme"]
+        for mode in ("emoji", "icons"):
+            if mode == "icons":
+                settings_sym(); pick_sym("icons"); close_sym()
+            pgY.evaluate("""() => { const i = document.querySelector('#tabBar [data-tab=climate] .ti');
+              i.querySelector('.tbBadge')?.remove(); i.append(Object.assign(document.createElement('span'), { className: 'tbBadge', textContent: '2' })); }""")
+            settings_sym()
+            other = "light" if theme0 != "light" else "dark"
+            pgY.click(f".segBtns[data-for=setTheme] button[data-value={other}]"); pgY.wait_for_timeout(1200)
+            pgY.click(f".segBtns[data-for=setTheme] button[data-value={theme0}]"); pgY.wait_for_timeout(1200)
+            close_sym()
+            badge = pgY.evaluate("""() => { const i = document.querySelector('#tabBar [data-tab=climate] .ti');
+              return [i.querySelector('.tbBadge')?.textContent || '', !!i.querySelector(':scope > svg.ico'), i.firstChild?.nodeType === 3 ? i.firstChild.data : ''] }""")
+            check(f"Klassisch: with „{mode}“ the number on a tab stays when another setting is saved, the symbol stays as it was",
+                  badge[0] == "2" and api("api/settings")["theme"] == theme0
+                  and (badge[1] if mode == "icons" else badge[2].startswith("🌡")), badge)
+        settings_sym(); pick_sym("emoji"); close_sym()
         pgY.click("#tabBar [data-tab=house]"); pgY.wait_for_timeout(600)
     else:
         load_sym(True)
