@@ -6,6 +6,8 @@ Legende: ✅ geht · ❌ geht nicht · ❓ noch nicht getestet · ➖ in der Dem
 
 ## Kurze Prüfliste: nur noch der Feinschliff für dich (Stand 5.36.1, 2026-11-25)
 
+**In der Nacht zum 2026-12-12 hat Claude geprüft und repariert** (dein Wunsch: „über die Nacht den Full Release machen … die Fehler beheben, die aktuell noch da sind und das testen, was du noch testen kannst“): #856 repariert (5.43.1, Abschnitt 257), die Videos „Symbole“ auf Deutsch und Englisch angesehen (255.6), die Prüfungen nach dem Merge von 5.43.0 (256.1). Danach ist 5.43.1 für alle freigegeben. Für dich bleibt davon nur dein Eindruck mit „Icons“ (256.6).
+
 **Am 2026-12-02 hat Claude die offenen Punkte von 5.38.0 bis 5.41.4 geprüft** (dein Wunsch: „Kannst du irgendwelche Prüfungen machen in der Beta, die noch auf deinem Prüfprotokoll stehen? … wenn dann alles funktioniert, danach den Full Release machen?“): in der Demo von 5.41.4 (am PC mit Mausklicks, in „Klassisch“ und „✨ Neu“, am nachgebauten iPhone 13), an Marios nachgebautem Haus (#786) und in der Anleitung mit den Videos vom 01.12. (244.4 bis 252.4). Alles ✅; gefunden nur #856 (Außentreppe, wenn das Plateau genau auf der Wandmitte gezeichnet ist). Danach ist 5.41.4 für alle freigegeben. Für dich bleibt davon nur 246.2 und 246.3 (iPhone in der Home-Assistant-App).
 
 **Am 2026-11-25 hat Claude wieder alles geprüft, was ohne deine echten Geräte geht** (dein Wunsch: „Mach mal alle Tests, die du machen kannst“): alle automatischen Tests (782 Server-Tests, 1.579 Bausteintests, beide Code-Prüfer, die Browser-Test-Teile zu 5.8.0, der ganze Browser-Test in der CI nach dem Merge von 5.36.0), die offenen Punkte von 5.14.0 bis 5.36.0 in der Demo (am PC mit Mausklicks, am nachgebauten iPhone mit Finger-Tippen und Wischen), im Test-Add-on (PC, iPad, iPhone), die zwei neuen Videos Bild für Bild und auf GitHub (README, Connector-Repository, HACS-Liste). 36 Punkte sind jetzt ✅, offen sind noch 151 (vorher 186). Dabei gefunden und gleich repariert in **5.36.1** (Abschnitt 236): die Frage beim Haus-Löschen endete mit „{name}“ (#803), der grüne rechte Winkel kam mit dem Raster manchmal nicht (#804), „1 Kameras“ / „1 Geräte“ (#805), das englische Video „Edit the pages on the phone“ fehlte (#806). Übrig ist, was dein Haus, deine Geräte, dein Bot, dein Home Assistant oder dein Eindruck braucht: die Übersicht weiter unten zeigt jede Nummer.
@@ -568,9 +570,10 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 252. Repariert in 5.41.4: der First bleibt über der Hausmitte mit Balkon unter dem Dach (#848), keine Lücke zwischen Keller und Erdgeschoss auf dem Plateau (#849) | 4 | 0 | 0 | 0 | – |
 | 253. Repariert in 5.41.5: eine niedrige Wand neben dem Haus bleibt unter einem Dach auf Kniestock ganz (#858) | 2 | 0 | 1 | 0 | 253.3 |
 | 254. Repariert in 5.41.6: die Dashboard-Karte für Benutzer ohne Admin-Rechte mit Home Assistant 2026.12 (#861) | 1 | 0 | 3 | 0 | 254.2 bis 254.4 |
-| 255. Neu in 5.42.0: Symbole „Emojis | Icons“ (#864, #865, gebaut von SunFloat), die Zahl am Reiter bleibt (#866) | 4 | 0 | 2 | 0 | 255.5, 255.6 |
-| 256. Verbessert in 5.43.0: „Symbole: Icons“ jetzt überall (Phase 2 von #864/#865) | 4 | 0 | 2 | 0 | 256.1, 256.6 |
-| **Zusammen** | **1520** | **2** | **172** | **92** | |
+| 255. Neu in 5.42.0: Symbole „Emojis | Icons“ (#864, #865, gebaut von SunFloat), die Zahl am Reiter bleibt (#866) | 6 | 0 | 0 | 0 | – |
+| 256. Verbessert in 5.43.0: „Symbole: Icons“ jetzt überall (Phase 2 von #864/#865) | 5 | 0 | 1 | 0 | 256.6 |
+| 257. Repariert in 5.43.1: Außentreppe, wenn das Plateau auf der Wandmitte gezeichnet ist (#856) | 3 | 0 | 0 | 0 | – |
+| **Zusammen** | **1526** | **2** | **169** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3764,17 +3767,27 @@ SunFloats Vorschlag (08.12.): statt der bunten Emojis die Icons von Home Assista
 | 255.2 | Demo: ⚙ → Allgemein → „Symbole“ → „Icons“, dann schließen | Oben die Knöpfe (⚙, Lupe, Mikrofon), unten die Reiter und links in ⚙ die Gruppen sind schlichte Icons in der Schriftfarbe; zurück auf „Emojis“ ist alles wie vorher, ohne Neuladen | ✅ (2026-12-09, Claude in der Demo, Bilder 1 bis 3) |
 | 255.3 | Demo mit „Icons“: eine Raum-Kachel antippen (z. B. Wohnzimmer) | Die Raumkarte zeigt ihr Symbol, die Werte und die Reiter als Icons; die Zeilen der Lampen und die Szenen-Knöpfe sind noch Emojis (Phase 2) | ✅ (2026-12-09, Claude in der Demo, Bild 4) |
 | 255.4 | Demo: unten am Reiter „Haushalt“ steht eine „1“; in ⚙ das Design auf „Hell“ und zurück auf „Dunkel“ | Die Zahl bleibt stehen, mit „Emojis“ und mit „Icons“ (#866) | ✅ (2026-12-09, Claude in der Demo: Haushalt 1, Haus-Check 2 vorher und nachher) |
-| 255.5 | Dein Eindruck in der Demo oder am Handy: „Icons“ einschalten und ein wenig herumtippen | Gefällt es dir? Soll SunFloat mit Phase 2 weitermachen (die übrigen Emojis, danach „Icons“ als Voreinstellung)? | ❓ |
-| 255.6 | Die Anleitung (🎬): das Video „Symbole: Emojis oder Icons“ (nach dem Merge) | Es zeigt den Schalter, die Leisten und die Raumkarte mit Icons und zurück | ❓ |
+| 255.5 | Dein Eindruck in der Demo oder am Handy: „Icons“ einschalten und ein wenig herumtippen | Gefällt es dir? Soll SunFloat mit Phase 2 weitermachen (die übrigen Emojis, danach „Icons“ als Voreinstellung)? | ✅ (2026-12-09, Besitzer: „Rest ich mach das“, Phase 2 baut Claude, der Schalter bleibt, voreingestellt bleiben Emojis: 256) |
+| 255.6 | Die Anleitung (🎬): das Video „Symbole: Emojis oder Icons“ (nach dem Merge) | Es zeigt den Schalter, die Leisten und die Raumkarte mit Icons und zurück | ✅ (2026-12-12, Claude: das Video vom 09.12. (nach 5.43.0) auf Deutsch und Englisch Bild für Bild: Schalter, Haus, Raumkarte und Haushalt mit Icons, zurück auf Emojis; de und en haben dieselben 700 Dateien) |
 
 ## 256. Verbessert in 5.43.0: „Symbole: Icons“ jetzt überall (Phase 2 von #864/#865)
 Deine Frage zu 5.42.0 (09.12.): „sind die nicht ersetzt worden die anderen Emojis“. Deine Wahl: den Rest baut Claude, voreingestellt bleiben die Emojis. Bilder vorher/nachher: `docs/ideen-5.43`.
 
 | Nr. | Was tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| 256.1 | Unit-Test `tests/icons.test.mjs` (jedes Emoji des Add-ons hat ein Icon oder steht auf der kurzen Liste, die Emojis bleiben); Browser-Test Teil `122_symbols` und die Teile mit eigenen Seiten und der Handy-App | Alles grün | ❓ |
+| 256.1 | Unit-Test `tests/icons.test.mjs` (jedes Emoji des Add-ons hat ein Icon oder steht auf der kurzen Liste, die Emojis bleiben); Browser-Test Teil `122_symbols` und die Teile mit eigenen Seiten und der Handy-App | Alles grün | ✅ (2026-12-09, Claude: alle 128 Prüfungen von #868 und die CI auf `main` nach dem Merge grün) |
 | 256.2 | Demo: ⚙ → Allgemein → „Symbole“ → „Icons“, dann schließen | Oben die Anzeigen (Alarm, Lichter, Geräte, Bewegung, Funk), Sonne, Mond und Wetter, die Schilder im Bild, die Kacheln und die Szenen-Leiste sind Icons, kein buntes Emoji mehr | ✅ (2026-12-09, Claude in der Demo, Bild 2) |
 | 256.3 | Demo mit „Icons“: die Seiten durchtippen (Heute, Energie, Klima, Haushalt, Abläufe, Familie, Haus-Check, Protokoll) und eine Raumkarte öffnen | Überall Icons, auch in den Zeilen der Lampen und den Szenen-Knöpfen der Raumkarte | ✅ (2026-12-09, Claude in der Demo: auf keiner Seite ein Emoji mit Icon übrig, Bild 3) |
 | 256.4 | Demo mit „Icons“ am Handy (oder schmales Fenster): Start und „Mehr“ | Die Chips, die Räume und die Liste „Mehr“ mit Icons; „Batterie leer“ zeigt eine leere Batterie | ✅ (2026-12-09, Claude in der Demo, Bild 4) |
 | 256.5 | Demo: zurück auf „Emojis“ | Alles wieder wie vorher, ohne Neuladen; die Videos der Anleitung passen weiter | ✅ (2026-12-09, Claude in der Demo: kein Icon übrig, der Suchhinweis wieder mit 🔍) |
 | 256.6 | Dein Eindruck mit „Icons“ in deinem Add-on (Beta) am Tablet und am Handy | Gefällt es dir überall? Fällt dir ein Icon auf, das nicht passt (dann sag, wo)? | ❓ |
+
+## 257. Repariert in 5.43.1: Außentreppe, wenn das Plateau auf der Wandmitte gezeichnet ist (#856)
+Gefunden beim Prüfen von 249.4 (02.12.). Deine Bitte vom 11.12.: „über die Nacht … die Fehler beheben, die aktuell noch da sind“.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 257.1 | Unit-Test `tests/levels.test.mjs` (Tür auf jeder der vier Seiten, Plateau genau auf der Wandmitte, über die Wände hinaus, Terrasse an der Wand) und Browser-Test Teil `55_levels` | Alles grün; die neue Prüfung ist ohne die Reparatur rot | ✅ (2026-12-12, Claude: 20 von 20 Unit-Tests, `55_levels` 107 von 107, dazu `119_stacked_plateaus` und `110_entrance` grün; ohne die Reparatur rot mit „Keine Tür nach draußen auf diesem Plateau gefunden“) |
+| 257.2 | Demo: „Grundstück“ → „Fläche“ → „Rechteck“ genau unter ein Haus zeichnen (die Ecken rasten auf der Wandmitte ein), „Höhe über dem Rasen“ 0,70, dann „＋ Außentreppe an die Haustür“ | Die Treppe steht vor der Haustür, außen an der Wand, 70 cm hoch; keine Meldung „Keine Tür nach draußen“ | ✅ (2026-12-12, Claude in der Demo 5.43.1: Plateau auf der Wandmitte unter Haus und Hauswirtschaft, die Treppe (4 Stufen, 70 cm) vor der Bürotür, außen an der Wand) |
+| 257.3 | Demo: „▲ Plateau unter das Haus“ wie bisher, dann „＋ Außentreppe an die Haustür“ | Die Treppe steht wie bisher am Rand des Plateaus | ✅ (2026-12-12, Claude in der Demo 5.43.1: Plateau 33 cm über die Wandmitte, die Treppe an seinem Rand) |
+
