@@ -202,6 +202,7 @@ import { initLogin } from './login.js';
 import { initRoomLock } from './roomlockui.js';
 import { initRoofEdit } from './roofeditui.js';
 import { showStatus } from './statusline.js';
+import { setIconMode, setIconText } from './icons.js';
 window.fp3dBooted = true;           // every module is loaded: the boot guard (bootguard.js) stands down (#328)
 window.fp3dReadySupported = true;   // init() will report fp3dReady: the integration's boot splash can wait for it instead of guessing
 
@@ -951,7 +952,7 @@ function appHero(fi, id) {
   if (!r) return;
   const sub = [r.temp == null ? '' : `${fmtNum(r.temp, 1, 1)} °C`, r.lights ? t('app.nOn', { n: r.lights }) : t('app.off'), r.open ? `🪟 ${t('app.open', { n: r.open })}` : ''].filter(Boolean).join(' · ');
   const b = document.createElement('b'), sm = document.createElement('small');
-  b.textContent = `${roomIcon(r.name)} ${r.name}`; sm.textContent = sub;
+  setIconText(b, `${roomIcon(r.name)} ${r.name}`); sm.textContent = sub;
   hero.replaceChildren(Object.assign(document.createElement('i'), { className: 'fade' }), b, sm);
   hero.dataset.room = `${fi}/${id}`;
 }
@@ -2049,6 +2050,8 @@ function syncGlass() {                                // 🍏 glass only while l
 function applySettings(prev = {}) {
   setLanguage(settings.language);
   document.documentElement.dataset.theme = baseTheme(settings.theme);   // 🍏 the glass designs: dark / light plus data-glass (glasstheme.js)
+  setIconMode(settings.symbols === 'icons');                          // ⚙ → Symbole: emojis or icons (icons.js), the buttons of the page at once
+  if (prev.symbols !== settings.symbols) { tabsUi.redraw(); tabsUi.render(tabsUi.open()); }   // … the bar and the open page too (a page that opens later draws anew)
   syncGlass();
   const rs = document.documentElement.style;
   rs.setProperty('--bg-top', settings.bgTop); rs.setProperty('--bg-bottom', settings.bgBottom); rs.setProperty('--bg-glow', settings.bgGlow); rs.setProperty('--bg-glow-s', String(settings.bgGlowStrength ?? 0));

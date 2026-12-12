@@ -6,6 +6,7 @@
  * (roomgroupsui.js). The rules are in routines.js (tested); this file draws. */
 import { routineButtons, checkRows, checkButtons, offCalls, playingMedia, openLocks, automations, cleanRoutine, routineIcon, hasRoutines, START, CHECKS } from './routines.js';
 import { roomsOf } from './roomgroups.js';
+import { setIconText } from './icons.js';
 
 const CHECK_ICON = { leave: '🚪', night: '🌙' };
 const ROW_ICON = { open: '🪟', lights: '💡', media: '📺', locks: '🔓' };
@@ -118,7 +119,7 @@ export function initRoutinesPage(ctx) {
     if (!force && sig === drawn) { drawCheck(); return; }
     drawn = sig;
     const head = make('div', 'tpHead');
-    head.append(make('h2', '', `▶️ ${t('tab.routines')}`), make('span', 'tpSub', t('rt.sub')));
+    head.append(setIconText(make('h2'), `▶️ ${t('tab.routines')}`), make('span', 'tpSub', t('rt.sub')));
     if (grouped) head.append(ctx.groups.switcher());
     const grid = make('div', 'rtGrid'), items = [];
     CHECKS.forEach((k) => {

@@ -2675,4 +2675,5 @@ export default {
   'roof.partDelete': 'Usuń ten dach',
   'roof.mainNoDelete': 'Dach główny należy do piętra „Dach”: znika tylko razem z piętrem (Zarządzaj piętrami → Usuń piętro). Del usuwa inne dachy i daszki.',
   'room.loftCeiling': '🧱 Pomieszczenie na piętrze dachu jest też stropem nad piętrem poniżej (np. strych nad poddaszem): jest przycinane tam, gdzie styka się z połaciami. Czego nie narysujesz, zostaje otwarte aż pod dach; właz: „Otwór w stropie”.',
+  'set.symbols': 'Symbole', 'set.symbols.emoji': 'Emoji', 'set.symbols.icons': 'Ikony',
 };

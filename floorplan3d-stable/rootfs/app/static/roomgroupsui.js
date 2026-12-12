@@ -3,6 +3,7 @@
  * card of the rooms with everything of a room in it. A closed room draws nothing but its line, so a long list stays quick. Rooms are open
  * only until the page is loaded again (the owner: "immer alle zu"). routinesown.js and pageroutines.js put them on the page. */
 import { groupRooms, roomIcon, cleanView } from './roomgroups.js';
+import { setIcon } from './icons.js';
 
 const KEY = 'fp3d.routinesView';
 
@@ -46,7 +47,7 @@ export function initRoomGroups(ctx) {
     const box = make('div', `rgRoom${isOpen ? ' open' : ''}`); box.dataset.room = r.id; box.dataset.rgList = list;
     const head = btn('rgHead', '', () => { if (open.has(k)) open.delete(k); else open.add(k); ctx.changed(); });
     head.setAttribute('aria-expanded', String(isOpen));
-    head.append(make('span', 'chev', '›'), make('span', 'ic', roomIcon(r.name)), make('b', '', r.name));
+    head.append(make('span', 'chev', '›'), setIcon(make('span', 'ic'), roomIcon(r.name)), make('b', '', r.name));
     sum.forEach((s) => head.append(make('span', 'n', s)));
     if (!isOpen && names.length) head.append(make('span', 'pre', names.join(' · ')));
     box.append(head);

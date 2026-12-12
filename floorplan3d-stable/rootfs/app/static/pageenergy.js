@@ -12,6 +12,7 @@ import { initBatteryCard } from './batterycard.js';
 import { withBarTips } from './bartip.js';
 import { initStandbyCard } from './standbycard.js';
 import { TILE_ICONS, ringDash, areaPaths } from './energyglass.js';
+import { setIconText } from './icons.js';
 
 const OWN = '#cc7a00', GRID = '#488fc2';           // made itself (sun, battery) / from the grid: the colours of "Strom jetzt", checked for colour blindness
 const ALL = '*', CMP = 'cmp';                     // all houses added up / side by side (⚖ Vergleichen, #495)
@@ -200,7 +201,7 @@ export function initEnergyPage(ctx) {
   let heads = { units: [], key: null };            // what the chips at the top offer and which one is on (set by render)
   function head() {
     const h = make('div', 'tpHead');
-    h.append(make('h2', '', `⚡ ${t('tab.energy')}`));
+    h.append(setIconText(make('h2'), `⚡ ${t('tab.energy')}`));
     const { units, key } = heads;
     if (units.length > 1) {
       const row = make('div', 'peChips');

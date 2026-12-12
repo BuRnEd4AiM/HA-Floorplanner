@@ -5,7 +5,9 @@
 import { rowLook, statusOf, pctAt, rowCalls, DRAG_PX } from './lightslider.js';
 import { HOLD_MS } from './buttonlook.js';
 import { sceneIcon, shortName, sheetMove } from './roomcard.js';
+import { setIcon } from './icons.js';
 
+const CHIP_ICON = { co2: 'molecule-co2' };   // with „Symbole: Icons“: 🫧 is the washing machine elsewhere (iconset.js)
 const LIGHT_ICON = { strip: '✨', ledring: '✨', nanoleaf: '🔷', ledpanel: '🔷', lamp: '💡', light: '💡' };
 
 /** ctx: t, states(), callService(entity, service, data), live (initLiveControls: detailsButton, lightControls, sceneButtons, scenesWith, nameOf) */
@@ -25,7 +27,7 @@ export function initRoomCardUi(ctx) {
   /** the head: the room's symbol, its name, "27,0 m² · 💡 3 von 5 an", × (close) */
   function head(icon, name, sub, onClose) {
     const h = make('div', 'rp-head');
-    const ic = make('span', 'rpIco', icon); ic.setAttribute('aria-hidden', 'true');
+    const ic = setIcon(make('span', 'rpIco'), icon); ic.setAttribute('aria-hidden', 'true');
     const tx = make('div', 'rpTitle'); tx.append(make('b', '', name), make('small', 'sub', sub));
     h.append(ic, tx);
     if (onClose) { const x = button('rp-x', '×', onClose, t('rp.close')); x.setAttribute('aria-label', t('rp.close')); h.append(x); }
@@ -37,7 +39,7 @@ export function initRoomCardUi(ctx) {
     list.forEach((c) => {
       const b = button(`rpChip ${c.tone || ''}`.trim(), '', () => onTab(c.tab));
       b.dataset.k = c.key;
-      b.append(make('i', '', c.icon), document.createTextNode(c.key === 'open' ? t('rp.nOpen', { n: c.n }) : c.text));
+      b.append(setIcon(make('i'), c.icon, CHIP_ICON[c.key]), document.createTextNode(c.key === 'open' ? t('rp.nOpen', { n: c.n }) : c.text));
       box.append(b);
     });
     return box;
@@ -48,7 +50,7 @@ export function initRoomCardUi(ctx) {
     list.forEach((x) => {
       const b = button(`rpTab${x.key === cur ? ' on' : ''}${x.alert ? ' alarm' : ''}`, '', () => onTab(x.key));
       b.dataset.tab = x.key; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(x.key === cur));
-      b.append(make('i', '', x.icon), make('span', '', t(`rp.tab.${x.key}`)), make('small', '', x.badge));
+      b.append(setIcon(make('i'), x.icon), make('span', '', t(`rp.tab.${x.key}`)), make('small', '', x.badge));
       bar.append(b);
     });
     return bar;
@@ -59,7 +61,7 @@ export function initRoomCardUi(ctx) {
     list.forEach((q) => {
       const b = button(`rpQ${q.on ? ' on' : ''}`, '', () => onTap(q.key));
       b.dataset.q = q.key;
-      b.append(make('i', '', q.icon), make('b', '', q.label), make('small', '', q.sub));
+      b.append(setIcon(make('i'), q.icon), make('b', '', q.label), make('small', '', q.sub));
       box.append(b);
     });
     return box;

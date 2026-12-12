@@ -1,5 +1,5 @@
 {
- "version": "5.41.6",
- "from": "50501feb6aa5a98914fa87af15795a79797f86f3",
+ "version": "5.43.1",
+ "from": "8e4d118de1ee05511b0021a53646ee3f398bd6ae",
  "note": "the normal add-on, written by tools/stable.py: do not edit"
 }

@@ -353,14 +353,35 @@ export function exitDistance(pts, x, z, ux, uz) {
   }
   return best;
 }
-/** the doors of floor f that lead outside (a room on one side only) and lie on the plateau: [{ wall, op, x, z, ux, uz (outwards), level
- *  (the room's floor over the storey) }] */
+/** how near the middle of door d ({ wall, x, z, ux, uz }) a plateau outline must come to count for it: half its wall and 2 cm */
+const doorTol = (d) => (+d.wall?.thickness || 0.2) / 2 + 0.02;
+/** how far outwards from the middle of door d the plateau pts reaches: the end of the part of it the door stands in or touches, or null
+ *  (#856: drawn on the middle of the walls, the door lies right on its edge; a terrace may also start at the outside of the wall) */
+export function doorReach(pts, d) {
+  const tol = doorTol(d), { x, z, ux, uz } = d, ts = [];
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, az] = pts[i], [bx, bz] = pts[(i + 1) % pts.length], ex = bx - ax, ez = bz - az, den = ux * ez - uz * ex;
+    if (Math.abs(den) < 1e-9) continue;
+    const t = ((ax - x) * ez - (az - z) * ex) / den, s = ((ax - x) * uz - (az - z) * ux) / den;
+    if (t > -tol && s >= -1e-9 && s <= 1 + 1e-9) ts.push(t);
+  }
+  ts.sort((p, q) => p - q);
+  let a = -tol;
+  for (const b of ts) {
+    if (a > tol) break;                                              // that part starts beyond the door
+    if (b - a > 1e-6 && pointInPoly(x + (ux * (a + b)) / 2, z + (uz * (a + b)) / 2, pts)) return b;
+    a = b;
+  }
+  return null;
+}
+/** the doors of floor f that lead outside (a room on one side only) and lie on the plateau or touch it: [{ wall, op, x, z, ux, uz
+ *  (outwards), level (the room's floor over the storey) }] */
 export function outerDoors(f, area) {
   const rooms = f?.rooms || [], out = [];
   (f?.walls || []).forEach((w) => (w.openings || []).forEach((op) => {
     if (op.type !== 'door') return;
     const s = besideOpening(w, op), r1 = roomAt(rooms, ...s.p1), r2_ = roomAt(rooms, ...s.p2);
-    if (!!r1 === !!r2_ || (area && !pointInPoly(s.c[0], s.c[1], area.points))) return;
+    if (!!r1 === !!r2_ || (area && !onPoly(area.points, s.c[0], s.c[1], doorTol({ wall: w })))) return;
     const sg = r1 ? -1 : 1;
     out.push({ wall: w, op, x: s.c[0], z: s.c[1], ux: s.n[0] * sg, uz: s.n[1] * sg, level: cleanRaise((r1 || r2_).raise) });
   }));
@@ -374,7 +395,8 @@ export function stepsAtDoor(f, area, plats = []) {
   const rise = cleanRise(area?.rise);
   if (!rise || !okPoly(area)) return null;
   const front = (d) => /haus|front|eingang|entr|main/i.test(d.op.name || '');
-  const list = outerDoors(f, area).map((d) => ({ ...d, out: exitDistance(area.points, d.x, d.z, d.ux, d.uz) })).filter((d) => d.out !== null)
+  const list = outerDoors(f, area).map((d) => ({ ...d, out: doorReach(area.points, d) })).filter((d) => d.out !== null)
+    .map((d) => ({ ...d, out: Math.max(d.out, (+d.wall.thickness || 0.2) / 2) }))   // at least in front of the wall (#856)
     .sort((p, q) => (front(q) - front(p)) || p.out - q.out);
   const d = list[0];
   if (!d) return null;
@@ -395,7 +417,7 @@ export function stepsAtDoor(f, area, plats = []) {
  *  plats: the plateaus (a door on one gets its steps from the plateau). Same result as stepsAtDoor, or null (no door 10 cm over the ground) */
 export function stepsAtDoorOnGround(f, at, plats = []) {
   const front = (d) => /haus|front|eingang|entr|main/i.test(d.op.name || '');
-  const list = outerDoors(f, null).filter((d) => !plats.some((a) => okPoly(a) && pointInPoly(d.x, d.z, a.points))).map((d) => {
+  const list = outerDoors(f, null).filter((d) => !plats.some((a) => okPoly(a) && doorReach(a.points, d) !== null)).map((d) => {
     const th = (+d.wall.thickness || 0.2) / 2, ex = d.x + d.ux * th, ez = d.z + d.uz * th;
     let h = Math.max(0, d.level) - at(ex + d.ux * 0.5, ez + d.uz * 0.5);
     for (let k = 0; k < 2; k++) {                                     // the steps stand on the ground under their middle (lifter): measure it there
