@@ -2,15 +2,15 @@
 
 <!-- Wird von tools/tokens.py erzeugt (Workflow „Token count“ nach jedem Merge). Nicht von Hand ändern. -->
 
-Stand: 2026-12-09 · 171 Sitzungen
+Stand: 2026-12-12 · 171 Sitzungen
 
-**Insgesamt: 11,76 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
+**Insgesamt: 11,78 Mrd. Tokens** (davon 2,00 Mrd. geschätzt)
 
 | | Tokens | Was ist das? |
 |---|---:|---|
 | Geschrieben | 30,9 Mio. | Text, Code und Nachdenken, das Claude neu geschrieben hat |
-| Neu gelesen | 109,0 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
-| Wieder gelesen | 11,62 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
+| Neu gelesen | 109,2 Mio. | Nachrichten, Dateien und Ausgaben, die zum ersten Mal ins Gespräch kamen |
+| Wieder gelesen | 11,64 Mrd. | das bisherige Gespräch, das Claude bei jedem Schritt noch einmal liest (die meisten Tokens, aber billig) |
 
 Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal mit welchem Zugang). Was nach dem letzten Commit einer Sitzung noch verbraucht wird, fehlt; die Zahl ist also eher zu klein.
 
@@ -18,7 +18,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Monat | Sitzungen | Tokens | davon geschrieben |
 |---|---:|---:|---:|
-| 2026-12 | 6 | 283,4 Mio. | 766 Tsd. |
+| 2026-12 | 6 | 302,2 Mio. | 820 Tsd. |
 | 2026-11 | 79 | 5,35 Mrd. | 12,3 Mio. |
 | 2026-10 | 73 | 4,13 Mrd. | 11,7 Mio. |
 | geschätzt | 13 | 2,00 Mrd. | 6,0 Mio. |
@@ -27,7 +27,7 @@ Jede Sitzung schreibt ihre Zahlen bei jedem `git commit` in `docs/tokens/` (egal
 
 | Beginn | Sitzung | Worum es ging | Tokens | davon geschrieben | Quelle |
 |---|---|---|---:|---:|---|
-| 2026-12-09 | [012p9z3N…](https://claude.ai/code/session_012p9z3NT97NA3TMG6aqo5pt) | phase2 | 37,4 Mio. | 146 Tsd. | gezählt |
+| 2026-12-09 | [012p9z3N…](https://claude.ai/code/session_012p9z3NT97NA3TMG6aqo5pt) | claude/elegant-euler-ibgymw | 56,2 Mio. | 200 Tsd. | gezählt |
 | 2026-12-07 | [012p9z3M…](https://claude.ai/code/session_012p9z3MwPDNZz73dgDSNp54) | claude/intelligent-tesla-jr6a94 | 12,7 Mio. | 54 Tsd. | gezählt |
 | 2026-12-02 | [018pwcmy…](https://claude.ai/code/session_018pwcmyKNmVqRedtD2GmZNK) | claude/peaceful-darwin-noffu2 | 42,9 Mio. | 132 Tsd. | gezählt |
 | 2026-12-01 | [018pwcmy…](https://claude.ai/code/session_018pwcmyL1DuHqukfFFKqTDR) | claude/sweet-turing-2g6prv | 48,1 Mio. | 112 Tsd. | gezählt |
