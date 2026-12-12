@@ -1,0 +1,32 @@
+{
+ "id": "effects",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "An der Wand im Wohnzimmer hängt ein Nanoleaf.",
+   "en": "A Nanoleaf hangs on the wall of the living room."
+  },
+  {
+   "t": 3.9,
+   "de": "Tippe auf seine Kugel.",
+   "en": "Tap its ball."
+  },
+  {
+   "t": 5.91,
+   "de": "Unten in der Karte: die Effekte des Leuchtmittels.",
+   "en": "At the bottom of the card: the effects of the light."
+  },
+  {
+   "t": 9.03,
+   "de": "Mit einem Tipp auf eine Farbe ist er wieder einfarbig.",
+   "en": "Tap a colour and it is one colour again."
+  }
+ ],
+ "duration": 12.89,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

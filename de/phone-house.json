@@ -1,0 +1,37 @@
+{
+ "id": "phone-house",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Unten „3D-Haus“ zeigt dein Haus; oben wählst du die Etage.",
+   "en": "“3D house” at the bottom shows your house; choose the floor at the top."
+  },
+  {
+   "t": 6.98,
+   "de": "Am Handy siehst du dein Haus wie am großen Bildschirm.",
+   "en": "On the phone you see your house as on a big screen."
+  },
+  {
+   "t": 8.48,
+   "de": "Tippe auf einen Raum.",
+   "en": "Tap a room."
+  },
+  {
+   "t": 11.31,
+   "de": "Tippe auf eine Lampe: ihre Karte öffnet sich.",
+   "en": "Tap a lamp: its card opens."
+  },
+  {
+   "t": 13.78,
+   "de": "„Aus“ und „An“ wie am PC.",
+   "en": "“Off” and “On” as on a computer."
+  }
+ ],
+ "duration": 19.27,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

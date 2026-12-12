@@ -1,0 +1,32 @@
+{
+ "id": "routines",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Abläufe“.",
+   "en": "Tap “Routines” at the bottom."
+  },
+  {
+   "t": 3.9,
+   "de": "„Ich gehe“ prüft Fenster, Türen und Licht, bevor du gehst.",
+   "en": "“I am leaving” checks windows, doors and lights before you go."
+  },
+  {
+   "t": 8.41,
+   "de": "„Nach Räumen“ sortiert alles nach dem Raum.",
+   "en": "“By room” sorts everything by room."
+  },
+  {
+   "t": 11.5,
+   "de": "Ein Tipp auf einen Raum klappt ihn auf.",
+   "en": "Tap a room to open it."
+  }
+ ],
+ "duration": 15.71,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

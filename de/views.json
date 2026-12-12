@@ -1,0 +1,32 @@
+{
+ "id": "views",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Oben schaltest du zwischen 2D und 3D um.",
+   "en": "Switch between 2D and 3D at the top."
+  },
+  {
+   "t": 4.46,
+   "de": "2D zeigt den Grundriss von oben, mit Lampen und Fenstern.",
+   "en": "2D shows the floor plan from above, with lamps and windows."
+  },
+  {
+   "t": 5.96,
+   "de": "„2D + 3D“ zeigt beides nebeneinander.",
+   "en": "“2D + 3D” shows both side by side."
+  },
+  {
+   "t": 9.13,
+   "de": "Und zurück zum 3D-Bild.",
+   "en": "And back to the 3D view."
+  }
+ ],
+ "duration": 13.32,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "log",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Protokoll“.",
+   "en": "Tap “Log” at the bottom."
+  },
+  {
+   "t": 3.54,
+   "de": "Jede Zeile: wann, welches Gerät, was und wer es war.",
+   "en": "Every row: when, which device, what and who it was."
+  },
+  {
+   "t": 5.34,
+   "de": "Ein Filter zeigt zum Beispiel nur das Licht.",
+   "en": "A filter shows for example only the light."
+  },
+  {
+   "t": 8.44,
+   "de": "„Gestern“ zeigt den Tag davor.",
+   "en": "“Yesterday” shows the day before."
+  }
+ ],
+ "duration": 12.26,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

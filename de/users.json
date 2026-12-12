@@ -1,0 +1,37 @@
+{
+ "id": "users",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 3.98,
+   "de": "In den Einstellungen: „Benutzer & Tablets“.",
+   "en": "In the settings: “Users & tablets”."
+  },
+  {
+   "t": 7.49,
+   "de": "„＋ Benutzer“ legt eine Zeile für eine Person oder ein Tablet an.",
+   "en": "“＋ User” adds a row for a person or a tablet."
+  },
+  {
+   "t": 11.13,
+   "de": "Dort wählst du den Raum, die Seiten und was gesperrt ist.",
+   "en": "There you choose the room, the pages and what is locked."
+  },
+  {
+   "t": 16.1,
+   "de": "Je Geräteart: ✋ nur ansehen, 💡 nur an und aus, 🎚 alles. Unter „📱 Wandtablet“ eigene Werte für dieses Tablet, auch die Helligkeit mit Fully Kiosk.",
+   "en": "Per kind of device: ✋ only look, 💡 only on and off, 🎚 everything. Under “📱 Wall tablet” own values for this tablet, also the brightness with Fully Kiosk."
+  },
+  {
+   "t": 20.6,
+   "de": "„Wer sieht was“ zeigt alles in einer Tabelle.",
+   "en": "“Who sees what” shows everything in a table."
+  }
+ ],
+ "duration": 25.71,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

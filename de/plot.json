@@ -1,0 +1,32 @@
+{
+ "id": "plot",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Oben: „Grundstück“.",
+   "en": "At the top: “Plot”."
+  },
+  {
+   "t": 2.66,
+   "de": "„Grundstück um das Haus“ legt Rasen rundherum.",
+   "en": "“Plot around the house” puts lawn all around."
+  },
+  {
+   "t": 5.56,
+   "de": "Dann eine Fläche, zum Beispiel eine Terrasse, als Rechteck aufziehen.",
+   "en": "Then an area, for example a terrace, dragged as a rectangle."
+  },
+  {
+   "t": 11.54,
+   "de": "Im 3D-Bild liegt alles im Gelände.",
+   "en": "In the 3D view it all lies in the ground."
+  }
+ ],
+ "duration": 16.64,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

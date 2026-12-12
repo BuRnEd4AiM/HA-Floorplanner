@@ -1,0 +1,37 @@
+{
+ "id": "heatplan",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 4.08,
+   "de": "Unter „Klima“ oben auf „Heizplan“.",
+   "en": "Under “Climate” tap “Schedule” at the top."
+  },
+  {
+   "t": 7.18,
+   "de": "Wähle einen Raum.",
+   "en": "Pick a room."
+  },
+  {
+   "t": 10.39,
+   "de": "Jeder Tag ist eine Reihe aus Blöcken: dunkel ist Nacht, hell ist Komfort.",
+   "en": "Every day is a row of blocks: dark is night, bright is comfort."
+  },
+  {
+   "t": 12.59,
+   "de": "Die Kante eines Blocks ziehen: darüber steht die genaue Uhrzeit.",
+   "en": "Drag the edge of a block: the exact time shows above it."
+  },
+  {
+   "t": 17.8,
+   "de": "Oben stellst du ein, wie warm Nacht, Eco und Komfort sind.",
+   "en": "At the top you set how warm night, eco and comfort are."
+  }
+ ],
+ "duration": 20.7,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

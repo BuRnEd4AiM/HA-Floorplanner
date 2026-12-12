@@ -1,0 +1,47 @@
+{
+ "id": "flow",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 4.22,
+   "de": "Unter „Abläufe“: „＋ Neuer Ablauf“.",
+   "en": "Under “Routines”: “＋ New routine”."
+  },
+  {
+   "t": 7.22,
+   "de": "Links stehen die Bausteine. Zuerst: wann soll es passieren?",
+   "en": "The blocks are on the left. First: when should it happen?"
+  },
+  {
+   "t": 9.54,
+   "de": "Rechts stellst du den Baustein ein.",
+   "en": "You set the block up on the right."
+  },
+  {
+   "t": 11.04,
+   "de": "Dann: was soll passieren? Zum Beispiel den Rollladen fahren.",
+   "en": "Then: what should happen? For example move the shutter."
+  },
+  {
+   "t": 13.43,
+   "de": "Rechts wählst du, welcher Rollladen.",
+   "en": "On the right you choose which shutter."
+  },
+  {
+   "t": 16.22,
+   "de": "Unten steht in Worten, was der Ablauf tut.",
+   "en": "Below it says in words what the routine does."
+  },
+  {
+   "t": 18.43,
+   "de": "„Jetzt ausprobieren“ testet ihn, „Speichern“ macht ihn fertig.",
+   "en": "“Try now” tests it, “Save” finishes it."
+  }
+ ],
+ "duration": 21.71,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

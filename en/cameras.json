@@ -1,0 +1,27 @@
+{
+ "id": "cameras",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Kameras“.",
+   "en": "Tap “Cameras” at the bottom."
+  },
+  {
+   "t": 4.24,
+   "de": "Rot heißt: hier hat sich etwas bewegt.",
+   "en": "Red means: something moved here."
+  },
+  {
+   "t": 5.84,
+   "de": "Ein Tipp zeigt die Kamera groß.",
+   "en": "A tap shows the camera big."
+  }
+ ],
+ "duration": 11.6,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

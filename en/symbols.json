@@ -1,0 +1,42 @@
+{
+ "id": "symbols",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "⚙ Einstellungen → Allgemein → Symbole: Emojis oder Icons.",
+   "en": "⚙ Settings → General → Symbols: emojis or icons."
+  },
+  {
+   "t": 8.45,
+   "de": "Mit „Icons“ werden die bunten Emojis schlichte Icons wie in Home Assistant, in der Farbe der Schrift; links die Gruppen.",
+   "en": "With “Icons” the colourful emojis become plain icons like Home Assistant's, in the colour of the text; on the left the groups."
+  },
+  {
+   "t": 12.22,
+   "de": "Die Anzeigen oben, das Wetter, die Schilder, die Kacheln, die Szenen und die Reiter: alles Icons.",
+   "en": "The pills at the top, the weather, the labels, the tiles, the scenes and the tabs: all icons."
+  },
+  {
+   "t": 14.82,
+   "de": "Die Raumkarte: das Symbol des Raums, die Werte und die Reiter.",
+   "en": "The room card: the room's symbol, the values and the tabs."
+  },
+  {
+   "t": 20.63,
+   "de": "Auch die Seiten, hier 🧺 Haushalt.",
+   "en": "The pages too, here 🧺 Household."
+  },
+  {
+   "t": 26.66,
+   "de": "Zurück zu „Emojis“ geht genauso, ohne Neuladen. Voreingestellt bleiben die Emojis.",
+   "en": "Back to “Emojis” the same way, without a reload. Emojis stay the default."
+  }
+ ],
+ "duration": 34.22,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

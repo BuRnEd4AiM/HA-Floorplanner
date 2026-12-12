@@ -1,0 +1,37 @@
+{
+ "id": "first-steps",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Oben: „⋯“ – hier liegen jetzt Anleitung, Backup und Sicherheit.",
+   "en": "At the top: “⋯” – the guide, backup and security are here now."
+  },
+  {
+   "t": 4.51,
+   "de": "„🧭 Erste Schritte“ führt in vier Schritten zum fertigen Haus.",
+   "en": "“🧭 First steps” leads to the finished house in four steps."
+  },
+  {
+   "t": 7.75,
+   "de": "Räume, die wie ein Bereich von Home Assistant heißen, verbindet ein Klick.",
+   "en": "One click links the rooms called like an area of Home Assistant."
+  },
+  {
+   "t": 11.5,
+   "de": "Dann stellt das Add-on die Geräte der Bereiche in ihren Raum.",
+   "en": "Then the add-on puts the areas’ devices into their room."
+  },
+  {
+   "t": 15.48,
+   "de": "Zum Schluss: die Live-Ansicht. Unterbrechen geht jederzeit.",
+   "en": "Last: the live view. You can stop any time."
+  }
+ ],
+ "duration": 19.65,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

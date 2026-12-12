@@ -1,0 +1,37 @@
+{
+ "id": "household",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Haushalt“.",
+   "en": "Tap “Household” at the bottom."
+  },
+  {
+   "t": 4.32,
+   "de": "Die Waschmaschine sagt, wann sie fertig ist.",
+   "en": "The washing machine says when it is done."
+  },
+  {
+   "t": 6.62,
+   "de": "„Saugen“ schickt den Saugroboter los.",
+   "en": "“Vacuum” sends the robot vacuum off."
+  },
+  {
+   "t": 9.42,
+   "de": "Auf die Einkaufsliste kommt etwas Neues …",
+   "en": "Something new goes on the shopping list …"
+  },
+  {
+   "t": 12.09,
+   "de": "… und ein Tipp hakt es ab.",
+   "en": "… and a tap ticks it off."
+  }
+ ],
+ "duration": 15.89,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

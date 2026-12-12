@@ -1,0 +1,32 @@
+{
+ "id": "roof",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 3.3,
+   "de": "Oben: „Dach“.",
+   "en": "At the top: “Roof”."
+  },
+  {
+   "t": 6.92,
+   "de": "Die Form des Dachs: Walmdach …",
+   "en": "The shape of the roof: hip roof …"
+  },
+  {
+   "t": 10.55,
+   "de": "… oder wieder ein Satteldach.",
+   "en": "… or a gable roof again."
+  },
+  {
+   "t": 12.11,
+   "de": "„＋ Gaube“ setzt eine Gaube ins Dach.",
+   "en": "“＋ Dormer” puts a dormer into the roof."
+  }
+ ],
+ "duration": 16.41,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

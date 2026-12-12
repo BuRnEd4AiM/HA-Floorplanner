@@ -1,0 +1,37 @@
+{
+ "id": "variants",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 4.41,
+   "de": "Unten rechts: „Bearbeiten“.",
+   "en": "Bottom right: “Edit”."
+  },
+  {
+   "t": 7.01,
+   "de": "Unter der Leiste: „Fassung“. „Für alle“ ist die normale Seite.",
+   "en": "Below the bar: “Version”. “For everyone” is the normal page."
+  },
+  {
+   "t": 9.62,
+   "de": "„＋ Neue Fassung“ macht eine eigene Seite, zum Beispiel für die Kinder.",
+   "en": "“＋ New version” makes a page of its own, for example for the children."
+  },
+  {
+   "t": 12.3,
+   "de": "Danach wählst du, wer diese Fassung sieht, und richtest sie ein wie jede Seite.",
+   "en": "Then you choose who sees this version and set it up like any page."
+  },
+  {
+   "t": 15.11,
+   "de": "„Ansehen als …“ zeigt die Seite so, wie ein Benutzer sie sieht.",
+   "en": "“View as …” shows the page the way a user sees it."
+  }
+ ],
+ "duration": 20.68,
+ "version": "5.43.1",
+ "date": "2026-12-12",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}
