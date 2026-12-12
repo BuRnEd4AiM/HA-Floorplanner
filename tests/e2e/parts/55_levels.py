@@ -64,6 +64,23 @@ check("levels: '＋ Außentreppe' puts steps 90 cm high at the front door, turne
 check("levels: the steps are not lifted by the plateau", abs((worldY("device", s0.get("id", "")) or 0)) < 0.02, worldY("device", s0.get("id", "")))
 check("levels: the steps' side panel: height, width, landing, rail and how many steps", pgL.is_visible("#stepsH") and pgL.is_visible("#stepsRail")
       and "5 Stufen" in pgL.inner_text("#propsBody"), pgL.inner_text("#propsBody")[:300] if pgL.is_visible("#propsBody") else None)
+# --- #856: the plateau drawn on the middle of the walls (corners snap there): the front door lies right on its edge, the steps still come
+keep_lv = pgL.evaluate(f"""(() => {{ const fp = window.__fp, L = fp.layout, a = L.plot.areas.find((x) => x.id === '{pa.get("id")}'), old = a.points;
+  const keep = L.floors.flatMap((f, i) => f.devices.filter((d) => d.type === 'steps').map((d) => ({{ i, d }})));
+  a.points = [[40, 40], [48, 40], [48, 46], [40, 46]];
+  L.floors.forEach((f) => {{ f.devices = f.devices.filter((d) => d.type !== 'steps'); }}); fp.rebuild(); fp.select('yard', a.id);
+  return {{ old, keep }}; }})()""")
+pgL.wait_for_timeout(700)
+pgL.click("#plateauSteps"); pgL.wait_for_timeout(800)
+steps = pgL.evaluate("window.__fp.layout.floors.flatMap((f) => f.devices).filter((d) => d.type === 'steps')")
+s1 = steps[0] if steps else {}
+check("levels: #856 plateau on the middle of the walls: '＋ Außentreppe' still puts 90 cm steps in front of the front door (not 'Keine Tür')",
+      len(steps) == 1 and s1.get("h") == 0.9 and abs(s1.get("x", 0) - 46) < 0.01 and s1.get("z", 99) < 39.9 - 0.5 and s1.get("rot") == 180
+      and "Keine Tür" not in pgL.inner_text("#status"), (s1, pgL.inner_text("#status")))
+pgL.evaluate(f"""(() => {{ const fp = window.__fp, L = fp.layout, a = L.plot.areas.find((x) => x.id === '{pa.get("id")}'), k = {json.dumps(keep_lv)};
+  a.points = k.old; L.floors.forEach((f) => {{ f.devices = f.devices.filter((d) => d.type !== 'steps'); }});
+  k.keep.forEach(({{ i, d }}) => L.floors[i].devices.push(d)); fp.rebuild(); }})()""")
+pgL.wait_for_timeout(600)
 # --- a room with a higher floor
 pgL.click("button[data-tool=select]"); pgL.wait_for_timeout(300)
 pgL.evaluate("window.__fp.select('room', 'lvA')"); pgL.wait_for_timeout(500)

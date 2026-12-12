@@ -314,3 +314,27 @@ test('outdoor steps up to the plateau of a house on a raised plot start on the r
   const [foot, back] = L.stepsEnds({ x: 0, z: 0, rot: 0, h: 0.9 }), half = L.stepsDepth({ h: 0.9 }) / 2;
   near(foot[1], half - 0.05); near(back[1], -half - 0.05); near(foot[0], 0);
 });
+
+test('outdoor steps when the plateau is drawn on the middle of the walls: the door on its edge still gets them (#856)', () => {
+  const room = { id: 'h', points: rect(12, 4, 20, 12) }, mid = { id: 'pm', points: rect(12, 4, 20, 12), rise: 0.7 };
+  const wall = (a, b, id, name) => ({ a, b, thickness: 0.2, openings: [{ id, type: 'door', name, pos: 2, width: 1 }] });
+  const sides = [                                                            // a door on each of the four sides, each the front door once
+    [wall([12, 4], [20, 4], 'n', 'Haustür'), [14, 3.9], 180], [wall([20, 4], [20, 12], 'e', 'Haustür'), [20.1, 6], 90],
+    [wall([20, 12], [12, 12], 's', 'Haustür'), [18, 12.1], 0], [wall([12, 12], [12, 4], 'w', 'Haustür'), [11.9, 10], -90],
+  ];
+  for (const [w, edge, rot] of sides) {
+    const s = L.stepsAtDoor({ rooms: [room], walls: [w] }, mid);
+    assert.ok(s, `no steps at ${w.openings[0].id}`);
+    assert.deepEqual([s.door, s.edge, s.rot, s.h], [w.openings[0].id, edge, rot, 0.7]);   // in front of the wall, not in it
+    near(Math.hypot(s.x - edge[0], s.z - edge[1]), L.stepsDepth({ h: 0.7 }) / 2, 0.011);
+  }
+  const f = { rooms: [room], walls: [sides[0][0]] };
+  const wide = L.stepsAtDoor(f, { points: rect(11.5, 3.5, 20.5, 12.5), rise: 0.7 });   // a bit over the walls: at its edge, as before
+  assert.deepEqual(wide.edge, [14, 3.5]);
+  const terrace = { id: 't', points: rect(13, 1, 17, 3.9), rise: 0.5 };        // a terrace that starts at the outside of the wall
+  assert.deepEqual(L.stepsAtDoor(f, terrace).edge, [14, 1]);                  // down from its far edge
+  assert.equal(L.stepsAtDoor(f, { points: rect(13, 1, 17, 3.5), rise: 0.5 }), null);   // 40 cm away from the wall: not at this door
+  near(L.doorReach(rect(12, 4, 20, 12), L.outerDoors(f, null)[0]), 0);                     // on the edge: it ends right there
+  assert.equal(L.stepsAtDoorOnGround(f, () => -0.5, [mid]), null);                       // on the plateau: its steps come from the plateau
+  assert.ok(L.stepsAtDoorOnGround(f, () => -0.5, []));
+});

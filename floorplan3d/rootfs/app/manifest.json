@@ -1,6 +1,6 @@
 {
- "version": "5.43.0",
- "buildHash": "1c7cc246ac9be5eaa0b1e9b6524a10b6df2b024b9e1ac258086f0cb660a064ad",
+ "version": "5.43.1",
+ "buildHash": "6c538bc09e0499fd99941f114dbf969ac7e057ec75c9762a955ca81ea11ee354",
  "files": {
   "alarmnotify.py": "f5f0e4d7b6c27a40e8421f2dab367890e51b3de54eb3a9e8a52fbf9ad1c8366b",
   "alarmpic.py": "24bf0db631070afa1489b955c666ca5f1318b7b870a8989d4a47455927253eeb",
@@ -321,7 +321,7 @@
   "static/ledring.js": "a1b6854d31b2f45fc7ae99f90b2fe409410de93217f3e1c90d7db2add98c8135",
   "static/ledzones.js": "46fe98428015ba0c74f98bddeff7f6acbd04822b2a01c8c24054e38f79a0a46f",
   "static/leisure.js": "11a4bca6d271814e3df5096be5b46eca5346152f3ec3f6ed9e485ce08958dcb0",
-  "static/levels.js": "2d8c000a7a70991940831b3549262c9698e17a107b31e1b330c50ff9317a59f5",
+  "static/levels.js": "f6c69bfb39946c5e9884c8cf3546aab137dc711f53e90edd41dbe3d147a60181",
   "static/lightcardedit.js": "774b224680dbec042a0c4dee01b0d0770fd0778dc72da75427cef628b8f0d1c7",
   "static/lightcardui.js": "477d57f57000ece6dbf30d65bab13224f25cd6b7ead587811f600b06c456d12c",
   "static/lightgroups.js": "c69aaff8cf79f8a55fbab467a3e7ef25c1eaa85438396a1ca5c21b2ae5a3470d",
