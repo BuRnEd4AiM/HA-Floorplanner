@@ -2762,4 +2762,9 @@ export default {
   'roof.mainNoDelete': 'Le toit principal appartient à l’étage « Toit » : il ne disparaît qu’avec l’étage (Gérer l’étage → Supprimer l’étage). Suppr efface les autres toits et auvents.',
   'room.loftCeiling': '🧱 Une pièce à l’étage du toit est aussi le plafond de l’étage du dessous (p. ex. un grenier au-dessus des combles) : elle est coupée là où elle touche les pentes. Ce que tu ne dessines pas reste ouvert jusque sous le toit ; une trappe : « Trémie ».',
   'set.symbols': 'Symboles', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Icônes',
+  'set.wxFx': 'Effets météo sur cet appareil', 'set.wxFx.auto': 'Automatique (selon l’appareil)', 'set.wxFx.full': 'Complets',
+  'set.wxFx.light': 'Légers (moins de gouttes, 30 images/s)', 'set.wxFx.simple': 'Simples (seulement un motif de pluie et de neige)',
+  'set.wxFx.off': 'Désactivés', 'set.wxGlass': 'Gouttes de pluie sur la vitre', 'set.wxGlass.off': 'Aucune', 'set.wxGlass.less': 'Peu',
+  'set.wxGlass.normal': 'Normal', 'set.wxGlass.more': 'Beaucoup',
+  'set.wxFxHint': 'Uniquement pour cet appareil/ce navigateur, selon l’entité météo : pluie et gouttes sur la vitre, neige, grêle, brouillard, rayons de soleil, feuilles dans la tempête, éclairs dans les nuages. « Automatique » prend la version légère sur les téléphones et tablettes et réduit de lui-même quand l’appareil ne suit pas.',
 };

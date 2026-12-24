@@ -249,7 +249,19 @@ Without any setup the plan warns when a **smoke, gas, carbon monoxide or water s
 
 ## Sky and weather
 
-The background behind the 3D view follows the sun: dark blue with stars at night, pink at dawn, orange at sunrise and sunset, blue by day. The sun comes from Home Assistant's `sun.sun` (no setup), without it from the clock. The lawn is darker at night and warmer at sunset; the light in the house stays as it is. The weather entity of the warnings (or the first `weather.*`) turns the sky grey with clouds, and in live mode rain or snow falls over the picture (it stands still in the performance mode *Fast*). On wide screens two chips at the top right say the time of day with the next sunrise or sunset, and the weather with temperature and wind. ⚙ → *Sky*: *plain colour* switches it off; the hologram design keeps its own backdrop. In the demo, `?skytime=21:30` shows another hour and `?weather=rainy` (or `snowy`, `cloudy`, `pouring` …) another weather.
+The background behind the 3D view follows the sun: dark blue with stars at night, pink at dawn, orange at sunrise and sunset, blue by day. The sun comes from Home Assistant's `sun.sun` (no setup), without it from the clock. The lawn is darker at night and warmer at sunset; the light in the house stays as it is. The weather entity of the warnings (or the first `weather.*`) turns the sky grey with clouds, and in live mode the weather itself comes over the picture (see below). On wide screens two chips at the top right say the time of day with the next sunrise or sunset, and the weather with temperature and wind. ⚙ → *Sky*: *plain colour* switches it off; the hologram design keeps its own backdrop. In the demo, `?skytime=21:30` shows another hour, `?weather=rainy` (or `snowy`, `cloudy`, `pouring`, `fog`, `windy`, `hail`, `lightning-rainy` …) another weather and `?wind=50` more wind (km/h).
+
+**Weather effects** in live mode: rain, snow and hail fall in the space in front of the camera and are slanted by the wind; drops land on the glass, join and run down; the sun has beams, fog drifts, wind (or 39 km/h and more in any weather but snow and fog) carries leaves of the season along, and a thunderstorm lights up the clouds softly now and then. ⚙ → **Weather effects on this device** (kept in this browser):
+
+| Choice | What it draws |
+| --- | --- |
+| *Automatic* (default) | all effects on a computer, *Light* on phones and tablets, *Simple* in the performance mode *Fast*, with the system's "reduce motion" and without WebGL 2; one step down by itself when the device cannot keep up |
+| *Full* | everything, up to 60 frames a second, 30 while nobody touches the screen |
+| *Light* | the same with fewer particles and drops, a coarser picture and 30 frames a second |
+| *Simple* | only the moving pattern of rain or snow (standing still in the performance mode *Fast*) |
+| *Off* | nothing falls over the picture; the sky and the clouds stay |
+
+**Raindrops on the glass** (none, a few, normal, many) is the row below it. For a wall tablet both also work in the address: `?wxfx=light&wxglass=off` (`auto`, `full`, `light`, `simple`, `off`; `off`, `less`, `normal`, `more`). Nothing is drawn while the page is hidden or another page covers the plan.
 
 ## Room tiles and energy as a picture
 

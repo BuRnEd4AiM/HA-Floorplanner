@@ -181,7 +181,7 @@ import { initLiveBatch } from './livebatch.js';
 import { northOf } from './sunshade.js';
 import { initPictures } from './picture.js';
 import { initDraw3d } from './draw3d.js';
-import { frameDue, shadowDue, dampingFor, MAX_STEP } from './frameloop.js';
+import { frameDue, shadowDue, dampingFor, MAX_STEP, IDLE_AFTER } from './frameloop.js';
 import { initPerfHud } from './perfhud.js';
 import { canvasSmooth } from './edges.js';
 import { startEdges, initSmoothEdges } from './smoothedges.js';
@@ -389,7 +389,8 @@ const lightWells = initLightWells({ layout: () => shownLayout(), groundIdx: () =
   drawn: (i) => !isolatedRoom() && (houseMode || (i <= floorIdx && !(settings.belowMode === 'hidden' && i < floorIdx))) });
 const earth = initEarth({ layout: () => shownLayout(), groundIdx: () => groundIdx(), floorH, settings: () => settings, houseMode: () => houseMode, terrain: terrainHere, wells: () => lightWells.rings() });
 const sky = initSky({ $, t, canvas, params, settings: () => settings, states: () => states, isLive: () => isLive(), isHolo: () => isHolo(),   // sky and weather (#418, #419), skyui.js
-  low: () => perfParam === 'low', earthTint: (c) => earth.setTint(c) });
+  low: () => perfParam === 'low', earthTint: (c) => earth.setTint(c), camera, target: () => controls.target, phone: LOW,
+  resting: () => performance.now() - lastActive > IDLE_AFTER.normal, covered: () => layoutMode === '2d' || tabsUi.covered() || !!cardUi?.panelOnly() });
 let plotLoop = null;                  // the plot outline: a drawing aid, only in edit mode
 const liveBatch = initLiveBatch({ isLive: () => isLive(), batch: batchModels, unbatch });   // the models of a floor drawn together in the live mode (#138, livebatch.js)
 /** the grid is a drawing aid (never in live mode, under any ground only while drawing, on the level of the floor shown); the earth cut follows the camera */
@@ -2239,7 +2240,7 @@ function animate(now = performance.now()) {
     renderer.shadowMap.needsUpdate = true; shadowDirty = wallsSank = false; lastShadow = now;
   }
   liveBatch.check();                                             // a model hidden, shown or moved since the merge is drawn by itself again (#138)
-  if (layoutMode !== '2d') edges.render(scene, camera, now);  // only the 2D plan shows: the hidden 3D picture is not drawn (#542); edges: #560
+  if (layoutMode !== '2d') { edges.render(scene, camera, now); sky.fx.shot(now); }  // only the 2D plan shows: the hidden 3D picture is not drawn (#542); edges: #560
   perfHud.frame(now, due, frameStart);
 }
 init().finally(() => $('#bootLoad')?.remove());         // the loading sign over the half-built page goes (also when the start failed: the status line says why)
@@ -2270,7 +2271,7 @@ if (params.get('debug')) {
       return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
     },
     get layout() { return layout; }, settings: () => settings, offline: () => offline.devices(), alerts: () => alertsUi.list(), alertPulsing: () => alertsUi.pulses.length, kioskTick: () => kiosk.tick(), kioskIdle: (ms) => kiosk.idle(ms), kioskSaver: () => kiosk.saver(), cleaning: () => tabletExtras.cleaning(), kioskWake: () => kiosk.checkWake(), autoRotate: () => controls.autoRotate, findItems: (q) => search.findItems(q), findMarks: () => search.marks(), voiceAsk: (x) => voiceUi.ask(x), navArrows: () => [!$('#navLeft').hidden, !$('#navRight').hidden], navBar: () => $('#navBar'),
-    edges: () => edges.info(), edgesCompare: () => edges.compare(scene, camera),   // #560, for tests
+    wxfx: () => sky.fx.info(), edges: () => edges.info(), edgesCompare: () => edges.compare(scene, camera),   // #560, for tests
     renderer, scene, frame: () => { const t0 = performance.now(); liveBatch.check(); controls.update(); updateCutaway(); animateOpenings(); selHelper?.update(); const t1 = performance.now(); renderer.render(scene, camera); return [t1 - t0, performance.now() - t1]; },
     houseId: () => hs.id(), states: () => states,
     bellOpen: () => doorbell.isOpen(), bells: () => doorbell.bells(), bellTest: () => doorbell.test(), bellClose: () => doorbell.close(),   // 🔔, for tests

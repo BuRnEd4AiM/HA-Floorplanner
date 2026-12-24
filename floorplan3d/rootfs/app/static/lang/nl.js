@@ -2692,4 +2692,9 @@ export default {
   'roof.mainNoDelete': 'Het hoofddak hoort bij de verdieping „Dak”: het verdwijnt alleen met de verdieping (Verdieping beheren → Verdieping verwijderen). Del verwijdert andere daken en luifels.',
   'room.loftCeiling': '🧱 Een ruimte op de dakverdieping is ook het plafond van de verdieping eronder (bijv. een vliering boven de zolderverdieping): ze wordt afgesneden waar ze de dakschuinte raakt. Wat je niet tekent blijft open tot onder het dak; een luik: „Vloeropening”.',
   'set.symbols': 'Symbolen', 'set.symbols.emoji': 'Emoji\'s', 'set.symbols.icons': 'Pictogrammen',
+  'set.wxFx': 'Weereffecten op dit apparaat', 'set.wxFx.auto': 'Automatisch (passend bij het apparaat)', 'set.wxFx.full': 'Volledig',
+  'set.wxFx.light': 'Zuinig (minder druppels, 30 beelden/s)', 'set.wxFx.simple': 'Eenvoudig (alleen een regen- en sneeuwpatroon)', 'set.wxFx.off': 'Uit',
+  'set.wxGlass': 'Regendruppels op het glas', 'set.wxGlass.off': 'Geen', 'set.wxGlass.less': 'Weinig', 'set.wxGlass.normal': 'Normaal',
+  'set.wxGlass.more': 'Veel',
+  'set.wxFxHint': 'Geldt alleen voor dit apparaat/deze browser en volgt de weer-entiteit: regen en druppels op het glas, sneeuw, hagel, mist, zonnestralen, bladeren in de storm, weerlicht. “Automatisch” neemt op telefoons en tablets de zuinige versie en schakelt vanzelf terug als het apparaat het niet bijhoudt.',
 };

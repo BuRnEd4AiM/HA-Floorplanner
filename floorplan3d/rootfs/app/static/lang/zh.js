@@ -4153,4 +4153,7 @@ export default {
   'roof.partDelete': '删除此屋顶', 'roof.mainNoDelete': '主屋顶属于“屋顶”楼层：只能随楼层一起删除（管理楼层 → 删除楼层）。Del 键可删除其他屋顶和雨棚。',
   'room.loftCeiling': '🧱 屋顶层上的房间同时也是下面一层的天花板（例如阁楼层上方的储藏阁楼）：在与坡屋面相交处被裁掉。没有画出的部分一直开放到屋顶下；检修口：“楼板开洞”。',
   'set.symbols': '符号', 'set.symbols.emoji': '表情符号', 'set.symbols.icons': '图标',
+  'set.wxFx': '此设备上的天气效果', 'set.wxFx.auto': '自动（适应设备）', 'set.wxFx.full': '完整', 'set.wxFx.light': '精简（雨滴较少，30 帧/秒）', 'set.wxFx.simple': '简单（仅雨雪图案）',
+  'set.wxFx.off': '关闭', 'set.wxGlass': '玻璃上的雨滴', 'set.wxGlass.off': '无', 'set.wxGlass.less': '少量', 'set.wxGlass.normal': '正常', 'set.wxGlass.more': '大量',
+  'set.wxFxHint': '仅适用于此设备/浏览器，并跟随天气实体：雨和玻璃上的雨滴、雪、冰雹、雾、阳光光束、大风中的树叶、云中闪电。“自动”在手机和平板上使用精简版，设备跟不上时会自动降级。',
 };
