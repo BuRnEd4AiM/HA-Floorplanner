@@ -345,7 +345,7 @@ API: `POST /api/import` · `GET /api/export/property` · `GET /api/import/schema
 
 - **Sky by the time of day**: morning, midday, dusk and night, the sun where Home Assistant's `sun.sun` has it, at night stars and a faint Milky Way; a chip shows the time and the next sunset or sunrise
 - **🌙 The moon** as it is now (full, waxing, waning …) where it stands in your sky, with its phase in a chip
-- **Weather in the sky**: clouds, rain and snow from your weather entity, and a **rain warning per window** when one is open while it rains
+- **Weather in the sky**: clouds, rain with drops running down the glass, snow, hail, fog, the sun where it really stands behind the house and leaves in the wind from your weather entity (how much of it is chosen per device), and a **rain warning per window** when one is open while it rains
 - **Labels over the rooms**: name, temperature, lights on and open windows, a green dot when somebody is there; a tap opens the room. Or the devices instead (*View → In the picture*)
 - **Room tiles** at the bottom: every room with its temperature, lights and open windows, swipe sideways when there are many
 - **Real floors** per room: parquet, herringbone, chevron, wide planks, tiles, hexagons, cement tiles, terrazzo, marble, stone, paving, carpet ... (about 30), each with its own **colour, joint colour, size and angle**

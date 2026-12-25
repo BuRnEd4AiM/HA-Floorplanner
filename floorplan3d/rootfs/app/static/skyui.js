@@ -1,10 +1,12 @@
 /* The sky behind the 3D view (#418) and the weather in it (#419): the gradient of the hour as the background of the see-through canvas
- * (the renderer has alpha), stars at night, the moon as it is now (moon.js: its phase, where it stands, pale by day), clouds, the lawn tinted, rain or snow falling over the picture in live mode and the chips at
+ * (the renderer has alpha), stars at night, the moon as it is now (moon.js: its phase, where it stands, pale by day), clouds, the lawn tinted and the chips at
  * the top right (time and sunset, weather); phones have one short line at the bottom instead (#skyLine, #445). Costs nothing per frame:
- * the sky is CSS, the rain a CSS animation of `transform` only, standing still in the "fast" performance mode (#138). The colours and
- * texts come from sky.js (tested). */
+ * the sky is CSS. What falls and shines over the picture in live mode (rain, drops on the glass, snow, fog, sunbeams) is drawn by
+ * weatherfxui.js, it hears of the weather from here. The colours and texts come from sky.js (tested). */
 import { sunNow, approxSun, skyColors, skyCss, starAlpha, milkyWay, groundTint, weatherId, weatherLook, weatherText, sunText, shortSkyText, skyTimeOf, skyDateOf } from './sky.js';
-import { homeGeo, moonPosition, moonPhase, moonSpot, moonAlpha, moonText, PHASE_EMOJI } from './moon.js';
+import { homeGeo, sunPosition, moonPosition, moonPhase, moonSpot, moonAlpha, moonText, PHASE_EMOJI } from './moon.js';
+import { windMs, showFor, sunLayer } from './weatherfx.js';
+import { initWeatherFx } from './weatherfxui.js';
 
 const STAR_STEPS = 5, TILE = 640;
 
@@ -60,24 +62,6 @@ function drawMoon(fraction, right, alpha, night, size, south) {
   SEAS.forEach(([x, y, w, h]) => { const f = south ? -1 : 1; g.beginPath(); g.ellipse(cx + f * x * r, cy + f * y * r, w * r, h * r, 0, 0, 7); g.fill(); });
   return c.toDataURL();
 }
-/** a tile of falling rain (streaks) or snow (flakes) */
-function drawFall(kind, heavy) {
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const g = c.getContext('2d');
-  let seed = kind === 'snow' ? 5 : 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const n = kind === 'snow' ? (heavy ? 90 : 55) : (heavy ? 130 : 70);
-  for (let i = 0; i < n; i++) {
-    const x = rnd() * 256, y = rnd() * 256;
-    if (kind === 'snow') {
-      g.fillStyle = `rgba(255,255,255,${0.5 + rnd() * 0.45})`; g.beginPath(); g.arc(x, y, 1 + rnd() * 1.8, 0, 7); g.fill();
-    } else {
-      const len = 12 + rnd() * 14;
-      g.strokeStyle = `rgba(215,228,245,${0.22 + rnd() * 0.3})`; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x - len * 0.15, y + len); g.stroke();
-    }
-  }
-  return c.toDataURL();
-}
 /** soft clouds in front of the gradient: lighter by day, dark grey at night */
 function cloudLayers(cloud, elev) {
   const day = Math.max(0, Math.min(1, (elev + 6) / 14)), a = (0.25 + 0.4 * cloud).toFixed(2);
@@ -86,11 +70,13 @@ function cloudLayers(cloud, elev) {
     .map(([x, y, w, h]) => `radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%, rgba(${col},${a}), rgba(${col},0) 70%)`);
 }
 
-/** ctx: $, t, canvas, settings(), states(), isLive(), isHolo(), low() (fast performance mode), earthTint([r, g, b] | null), params (URLSearchParams) */
+/** ctx: $, t, canvas, settings(), states(), isLive(), isHolo(), low() (fast performance mode), earthTint([r, g, b] | null), params (URLSearchParams),
+ *  and what weatherfxui.js needs: camera, target(), north() (layout.north), phone (phone or tablet), resting(), covered() */
 export function initSky(ctx) {
   const { $, t } = ctx;
-  const stars = new Map(), falls = new Map(), moons = new Map();
-  let lastCss = null, lastTint = '', lastChips = '', lastLine = '', lastFall = '';
+  const stars = new Map(), moons = new Map();
+  const fx = initWeatherFx({ $, canvas: ctx.canvas, params: ctx.params, camera: ctx.camera, target: ctx.target, north: ctx.north, low: ctx.phone, resting: ctx.resting, covered: ctx.covered });
+  let lastCss = null, plain = null, lastTint = '', lastChips = '', lastLine = '';
   const fixed = () => {                     // ?skytime=21:30: the sky at that time today, ?skydate=2026-11-01 on that day (to try it out)
     const day = skyDateOf(ctx.params.get('skydate'), new Date());
     return skyTimeOf(ctx.params.get('skytime'), day || new Date()) || day;
@@ -113,11 +99,11 @@ export function initSky(ctx) {
     return { phase, css: `url(${moons.get(key)}) ${spot.x}% ${spot.y}% / ${size * 3}px ${size * 3}px no-repeat` };
   }
   function off() {
-    if (lastCss !== null) { ctx.canvas.style.background = ''; lastCss = null; }
+    if (lastCss !== null) { ctx.canvas.style.background = ''; lastCss = plain = null; }
     if (lastTint) { ctx.earthTint(null); lastTint = ''; }
     $('#skyChips').hidden = true; lastChips = '';
     line('');
-    $('#wxFall').hidden = true; lastFall = '';
+    fx.set({ live: false });
   }
   /** the short line at the bottom of a phone (style.css shows it there only; the view buttons move up for it) */
   function line(text) {
@@ -137,12 +123,13 @@ export function initSky(ctx) {
     const sun = at ? approxSun(date) : sunNow(ctx.states(), date);
     const { s: ws, look } = weather(), cloud = look?.cloud || 0;
     const sa = starAlpha(sun.elev, cloud), moon = moonLayer(date, sun.elev, cloud);   // the clouds in front, the moon, stars and Milky Way behind them
-    const layers = [...(cloud >= 0.3 ? cloudLayers(cloud, sun.elev) : []), moon.css, starLayer(sa), milkyWay(sa)].filter(Boolean);
-    const css = skyCss(skyColors(sun.elev, sun.rising, cloud), layers);
+    const live = ctx.isLive(), wind = windMs(ws?.wx), shines = live && showFor(look?.key, wind, sun.elev).sun > 0;
+    const layers = (withSun) => [...(cloud >= 0.3 ? cloudLayers(cloud, sun.elev) : []), withSun && sunLayer(sun.elev, ctx.canvas.clientWidth < 700 ? 13 : 19), moon.css, starLayer(sa), milkyWay(sa)].filter(Boolean);
+    const colours = skyColors(sun.elev, sun.rising, cloud), css = skyCss(colours, layers(shines));
+    plain = skyCss(colours, layers(false));
     if (css !== lastCss) { ctx.canvas.style.background = css; lastCss = css; }
     const tint = groundTint(sun.elev, cloud), tk = tint.join();
     if (tk !== lastTint) { ctx.earthTint(tint); lastTint = tk; }
-    const live = ctx.isLive();
     const lines = live ? [sunText(sun, date, t, PHASE_EMOJI[moon.phase.key]), moonText(moon.phase, t), weatherText(ws, t)].filter(Boolean) : [];
     const ck = lines.join('|');
     if (ck !== lastChips) {
@@ -151,19 +138,9 @@ export function initSky(ctx) {
       box.hidden = !lines.length; lastChips = ck;
     }
     line(live ? shortSkyText(sun, date, ws, t, PHASE_EMOJI[moon.phase.key]) : '');
-    const fk = live && look?.fall ? `${look.fall}${look.heavy ? '+' : ''}` : '';
-    const still = !!ctx.low();
-    if (fk + still !== lastFall) {
-      const el = $('#wxFall');
-      el.hidden = !fk;
-      if (fk) {
-        if (!falls.has(fk)) falls.set(fk, drawFall(look.fall, look.heavy));
-        el.className = `${look.fall}${look.heavy ? ' heavy' : ''}${still ? ' still' : ''}`;
-        el.style.setProperty('--fall', `url(${falls.get(fk)})`);
-      }
-      lastFall = fk + still;
-    }
+    const geo = homeGeo(ctx.states(), date);
+    fx.set({ live, look, wind, elev: sun.elev, az: sunPosition(date, geo.lat, geo.lon).az, sky: [colours.top, colours.mid, colours.low], month: date.getMonth(), south: geo.lat < 0, fast: !!ctx.low() });
   }
   setInterval(apply, 60000);
-  return { apply, on };
+  return { apply, on, fx, /** the sky without the sun, null when it is off */ css: () => plain };
 }

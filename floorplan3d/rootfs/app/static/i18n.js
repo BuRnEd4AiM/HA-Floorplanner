@@ -1641,6 +1641,11 @@ const DICT = {
     'roof.mainNoDelete': 'Das Hauptdach gehört zur Etage „Dach“: Es geht nur mit der Etage weg (Etage verwalten → Etage löschen). Weitere Dächer und Vordächer löscht Entf.',
     'room.loftCeiling': '🧱 Ein Raum auf der Dach-Etage ist auch die Decke über dem Geschoss darunter (z. B. ein Speicher über dem Dachgeschoss): sie wird an den Dachschrägen abgeschnitten. Was du nicht zeichnest, bleibt offen bis unters Dach; eine Luke: „Bodenöffnung“.',
     'set.symbols': 'Symbole', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Icons',
+    'set.wxFx': 'Wettereffekte auf diesem Gerät', 'set.wxFx.auto': 'Automatisch (passend zum Gerät)', 'set.wxFx.full': 'Voll',
+    'set.wxFx.light': 'Sparsam (weniger Tropfen, 30 Bilder/s)', 'set.wxFx.simple': 'Einfach (nur Regen- und Schneemuster)', 'set.wxFx.off': 'Aus',
+    'set.wxGlass': 'Regentropfen auf der Scheibe', 'set.wxGlass.off': 'Keine', 'set.wxGlass.less': 'Wenige', 'set.wxGlass.normal': 'Normal',
+    'set.wxGlass.more': 'Viele',
+    'set.wxFxHint': 'Gilt nur für dieses Gerät/diesen Browser und folgt der Wetter-Entität: Regen und Tropfen auf der Scheibe, Schnee, Hagel, Nebel, Sonnenstrahlen, Blätter im Sturm, Wetterleuchten. „Automatisch“ nimmt auf Handys und Tablets die sparsame Fassung und schaltet von selbst zurück, wenn das Gerät nicht mitkommt.',
   },
   en: {
     'prop.barCeiling': 'From the ceiling', 'prop.barCeilingHint': 'Hangs from the ceiling over the counter (made for a 2.6 m high room) and follows its shape, straight or round the corner. Its light can get a light of its own below under “Link the LEDs one by one” as “Ceiling part”.', 'var.none': 'Nothing', 'var.rack': 'Glass rack with hanging glasses', 'var.canopy': 'Ceiling panel with LED', 'var.pendants': 'Pendant lamps', 'led.ceiling': 'Ceiling part',
@@ -3223,6 +3228,10 @@ const DICT = {
     'roof.mainNoDelete': 'The main roof belongs to the floor “Roof”: it only goes with the floor (Manage floor → Delete floor). Del deletes further roofs and canopies.',
     'room.loftCeiling': '🧱 A room on the roof floor is also the ceiling over the storey below (e.g. a loft over the attic storey): it is cut where it meets the slopes. What you do not draw stays open up to the roof; a hatch: “Floor opening”.',
     'set.symbols': 'Symbols', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Icons',
+    'set.wxFx': 'Weather effects on this device', 'set.wxFx.auto': 'Automatic (to suit the device)', 'set.wxFx.full': 'Full',
+    'set.wxFx.light': 'Light (fewer drops, 30 frames/s)', 'set.wxFx.simple': 'Simple (only a pattern of rain and snow)', 'set.wxFx.off': 'Off',
+    'set.wxGlass': 'Raindrops on the glass', 'set.wxGlass.off': 'None', 'set.wxGlass.less': 'A few', 'set.wxGlass.normal': 'Normal', 'set.wxGlass.more': 'Many',
+    'set.wxFxHint': 'Applies to this device/browser only and follows the weather entity: rain and drops on the glass, snow, hail, fog, sunbeams, leaves in a storm, lightning in the clouds. “Automatic” takes the light version on phones and tablets and steps back by itself when the device cannot keep up.',
   },
 };
 
