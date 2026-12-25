@@ -18,6 +18,10 @@ import make_guide as mg  # noqa: E402
 
 # (what is typed, language of the page, the clip that must be among the first three; several ids: one of them)
 QUERIES = [
+    ("Regentropfen auf der Scheibe", "de", "weather-effects"),      # 5.44.0: Wettereffekte (#870)
+    ("Wettereffekte ausschalten", "de", "weather-effects"),
+    ("raindrops on the glass", "en", "weather-effects"),
+    ("wo steht die Sonne", "de", "sun-place"),
     ("Icons statt Emojis", "de", "symbols"),                       # 5.42.0: ⚙ → Allgemein → Symbole (#865)
     ("Emojis ausschalten", "de", "symbols"),
     ("material design icons like home assistant", "en", "symbols"),

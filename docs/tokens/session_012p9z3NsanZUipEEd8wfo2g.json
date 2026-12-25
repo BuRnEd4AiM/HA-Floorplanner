@@ -1,0 +1,20 @@
+{
+ "session": "session_012p9z3NsanZUipEEd8wfo2g",
+ "start": "2026-12-25",
+ "updated": "2026-12-25T19:53:46Z",
+ "branch": "claude/nifty-cerf-2n3uv8",
+ "source": "counted",
+ "input": 40,
+ "cache_write": 160426,
+ "cache_read": 2986090,
+ "output": 19395,
+ "models": {
+  "claude-opus-5-6": {
+   "input": 40,
+   "cache_write": 160426,
+   "cache_read": 2986090,
+   "output": 19395,
+   "requests": 20
+  }
+ }
+}

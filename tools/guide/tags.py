@@ -76,6 +76,17 @@ t("sky",
   "sky time of day sun position sunrise sunset dusk night evening stars moon moon phase full moon weather rain snow "
   "thunderstorm fog clouds cloudy outside real time shadow")
 
+t("weather-effects",
+  "Wettereffekte Wetteranimation Animation Regentropfen Wassertropfen Tropfen Scheibe Glas Schneeflocken Schneefall Hagel "
+  "Nebel Sturm Blätter Blitz Gewitter Wetterleuchten Effekte ausschalten Regen ausschalten Tablet langsam ruckelt",
+  "weather effects weather animation raindrops water drops droplets on the glass screen snowflakes snowfall hail fog storm leaves "
+  "lightning thunderstorm turn off effects turn off rain tablet slow stutters")
+t("sun-place",
+  "Sonne Sonnenstand echte Sonne Sonnenstrahlen Strahlen Abendsonne Morgensonne Norden Süden Westen Himmelsrichtung wo steht die Sonne "
+  "hinter dem Haus Gegenlicht warmes Licht",
+  "sun position real sun sunbeams rays evening sun morning sun north south west compass direction where is the sun "
+  "behind the house backlight warm light")
+
 # ---------- controlling the house (clips_live.py) ----------
 t("light",
   "Licht anmachen Licht ausmachen einschalten ausschalten Lampe schalten heller dunkler Helligkeit Dimmer gedimmt "

@@ -29,6 +29,8 @@ f("voice", "start", "Sprachsuche und Schalten per Sprache 🎤", "Voice search a
 f("colors", "start", "Temperatur, Feuchte, CO₂ als Farbe", "Temperature, humidity, CO₂ as colours", ["colors"])
 f("power", "start", "Strom als Bild (Verbrauch, Solar, fließende Punkte)", "Power as a picture (usage, solar, flowing dots)", ["power"])
 f("sky", "start", "Himmel nach Tageszeit, Mond, Wetter", "Sky by the time of day, moon, weather", ["sky"])
+f("weatherfx", "start", "🌧 Wettereffekte über der 3D-Ansicht: Regen, Tropfen auf der Scheibe, Schnee, Hagel, Nebel, Blätter im Wind, Gewitter, die Sonne an ihrem echten Platz; je Gerät wählbar (Automatisch, Voll, Sparsam, Einfach, Aus)",
+  "🌧 Weather effects over the 3D view: rain, drops on the glass, snow, hail, fog, leaves in the wind, thunderstorms, the sun in its real place; chosen per device (automatic, full, light, simple, off)", ["weather-effects", "sun-place"], since="5.44.0")
 f("labels", "start", "Schilder über den Räumen, Anwesenheit", "Labels over the rooms, presence", ["room", "light"])
 
 # ---------- controlling the house ----------

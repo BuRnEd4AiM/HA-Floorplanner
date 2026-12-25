@@ -573,7 +573,8 @@ Diese Tabelle **rechnet sich selbst aus** den Tabellen unten aus (`python3 tools
 | 255. Neu in 5.42.0: Symbole „Emojis | Icons“ (#864, #865, gebaut von SunFloat), die Zahl am Reiter bleibt (#866) | 6 | 0 | 0 | 0 | – |
 | 256. Verbessert in 5.43.0: „Symbole: Icons“ jetzt überall (Phase 2 von #864/#865) | 5 | 0 | 1 | 0 | 256.6 |
 | 257. Repariert in 5.43.1: Außentreppe, wenn das Plateau auf der Wandmitte gezeichnet ist (#856) | 3 | 0 | 0 | 0 | – |
-| **Zusammen** | **1526** | **2** | **169** | **92** | |
+| 258. Neu in 5.44.0: Wettereffekte über der 3D-Ansicht (#870, gebaut von SunFloat) | 4 | 0 | 3 | 0 | 258.5 bis 258.7 |
+| **Zusammen** | **1530** | **2** | **172** | **92** | |
 <!-- AUTO-UEBERSICHT-END -->
 
 ## Ältere offene Punkte (nur im echten Betrieb prüfbar)
@@ -3791,3 +3792,15 @@ Gefunden beim Prüfen von 249.4 (02.12.). Deine Bitte vom 11.12.: „über die N
 | 257.2 | Demo: „Grundstück“ → „Fläche“ → „Rechteck“ genau unter ein Haus zeichnen (die Ecken rasten auf der Wandmitte ein), „Höhe über dem Rasen“ 0,70, dann „＋ Außentreppe an die Haustür“ | Die Treppe steht vor der Haustür, außen an der Wand, 70 cm hoch; keine Meldung „Keine Tür nach draußen“ | ✅ (2026-12-12, Claude in der Demo 5.43.1: Plateau auf der Wandmitte unter Haus und Hauswirtschaft, die Treppe (4 Stufen, 70 cm) vor der Bürotür, außen an der Wand) |
 | 257.3 | Demo: „▲ Plateau unter das Haus“ wie bisher, dann „＋ Außentreppe an die Haustür“ | Die Treppe steht wie bisher am Rand des Plateaus | ✅ (2026-12-12, Claude in der Demo 5.43.1: Plateau 33 cm über die Wandmitte, die Treppe an seinem Rand) |
 
+## 258. Neu in 5.44.0: Wettereffekte über der 3D-Ansicht (#870, gebaut von SunFloat)
+Regen mit Tropfen auf der Scheibe, Schnee, Hagel, Nebel, Blätter im Wind, Gewitter und die Sonne an ihrem echten Platz. Je Gerät wählbar in ⚙ → Haus außen & Umgebung.
+
+| Nr. | Was tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| 258.1 | Unit-Test `tests/weatherfx.test.mjs`; Browser-Test Teil `123_weather_effects` | Alles grün | ✅ (2026-12-25, Claude: Unit-Tests grün, Browser-Test lokal 107 von 107) |
+| 258.2 | Demo mit `?mode=live&weather=pouring&wind=30` | Der Regen fällt schräg, Tropfen landen auf der Scheibe und laufen herunter; die Knöpfe bleiben gut lesbar | ✅ (2026-12-25, Claude in der Demo mit „Voll“, Foto im Zeitstrahl) |
+| 258.3 | Demo mit `?mode=live&weather=sunny&skydate=2026-06-28&skytime=19:00`, dann das Haus drehen | Die Sonne steht abends im Westen am Himmel und wandert beim Drehen mit | ✅ (2026-12-25, Claude in der Demo mit „Voll“, Foto im Zeitstrahl) |
+| 258.4 | ⚙ → Suche „wetter“ | „Wettereffekte auf diesem Gerät“ und „Regentropfen auf der Scheibe“ werden gefunden | ✅ (2026-12-25, Claude in der Demo) |
+| 258.5 | Die Anleitung (🎬) nach dem Merge: „Regen auf der Scheibe“ und „Die Sonne steht, wo sie wirklich steht“ | Beide Videos sind da, auf Deutsch und Englisch | ❓ |
+| 258.6 | In deinem Add-on (Beta) am Handy und am Wandtablet, wenn es regnet oder schneit | Es sieht gut aus und das Drehen bleibt flüssig; sonst ⚙ → „Wettereffekte“ auf „Einfach“ oder „Aus“ | ❓ |
+| 258.7 | In deinem Add-on (Beta), wenn die Sonne scheint | Die Sonne steht im Bild da, wo sie draußen auch steht (stimmt Norden in deinem Plan?) | ❓ |
