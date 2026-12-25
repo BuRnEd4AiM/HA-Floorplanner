@@ -1,0 +1,32 @@
+{
+ "id": "scenes",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Unten stehen deine Szenen.",
+   "en": "Your scenes are at the bottom."
+  },
+  {
+   "t": 3.51,
+   "de": "Ein Tipp auf „TV-Abend“ startet die Szene.",
+   "en": "Tap “TV evening” to start the scene."
+  },
+  {
+   "t": 8.2,
+   "de": "Die zuletzt gestartete Szene ist markiert.",
+   "en": "The scene started last is marked."
+  },
+  {
+   "t": 9.4,
+   "de": "„Gute Nacht“ macht alles aus.",
+   "en": "“Good night” turns everything off."
+  }
+ ],
+ "duration": 15.54,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

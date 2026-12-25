@@ -1,0 +1,27 @@
+{
+ "id": "family",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Tippe unten auf „Familie“.",
+   "en": "Tap “Family” at the bottom."
+  },
+  {
+   "t": 3.59,
+   "de": "Jede Person: zu Hause oder unterwegs, und woher das Add-on es weiß.",
+   "en": "Every person: home or away, and how the add-on knows."
+  },
+  {
+   "t": 5.6,
+   "de": "Auf die Pinnwand kommt eine Notiz für alle.",
+   "en": "A note for everyone goes on the pinboard."
+  }
+ ],
+ "duration": 15.76,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "vacation",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 6.92,
+   "de": "Beim Urlaubs-Alarm, ganz unten: „Urlaubs-Licht“.",
+   "en": "In the holiday alarm, at the bottom: “Holiday light”."
+  },
+  {
+   "t": 9.69,
+   "de": "Einschalten und die Lampen und Rollläden ankreuzen. Ein Garagentor ist nie dabei.",
+   "en": "Switch it on and tick the lamps and shutters. A garage door is never among them."
+  },
+  {
+   "t": 13.44,
+   "de": "Das Add-on lernt aus euren letzten 14 Abenden und spielt jeden Abend einen davon ab – jedes Mal etwas anders.",
+   "en": "The add-on learns from your last 14 evenings and plays one of them every evening – a little different each time."
+  },
+  {
+   "t": 15.84,
+   "de": "Kommt jemand heim und schaltet den Alarm aus, hört es sofort auf.",
+   "en": "When somebody comes home and switches the alarm off, it stops at once."
+  }
+ ],
+ "duration": 18.94,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

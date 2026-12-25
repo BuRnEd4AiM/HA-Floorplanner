@@ -1,0 +1,32 @@
+{
+ "id": "scenebar-edit",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 5.34,
+   "de": "Unten rechts: „Bearbeiten“.",
+   "en": "Bottom right: “Edit”."
+  },
+  {
+   "t": 7.96,
+   "de": "„🎬 Szenen-Leiste“.",
+   "en": "“🎬 Scene bar”."
+  },
+  {
+   "t": 10.8,
+   "de": "Jede Szene mit Symbol und Farbe; ⠿ zieht sie an einen anderen Platz.",
+   "en": "Every scene with icon and colour; ⠿ drags it to another place."
+  },
+  {
+   "t": 12.8,
+   "de": "Oben: für alle Seiten gleich oder eine eigene Leiste für diese Seite.",
+   "en": "At the top: the same for all pages or a bar of its own for this page."
+  }
+ ],
+ "duration": 20.21,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

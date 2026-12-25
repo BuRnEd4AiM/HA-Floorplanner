@@ -1,0 +1,37 @@
+{
+ "id": "sceneedit",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 3.67,
+   "de": "Unter „Abläufe“: „＋ Neue Szene“.",
+   "en": "Under “Routines”: “＋ New scene”."
+  },
+  {
+   "t": 6.44,
+   "de": "Oben bekommt sie einen Namen.",
+   "en": "At the top it gets a name."
+  },
+  {
+   "t": 7.14,
+   "de": "Rechts eine Lampe antippen: sie kommt in die Szene, so wie sie gerade ist.",
+   "en": "Tap a lamp on the right: it joins the scene as it is right now."
+  },
+  {
+   "t": 9.36,
+   "de": "Dann für jede Lampe: an oder aus, wie hell, welche Farbe.",
+   "en": "Then for every lamp: on or off, how bright, which colour."
+  },
+  {
+   "t": 11.16,
+   "de": "„Speichern“, und die Szene steht in der Leiste und in Home Assistant.",
+   "en": "“Save”, and the scene is in the bar and in Home Assistant."
+  }
+ ],
+ "duration": 15.55,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

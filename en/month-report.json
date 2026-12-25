@@ -1,0 +1,32 @@
+{
+ "id": "month-report",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 3.51,
+   "de": "In den Einstellungen: „Warnungen & Alarm“.",
+   "en": "In the settings: “Warnings & alarm”."
+  },
+  {
+   "t": 7.02,
+   "de": "Die Karte „Monatsbericht“.",
+   "en": "The card “Monthly report”."
+  },
+  {
+   "t": 10.23,
+   "de": "Einschalten, dazu Tag und Uhrzeit: dann kommt er jeden Monat.",
+   "en": "Switch it on, with the day and the hour: then it comes every month."
+  },
+  {
+   "t": 13.58,
+   "de": "„Vorschau“ zeigt den letzten Monat: Heizung rot, Strom gelb, je Raum.",
+   "en": "“Preview” shows last month: heating red, power yellow, per room."
+  }
+ ],
+ "duration": 21.14,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

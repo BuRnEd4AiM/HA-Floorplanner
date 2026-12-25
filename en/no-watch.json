@@ -1,0 +1,42 @@
+{
+ "id": "no-watch",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Oben steht „📴 2 offline“: zwei Lampen der Wohnung oben, die dir nicht gehört.",
+   "en": "At the top: “📴 2 offline”: two lamps of the flat upstairs that isn’t yours."
+  },
+  {
+   "t": 6.04,
+   "de": "Neben jeder Zeile ein 🔕: dieses Gerät nicht mehr überwachen.",
+   "en": "A 🔕 beside each row: stop watching this device."
+  },
+  {
+   "t": 9.13,
+   "de": "Darunter die ganze Etage auf einmal.",
+   "en": "Below it the whole floor at once."
+  },
+  {
+   "t": 12.53,
+   "de": "Alles online. Die Zeile darunter sagt, was nicht überwacht wird.",
+   "en": "All online. The line below says what is not watched."
+  },
+  {
+   "t": 18.52,
+   "de": "Beim Bearbeiten zeigt ein 🔕, was nicht überwacht wird: hier am Knopf der Etage, bei einem Gerät grau darüber.",
+   "en": "In edit mode a 🔕 shows what is not watched: here on the floor's button, on a device grey above it."
+  },
+  {
+   "t": 25.36,
+   "de": "Zurück: „Etage verwalten“ → „🔕 Etage nicht überwachen“; jedes Gerät, jede Tür und jedes Fenster hat den Haken auch.",
+   "en": "To undo: “Manage floor” → “🔕 Don’t watch this floor”; every device, door and window has the tick too."
+  }
+ ],
+ "duration": 31.9,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

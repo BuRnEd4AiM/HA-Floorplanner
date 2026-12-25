@@ -1,0 +1,27 @@
+{
+ "id": "version",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Oben rechts: das Schild mit der Version.",
+   "en": "Top right: the badge with the version."
+  },
+  {
+   "t": 3.96,
+   "de": "Grün heißt: Add-on, Browser und GitHub sind gleich.",
+   "en": "Green means: the add-on, the browser and GitHub are the same."
+  },
+  {
+   "t": 6.16,
+   "de": "Sonst lädt „Neu laden“ die neuesten Dateien.",
+   "en": "Otherwise “Reload” loads the newest files."
+  }
+ ],
+ "duration": 9.97,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "heatdiag",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 3.87,
+   "de": "Unter „Klima“ oben: „🩺 Protokoll“.",
+   "en": "Under “Climate” at the top: “🩺 Log”."
+  },
+  {
+   "t": 6.97,
+   "de": "Je Raum: das Thermostat, wer zuletzt gedreht hat, jedes Fenster und jede Tür.",
+   "en": "Per room: the thermostat, who turned it last, every window and every door."
+  },
+  {
+   "t": 8.77,
+   "de": "Ein Raum für sich: oben antippen.",
+   "en": "One room on its own: tap it at the top."
+  },
+  {
+   "t": 11.59,
+   "de": "Weiter unten: was die Regeln wann gemacht haben.",
+   "en": "Further down: what the rules did and when."
+  },
+  {
+   "t": 15.15,
+   "de": "„📋 Bericht kopieren“ gibt alles als Text, zum Beispiel für eine Frage.",
+   "en": "“📋 Copy report” gives everything as text, for example for a question."
+  }
+ ],
+ "duration": 20.15,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

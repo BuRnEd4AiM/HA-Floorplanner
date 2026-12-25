@@ -1,0 +1,47 @@
+{
+ "id": "dormer-looks",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Die Etage „Dach“ öffnen und aufs Dach klicken.",
+   "en": "Open the floor “Roof” and click the roof."
+  },
+  {
+   "t": 7.66,
+   "de": "„Farbe & Deckung“: Haken bei „Gaubendächer mit eigener Farbe & Deckung“.",
+   "en": "“Colour & cover”: tick “Dormer roofs with their own colour & cover”."
+  },
+  {
+   "t": 15.65,
+   "de": "Zum Beispiel Zinkgrau mit Blech (Stehfalz). Das Hauptdach bleibt, wie es ist.",
+   "en": "For example zinc grey with sheet metal (standing seam). The main roof stays as it is."
+  },
+  {
+   "t": 26.49,
+   "de": "„Wangen & Front der Gauben“: Blech statt wie die Fassade.",
+   "en": "“Dormer cheeks & front”: sheet metal instead of like the facade."
+  },
+  {
+   "t": 33.01,
+   "de": "Eine einzelne Gaube anders: „Auf dem Dach“, die Gaube antippen.",
+   "en": "One dormer different: “On the roof”, tap the dormer."
+  },
+  {
+   "t": 39.94,
+   "de": "„Eigene Farbe & Deckung (nur diese Gaube)“, zum Beispiel Kupfer.",
+   "en": "“Own colour & cover (this dormer only)”, for example copper."
+  },
+  {
+   "t": 53.48,
+   "de": "Das Blech nimmt die Farbe der Gaube. Ohne Haken: wie bisher, das Hauptdach etwas dunkler.",
+   "en": "The metal takes the dormer's colour. Without the tick: as before, the main roof a little darker."
+  }
+ ],
+ "duration": 57.08,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

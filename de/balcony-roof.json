@@ -1,0 +1,32 @@
+{
+ "id": "balcony-roof",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Hinten im Obergeschoss ein Balkon über die ganze Breite: das Dach endet an der Wand.",
+   "en": "At the back of the upper floor a balcony across the whole width: the roof ends at the wall."
+  },
+  {
+   "t": 2.6,
+   "de": "Den Balkon antippen …",
+   "en": "Tap the balcony …"
+  },
+  {
+   "t": 4.72,
+   "de": "… und „Hausdach reicht darüber“ ankreuzen.",
+   "en": "… and tick “House roof reaches over it”."
+  },
+  {
+   "t": 8.97,
+   "de": "Jetzt reicht das Dach über den Balkon. Der First bleibt über der Mitte des Hauses.",
+   "en": "Now the roof reaches over the balcony. The ridge stays over the middle of the house."
+  }
+ ],
+ "duration": 14.33,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": "classic",
+ "ui": "classic"
+}

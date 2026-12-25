@@ -1,0 +1,22 @@
+{
+ "id": "sun-place",
+ "lang": "en",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Ein Sommerabend um 19 Uhr: die Sonne steht hinter dem Haus.",
+   "en": "A summer evening at 7 pm: the sun stands behind the house."
+  },
+  {
+   "t": 2.9,
+   "de": "Dreh das Haus: sie wandert über den Himmel, genau in der richtigen Richtung.",
+   "en": "Turn the house: it moves across the sky, in just the right direction."
+  }
+ ],
+ "duration": 10.89,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}

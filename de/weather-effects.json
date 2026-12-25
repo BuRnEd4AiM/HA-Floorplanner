@@ -1,0 +1,32 @@
+{
+ "id": "weather-effects",
+ "lang": "de",
+ "steps": [
+  {
+   "t": 0.4,
+   "de": "Draußen gießt es: der Regen fällt schräg im Wind, Tropfen landen auf der Scheibe und laufen herunter.",
+   "en": "It is pouring outside: the rain falls slanted by the wind, drops land on the glass and run down."
+  },
+  {
+   "t": 3.9,
+   "de": "Dreh das Haus: der Regen fällt von jeder Seite richtig.",
+   "en": "Turn the house: the rain falls the right way from every side."
+  },
+  {
+   "t": 9.19,
+   "de": "In ⚙ bei Haus außen & Umgebung: wie viel dieses Gerät zeichnet. „Automatisch“ passt sich dem Gerät an.",
+   "en": "In ⚙ at the outside & surroundings: how much this device draws. “Automatic” suits itself to the device."
+  },
+  {
+   "t": 21.76,
+   "de": "„Regentropfen auf der Scheibe“: keine, wenige, normal oder viele.",
+   "en": "“Raindrops on the glass”: none, a few, normal or many."
+  }
+ ],
+ "duration": 31.03,
+ "version": "5.44.0",
+ "date": "2026-12-25",
+ "slow": 2.0,
+ "panel": null,
+ "ui": "classic"
+}
