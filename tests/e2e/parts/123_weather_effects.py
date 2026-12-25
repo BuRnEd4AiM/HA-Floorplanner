@@ -59,6 +59,23 @@ pgX.click("#modeSwitch [data-mode=edit]"); pgX.wait_for_timeout(600)
 check("weather effects: nothing falls while editing", not pgX.is_visible("#wxFall") and not pgX.evaluate(fx)["running"] and pgX.locator("#wxFall canvas").count() == 0)
 pgX.close()
 
+# the sun behind the house: it turns with the camera, the page draws it as a layer of the sky under the 3D view
+weather_x("sunny")
+pgX = open_x("&wxfx=full&skydate=2026-06-21&skytime=12:00")
+pgX.wait_for_function(f"{fx}.now.sun > 0.9", timeout=20000)
+def look_x(x, z):
+    pgX.evaluate(f"window.__fp.camAt(4 + {x}, 8, 3 + {z}, 4, 3, 1)"); pgX.wait_for_timeout(500)
+    return pgX.evaluate(fx)["sun"], pgX.evaluate("(() => { const s = document.querySelector('#view').style; return { a: +s.getPropertyValue('--sun-a'), x: parseFloat(s.getPropertyValue('--sun-x')), bg: getComputedStyle(document.querySelector('#view')).backgroundImage }; })()")
+s1, c1 = look_x(0, -14)                         # from the north to the south, at noon
+check("sun: looking south at noon it stands in the sky behind the 3D view, nearly in the middle", s1["show"] == 1 and 35 < s1["x"] < 65 and c1["a"] > 0.9 and "radial-gradient(circle" in c1["bg"], (s1, c1))
+s2, c2 = look_x(6, -13)
+check("sun: the house turned, it moves on", abs(c2["x"] - c1["x"]) > 80 and s2["show"] == 1, (c1["x"], c2["x"]))
+s3, c3 = look_x(0, 14)
+check("sun: behind the camera there is no sun in the picture, only its warm light", s3["show"] == 0 and s3["warm"] == 1 and c3["a"] == 0, (s3, c3["a"]))
+pgX.evaluate("window.__fp.layout.north = 180"); s4, c4 = look_x(0.01, 14)
+check("sun: it knows which way the plan is turned (north)", s4["show"] == 1 and 35 < s4["x"] < 65, s4)
+pgX.close()
+
 # what "automatic" takes on other devices
 weather_x("sunny", 50)
 pgX = open_x("&kiosk=1"); pgX.wait_for_function(f"{fx}.level !== 'off'", timeout=20000)

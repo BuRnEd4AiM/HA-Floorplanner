@@ -1,14 +1,16 @@
 /* Draws the weather over the 3D view (weatherfx.js decides what and how much): two canvases of their own in #wxFall, so the 3D picture itself
  * keeps resting while nothing happens in the house (frameloop.js).
- *   .wxSoft  fog, sunbeams and lightning: a small 2D canvas stretched by the browser (a sixth of a big screen, finer on a phone, which
+ *   .wxSoft  fog, sunbeams (faint over the house) and lightning: a small 2D canvas stretched by the browser (a sixth of a big screen, finer on a phone, which
  *            makes as many pixels), a few frames a second
  *   .wxGl    rain, snow, hail and leaves in the space in front of the camera (they fall in the right perspective, also seen from above) and the
  *            drops on the glass, each a small lens that shows the picture behind it upside down. Only the pixels under a drop cost something
- * The level "simple" is the pattern moved by CSS as it was before; everything falls back to it without WebGL2 or when the context is lost.
+ * The sun itself is a layer of the sky behind the 3D view (sunLayer of weatherfx.js), so the house hides it; only its place is set here, in
+ * the same frame the 3D view is drawn in. The level "simple" is the pattern moved by CSS as it was before; everything falls back to it without WebGL2 or when the context is lost.
  * Nothing is drawn while the page is hidden, covered by a page of the tab bar or not in live mode. Also the choices in ⚙ (#setWxFx,
  * #setWxGlass), kept in this browser. */
 import * as THREE from './vendor/three.module.min.js';
-import { LEVELS, LEVEL_KEY, GLASS, GLASS_KEY, KINDS, COST, SLOW_FRAMES, GAP_MAX, pick, levelFor, tooSlow, showFor, drift, leafColours, flashAt, flashGap, random, Glass } from './weatherfx.js';
+import { headingOf } from './compass.js';
+import { LEVELS, LEVEL_KEY, GLASS, GLASS_KEY, KINDS, COST, SLOW_FRAMES, GAP_MAX, pick, levelFor, tooSlow, showFor, drift, leafColours, sunView, sunColour, flashAt, flashGap, random, Glass } from './weatherfx.js';
 
 const AIR = 24;                           // the air in front of the camera that is filled: a cube of this many metres
 const MOST = { rain: 2600, snow: 2600, hail: 700, leaves: 70, gusts: 46 };
@@ -164,15 +166,15 @@ function drawFog() {
   g.putImageData(img, 0, 0);
   return c;
 }
-/** a wheel of beams around the middle, some wide and some narrow, gone at the rim */
-function drawBeams(seed) {
+/** a wheel of beams around the middle in the colour `col`, some wide and some narrow, gone at the rim */
+function drawBeams(seed, col) {
   const S = 384, SOFT = 7, c = document.createElement('canvas'); c.width = c.height = S;   // SOFT: wedges in each other instead of a blur (Safari has none)
   const g = c.getContext('2d'), rnd = random(seed);
   g.translate(S / 2, S / 2);
   for (let i = 0; i < 20; i++) {
     const a = rnd() * 6.283, w = 0.02 + 0.13 * rnd() ** 2, far = S * (0.32 + rnd() * 0.17), fade = g.createRadialGradient(0, 0, 0, 0, 0, far);
     const k = (0.28 + rnd() * 0.42) / SOFT;
-    fade.addColorStop(0, `rgba(255,255,255,${k})`); fade.addColorStop(0.35, `rgba(255,255,255,${k * 0.5})`); fade.addColorStop(1, 'rgba(255,255,255,0)');
+    fade.addColorStop(0, `rgba(${col},${k})`); fade.addColorStop(0.35, `rgba(${col},${k * 0.5})`); fade.addColorStop(1, `rgba(${col},0)`);
     g.fillStyle = fade;
     for (let j = 1; j <= SOFT; j++) { const half = (w * j) / SOFT; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, far, a - half, a + half); g.closePath(); g.fill(); }
   }
@@ -196,9 +198,9 @@ function drawTile(kind, heavy) {
   return c.toDataURL();
 }
 
-const NOTHING = { live: false, look: null, wind: 0, elev: 0, spot: { x: 50, y: 10 }, sky: ['#8aa0b8', '#a0b0c0', '#b8c4d0'], month: 0, south: false, fast: false };
+const NOTHING = { live: false, look: null, wind: 0, elev: 0, az: 180, sky: ['#8aa0b8', '#a0b0c0', '#b8c4d0'], month: 0, south: false, fast: false };
 
-/** ctx: $, canvas (the 3D view), params, camera, target() (what the camera looks at), low (phone, tablet), resting() (nobody touched the
+/** ctx: $, canvas (the 3D view), params, camera, target() (what the camera looks at), north() (which way the top of the plan looks), low (phone, tablet), resting() (nobody touched the
  *  screen for a while), covered() (another page over the picture) */
 export function initWeatherFx(ctx) {
   const { $ } = ctx, host = $('#wxFall'), tiles = new Map(), camera = ctx.camera;
@@ -208,12 +210,14 @@ export function initWeatherFx(ctx) {
   let choice = pick(LEVELS, ctx.params.get('wxfx'), load(LEVEL_KEY), 'auto'), drops = pick(Object.keys(GLASS), ctx.params.get('wxglass'), load(GLASS_KEY), 'normal');
   let want = NOTHING, show = showFor(''), level = 'off', weak = 0, noGl = false, running = 0;
   const cur = Object.fromEntries(KINDS.map((k) => [k, 0]));             // how much is drawn now: it comes and goes softly
-  let G = null, glCanvas = null, soft = null, fogTile = null, beams = null, back = null;
+  let G = null, glCanvas = null, soft = null, fogTile = null, beams = null, back = null, house = null;
   let pane = new Glass(), size = { w: 0, h: 0 }, last = 0, lastSoft = 0, softClear = true, coarse = 6, shotAt = -Infinity, time = 0, frames = 0;
   let gaps = [], tick = 0, flashIn = 4, flashOn = -1, wind = 0;
   const off = { rain: [0, 0, 0], snow: [0, 0, 0], hail: [0, 0, 0], leaves: [0, 0, 0], gusts: [0, 0, 0] };
   const cam = new THREE.Matrix4(), camWas = new THREE.Matrix4(), mid = new THREE.Vector3(), ahead = new THREE.Vector3();
-  const rnd = random(97);
+  const rnd = random(97), seen = new THREE.Matrix4();
+  let at = { x: 0, y: 0, show: 0, warm: 0 }, box = { x: 0, y: 0, w: 1, h: 1 }, turned = true, houseAt = -Infinity;   // the sun; the 3D view in #wxFall
+  const placed = {};
 
   const inAir = () => cur.rain + cur.snow + cur.hail + cur.leaves > 0.004;
   const gone = () => !inAir() && !pane.drops.length && cur.fog + cur.sun < 0.004 && !show.flash && flashOn < 0 && KINDS.every((k) => !show[k]);
@@ -238,14 +242,41 @@ export function initWeatherFx(ctx) {
     soft = c.getContext('2d'); host.prepend(c); resize();
   }
   function resize() {
-    size = { w: host.clientWidth, h: host.clientHeight };
+    size = { w: host.clientWidth, h: host.clientHeight }; turned = true;
+    box = { x: ctx.canvas.offsetLeft - host.offsetLeft, y: ctx.canvas.offsetTop - host.offsetTop, w: Math.max(1, ctx.canvas.clientWidth), h: Math.max(1, ctx.canvas.clientHeight) };
     if (glCanvas) { const k = Math.min(window.devicePixelRatio || 1, COST[level]?.dpr || 1); glCanvas.width = Math.max(1, Math.round(size.w * k)); glCanvas.height = Math.max(1, Math.round(size.h * k)); }
     if (soft) {
       coarse = Math.min(6, Math.max(2, Math.sqrt((size.w * size.h) / SOFT_PX)));
       soft.canvas.width = Math.max(1, Math.ceil(size.w / coarse)); soft.canvas.height = Math.max(1, Math.ceil(size.h / coarse)); softClear = true;
     }
   }
-  if (typeof ResizeObserver === 'function') new ResizeObserver(resize).observe(host);
+  if (typeof ResizeObserver === 'function') { const o = new ResizeObserver(resize); o.observe(host); o.observe(ctx.canvas); }
+
+  /** the sun to its place in the sky: with the camera, the hour and the north of the plan */
+  function placeSun() {
+    const sun = cur.sun;
+    if (sun > 0.004) {
+      const p = camera.position, o = ctx.target(), dx = p.x - o.x, dz = p.z - o.z;
+      const next = sunView({ az: want.az, elev: want.elev }, { heading: headingOf(dx, dz) + (ctx.north?.() || 0), pitch: (Math.atan2(p.y - o.y, Math.hypot(dx, dz)) * 180) / Math.PI });
+      if (Math.abs(next.x - at.x) + Math.abs(next.y - at.y) > 0.02 || next.show !== at.show) turned = true;
+      at = next;
+    }
+    const a = sun > 0.004 ? at.show * Math.min(1, sun * 1.7) : 0, far = Math.hypot(box.w, box.h) * 0.55;
+    const set = { '--sun-a': a.toFixed(3), ...(a && { '--sun-x': `${((at.x / 100) * box.w).toFixed(1)}px`, '--sun-y': `${((at.y / 100) * box.h).toFixed(1)}px`, '--sun-far': `${Math.round(far)}px` }) };
+    for (const [k, v] of Object.entries(set)) if (placed[k] !== v) { ctx.canvas.style.setProperty(k, v); placed[k] = v; }
+  }
+  /** what the house covers of the sky (small, in the colour of warm light), read right after the 3D view was drawn */
+  function takeHouse(now) {
+    const still = seen.equals(camera.matrixWorld), wait = still ? SHOT : 1000 / (COST[level]?.soft || 12);
+    if (cur.sun < 0.004 || !soft || now - houseAt < wait) return;
+    houseAt = now; seen.copy(camera.matrixWorld);
+    house ||= document.createElement('canvas').getContext('2d');
+    const { width: W, height: H } = soft.canvas;
+    if (house.canvas.width !== W || house.canvas.height !== H) { house.canvas.width = W; house.canvas.height = H; }
+    house.globalCompositeOperation = 'copy'; house.drawImage(ctx.canvas, box.x / coarse, box.y / coarse, box.w / coarse, box.h / coarse);
+    house.globalCompositeOperation = 'source-in'; house.fillStyle = 'rgb(255,206,128)'; house.fillRect(0, 0, W, H);
+    if (!still) turned = true;
+  }
 
   /** the level for now, and what is on the page for it */
   function choose() {
@@ -270,6 +301,7 @@ export function initWeatherFx(ctx) {
     running = 0; closeGl(); pane = new Glass(); flashOn = -1;
     soft?.canvas.remove(); soft = null;
     for (const k of KINDS) cur[k] = 0;
+    house = null; placeSun();
   }
 
   /** a screen that cannot keep up while the camera stands: one step down (only with the choice "auto") */
@@ -295,7 +327,7 @@ export function initWeatherFx(ctx) {
     for (const k of KINDS) { const d = show[k] - cur[k]; cur[k] = Math.abs(d) < 0.004 ? show[k] : cur[k] + d * Math.min(1, dt * 1.6); }
     wind += (want.wind - wind) * Math.min(1, dt);
     const gust = wind * (1 + 0.35 * Math.sin(time * 0.7) * Math.sin(time * 0.23 + 1));
-    drawSoft(now, dt, c);
+    placeSun(); drawSoft(now, dt, c);
     if ((inAir() || pane.drops.length) && needGl()) drawGl(dt, gust, c);
     else if (G) closeGl();
     if (gone()) { stop(); host.hidden = true; }
@@ -307,22 +339,20 @@ export function initWeatherFx(ctx) {
     const fog = cur.fog, sun = cur.sun, flash = flashOn >= 0 ? flashAt(flashOn) : 0, any = fog + sun + flash > 0.004;
     if (!any && softClear) return;
     const slow = fog < 0.004 && sun === show.sun;                         // only the beams, turning too slowly for more frames to show
-    if (!flash && now - lastSoft < 1000 / (slow ? c.soft * 0.3 : c.soft)) return;
-    lastSoft = now; needSoft();
+    if (!flash && !turned && now - lastSoft < 1000 / (slow ? c.soft * 0.3 : c.soft)) return;
+    lastSoft = now; turned = false; needSoft();
     const g = soft, W = g.canvas.width, H = g.canvas.height, day = Math.max(0, Math.min(1, (want.elev + 6) / 14));
     g.clearRect(0, 0, W, H); softClear = !any;
-    if (sun > 0.004) {
-      const x = (want.spot.x / 100) * W, y = (want.spot.y / 100) * H, far = Math.hypot(W, H), low = Math.max(0, 1 - want.elev / 12);
-      const col = `255,${Math.round(252 - 48 * low)},${Math.round(240 - 100 * low)}`, glow = g.createRadialGradient(x, y, 0, x, y, far * 0.55);
-      for (const [at, a] of [[0, 1], [0.022, 1], [0.036, 0.6], [0.08, 0.3], [0.2, 0.12], [0.5, 0.04], [1, 0]]) glow.addColorStop(at, `rgba(${col},${Math.min(a, a * sun * (a > 0.5 ? 1.7 : 1)).toFixed(3)})`);
-      beams ||= [drawBeams(5), drawBeams(17)];
-      beams.forEach((b, i) => {
-        g.save(); g.globalAlpha = sun * (0.62 + 0.24 * Math.sin(time * (0.31 + 0.12 * i) + i * 2)); g.translate(x, y); g.rotate((i ? -1 : 1) * time * 0.012 + i);
+    if (sun * at.show > 0.004) {
+      const x = (box.x + (at.x / 100) * box.w) / coarse, y = (box.y + (at.y / 100) * box.h) / coarse, far = Math.hypot(W, H), col = sunColour(want.elev), k = sun * at.show;
+      if (beams?.col !== col) beams = { col, wheels: [drawBeams(5, col), drawBeams(17, col)] };
+      beams.wheels.forEach((b, i) => {
+        g.save(); g.globalAlpha = k * (0.62 + 0.24 * Math.sin(time * (0.31 + 0.12 * i) + i * 2)); g.translate(x, y); g.rotate((i ? -1 : 1) * time * 0.012 + i);
         g.drawImage(b, -far, -far, far * 2, far * 2); g.restore();
       });
-      g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgb(${col})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
-      g.fillStyle = glow; g.fillRect(0, 0, W, H);
+      if (house) { g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 0.72; g.drawImage(house.canvas, 0, 0); g.restore(); }   // the house stands in front: only a hint of them there
     }
+    if (sun * at.warm > 0.004 && house) { g.globalAlpha = 0.13 * sun * at.warm; g.drawImage(house.canvas, 0, 0); g.globalAlpha = 1; }   // from behind the camera it shines onto the house
     if (fog > 0.004) {
       fogTile ||= drawFog();
       const clouds = g.createPattern(fogTile, 'repeat');
@@ -401,8 +431,9 @@ export function initWeatherFx(ctx) {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
   }
 
-  /** right after the 3D view was drawn (its pixels are only there then): a small picture of it with the sky behind, for the drops */
+  /** right after the 3D view was drawn (its pixels are only there then): the sun with it, and a small picture of it with the sky behind, for the drops */
   function shot(now) {
+    if (cur.sun > 0.004) { placeSun(); takeHouse(now); }
     if (!G || !pane.drops.length || now - shotAt < (cam.equals(camWas) ? SHOT : SHOT_MOVING)) return;
     shotAt = now;
     const w = SHOT_W, h = Math.max(1, Math.round((SHOT_W * size.h) / Math.max(1, size.w)));
@@ -426,10 +457,10 @@ export function initWeatherFx(ctx) {
   wire('#setWxGlass', drops, 'normal', GLASS_KEY, (v) => { drops = v; });
 
   return {
-    /** the weather now: see NOTHING; look: weatherLook of sky.js, wind in m/s, spot: sunSpot, sky: three colours from the top down */
+    /** the weather now: see NOTHING; look: weatherLook of sky.js, wind in m/s, az: where the sun stands, sky: three colours from the top down */
     set(next) { want = { ...NOTHING, ...next }; choose(); },
     shot,
     /** for the tests and the performance display */
-    info: () => ({ choice, level, drops, running: !!running, frames, glass: pane.drops.length, runs: pane.drops.filter((d) => d.v > 5).length, gl: !!G, now: { ...cur }, flash: flashOn, weak }),
+    info: () => ({ choice, level, drops, running: !!running, frames, glass: pane.drops.length, runs: pane.drops.filter((d) => d.v > 5).length, gl: !!G, now: { ...cur }, flash: flashOn, weak, sun: { ...at } }),
   };
 }

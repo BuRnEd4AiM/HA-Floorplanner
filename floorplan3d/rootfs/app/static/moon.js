@@ -15,6 +15,13 @@ function sunAt(d) {
   return raDec(L, 0);
 }
 
+/** where the sun stands: { alt, az } like moonPosition; az says where it goes behind the house (weatherfx.js) */
+export function sunPosition(date, lat, lon) {
+  const d = days(date), s = sunAt(d), phi = lat * RAD, H = (280.16 + 360.9856235 * d + lon) * RAD - s.ra;
+  const az = atan2(sin(H), cos(H) * sin(phi) - tan(s.dec) * cos(phi)) / RAD + 180;
+  return { alt: asin(sin(phi) * sin(s.dec) + cos(phi) * cos(s.dec) * cos(H)) / RAD, az: ((az % 360) + 360) % 360 };
+}
+
 function moonAt(d) {
   const L = (218.316 + 13.176396 * d) * RAD, M = (134.963 + 13.064993 * d) * RAD, F = (93.272 + 13.22935 * d) * RAD;
   return { ...raDec(L + 6.289 * RAD * sin(M), 5.128 * RAD * sin(F)), dist: 385001 - 20905 * cos(M) };

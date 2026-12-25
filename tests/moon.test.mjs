@@ -33,6 +33,14 @@ test('where it stands for Fulda (a degree or two)', () => {
   p = at('2026-11-14T12:00Z'); near(p.alt, 2.43, 1.5, 'alt'); near(p.az, 137.33, 3, 'az');
 });
 
+test('where the sun stands: the south at noon, north of west at a summer sunset, the north at noon in Australia', () => {
+  const at = (d, lat = 50.55, lon = 9.68) => M.sunPosition(new Date(d), lat, lon);
+  let p = at('2026-06-21T11:23Z'); near(p.az, 180, 1.5, 'noon'); near(p.alt, 90 - 50.55 + 23.44, 0.3, 'noon');
+  p = at('2026-06-21T19:35Z'); near(p.az, 311, 2, 'sunset in June'); near(p.alt, -0.5, 1, 'sunset in June');
+  p = at('2026-12-21T07:20Z'); near(p.az, 128, 2, 'sunrise in December'); near(p.alt, 0, 1, 'sunrise in December');
+  p = at('2026-12-21T02:00Z', -33.9, 151.2); assert.ok(p.az < 25 || p.az > 335, `Sydney ${p.az}`); assert.ok(p.alt > 70);
+});
+
 test('home: zone.home of Home Assistant, else latitude 50 and the time zone', () => {
   assert.deepEqual(M.homeGeo({ 'zone.home': { geo: { lat: 50.6, lon: 9.7 } } }, new Date()), { lat: 50.6, lon: 9.7 });
   const g = M.homeGeo({}, new Date(2026, 9, 27));

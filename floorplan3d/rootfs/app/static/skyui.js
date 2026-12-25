@@ -4,8 +4,8 @@
  * the sky is CSS. What falls and shines over the picture in live mode (rain, drops on the glass, snow, fog, sunbeams) is drawn by
  * weatherfxui.js, it hears of the weather from here. The colours and texts come from sky.js (tested). */
 import { sunNow, approxSun, skyColors, skyCss, starAlpha, milkyWay, groundTint, weatherId, weatherLook, weatherText, sunText, shortSkyText, skyTimeOf, skyDateOf } from './sky.js';
-import { homeGeo, moonPosition, moonPhase, moonSpot, moonAlpha, moonText, PHASE_EMOJI } from './moon.js';
-import { windMs, sunSpot } from './weatherfx.js';
+import { homeGeo, sunPosition, moonPosition, moonPhase, moonSpot, moonAlpha, moonText, PHASE_EMOJI } from './moon.js';
+import { windMs, showFor, sunLayer } from './weatherfx.js';
 import { initWeatherFx } from './weatherfxui.js';
 
 const STAR_STEPS = 5, TILE = 640;
@@ -71,12 +71,12 @@ function cloudLayers(cloud, elev) {
 }
 
 /** ctx: $, t, canvas, settings(), states(), isLive(), isHolo(), low() (fast performance mode), earthTint([r, g, b] | null), params (URLSearchParams),
- *  and what weatherfxui.js needs: camera, target(), phone (phone or tablet), resting(), covered() */
+ *  and what weatherfxui.js needs: camera, target(), north() (layout.north), phone (phone or tablet), resting(), covered() */
 export function initSky(ctx) {
   const { $, t } = ctx;
   const stars = new Map(), moons = new Map();
-  const fx = initWeatherFx({ $, canvas: ctx.canvas, params: ctx.params, camera: ctx.camera, target: ctx.target, low: ctx.phone, resting: ctx.resting, covered: ctx.covered });
-  let lastCss = null, lastTint = '', lastChips = '', lastLine = '';
+  const fx = initWeatherFx({ $, canvas: ctx.canvas, params: ctx.params, camera: ctx.camera, target: ctx.target, north: ctx.north, low: ctx.phone, resting: ctx.resting, covered: ctx.covered });
+  let lastCss = null, plain = null, lastTint = '', lastChips = '', lastLine = '';
   const fixed = () => {                     // ?skytime=21:30: the sky at that time today, ?skydate=2026-11-01 on that day (to try it out)
     const day = skyDateOf(ctx.params.get('skydate'), new Date());
     return skyTimeOf(ctx.params.get('skytime'), day || new Date()) || day;
@@ -99,7 +99,7 @@ export function initSky(ctx) {
     return { phase, css: `url(${moons.get(key)}) ${spot.x}% ${spot.y}% / ${size * 3}px ${size * 3}px no-repeat` };
   }
   function off() {
-    if (lastCss !== null) { ctx.canvas.style.background = ''; lastCss = null; }
+    if (lastCss !== null) { ctx.canvas.style.background = ''; lastCss = plain = null; }
     if (lastTint) { ctx.earthTint(null); lastTint = ''; }
     $('#skyChips').hidden = true; lastChips = '';
     line('');
@@ -123,12 +123,13 @@ export function initSky(ctx) {
     const sun = at ? approxSun(date) : sunNow(ctx.states(), date);
     const { s: ws, look } = weather(), cloud = look?.cloud || 0;
     const sa = starAlpha(sun.elev, cloud), moon = moonLayer(date, sun.elev, cloud);   // the clouds in front, the moon, stars and Milky Way behind them
-    const layers = [...(cloud >= 0.3 ? cloudLayers(cloud, sun.elev) : []), moon.css, starLayer(sa), milkyWay(sa)].filter(Boolean);
-    const colours = skyColors(sun.elev, sun.rising, cloud), css = skyCss(colours, layers);
+    const live = ctx.isLive(), wind = windMs(ws?.wx), shines = live && showFor(look?.key, wind, sun.elev).sun > 0;
+    const layers = (withSun) => [...(cloud >= 0.3 ? cloudLayers(cloud, sun.elev) : []), withSun && sunLayer(sun.elev, ctx.canvas.clientWidth < 700 ? 13 : 19), moon.css, starLayer(sa), milkyWay(sa)].filter(Boolean);
+    const colours = skyColors(sun.elev, sun.rising, cloud), css = skyCss(colours, layers(shines));
+    plain = skyCss(colours, layers(false));
     if (css !== lastCss) { ctx.canvas.style.background = css; lastCss = css; }
     const tint = groundTint(sun.elev, cloud), tk = tint.join();
     if (tk !== lastTint) { ctx.earthTint(tint); lastTint = tk; }
-    const live = ctx.isLive();
     const lines = live ? [sunText(sun, date, t, PHASE_EMOJI[moon.phase.key]), moonText(moon.phase, t), weatherText(ws, t)].filter(Boolean) : [];
     const ck = lines.join('|');
     if (ck !== lastChips) {
@@ -137,9 +138,9 @@ export function initSky(ctx) {
       box.hidden = !lines.length; lastChips = ck;
     }
     line(live ? shortSkyText(sun, date, ws, t, PHASE_EMOJI[moon.phase.key]) : '');
-    const south = homeGeo(ctx.states(), date).lat < 0;
-    fx.set({ live, look, wind: windMs(ws?.wx), elev: sun.elev, spot: sunSpot(sun, date, south), sky: [colours.top, colours.mid, colours.low], month: date.getMonth(), south, fast: !!ctx.low() });
+    const geo = homeGeo(ctx.states(), date);
+    fx.set({ live, look, wind, elev: sun.elev, az: sunPosition(date, geo.lat, geo.lon).az, sky: [colours.top, colours.mid, colours.low], month: date.getMonth(), south: geo.lat < 0, fast: !!ctx.low() });
   }
   setInterval(apply, 60000);
-  return { apply, on, fx };
+  return { apply, on, fx, /** the sky without the sun, null when it is off */ css: () => plain };
 }

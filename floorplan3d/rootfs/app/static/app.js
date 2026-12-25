@@ -389,7 +389,7 @@ const lightWells = initLightWells({ layout: () => shownLayout(), groundIdx: () =
   drawn: (i) => !isolatedRoom() && (houseMode || (i <= floorIdx && !(settings.belowMode === 'hidden' && i < floorIdx))) });
 const earth = initEarth({ layout: () => shownLayout(), groundIdx: () => groundIdx(), floorH, settings: () => settings, houseMode: () => houseMode, terrain: terrainHere, wells: () => lightWells.rings() });
 const sky = initSky({ $, t, canvas, params, settings: () => settings, states: () => states, isLive: () => isLive(), isHolo: () => isHolo(),   // sky and weather (#418, #419), skyui.js
-  low: () => perfParam === 'low', earthTint: (c) => earth.setTint(c), camera, target: () => controls.target, phone: LOW,
+  low: () => perfParam === 'low', earthTint: (c) => earth.setTint(c), camera, target: () => controls.target, north: () => northOf(layout), phone: LOW,
   resting: () => performance.now() - lastActive > IDLE_AFTER.normal, covered: () => layoutMode === '2d' || tabsUi.covered() || !!cardUi?.panelOnly() });
 let plotLoop = null;                  // the plot outline: a drawing aid, only in edit mode
 const liveBatch = initLiveBatch({ isLive: () => isLive(), batch: batchModels, unbatch });   // the models of a floor drawn together in the live mode (#138, livebatch.js)
@@ -2041,7 +2041,7 @@ const commitSettings = () => settingsStore.commit();
 initModeBarFit({ bar: $('#modeBar'), stage: $('#stage') });   // the room tiles above the view buttons, also when these wrap (modebarfit.js)
 initGlassDock({ app: $('#app'), stage: $('#stage'), scene: $('#sceneBar'), tabs: $('#tabBar') });   // 🍏 scenes and tabs as one floating capsule in glass (glassdock.js)
 const glassWall = initGlassWall({ canvas, render: () => renderer.render(scene, camera), houseId: () => hs.id(), theme: () => (isLive() ? settings.theme : baseTheme(settings.theme)),   // 🍏 the house, blurred, behind the pages of the glass designs
-  sky: () => skyColors(getComputedStyle(canvas).backgroundImage, [settings.bgTop || '#3b4a7a', settings.bgBottom || '#c9a98a']), ready: () => booted });
+  sky: () => skyColors(sky.css() || getComputedStyle(canvas).backgroundImage, [settings.bgTop || '#3b4a7a', settings.bgBottom || '#c9a98a']), ready: () => booted });
 onLanguageLoaded(() => { if (booted) applySettings(); });   // a language that came later (i18n.js): every text again
 function syncGlass() {                                // 🍏 glass only while live, editing stays plain dark / light (glassShown)
   const g = glassShown(settings.theme, isLive());

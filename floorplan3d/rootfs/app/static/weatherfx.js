@@ -71,13 +71,32 @@ export function showFor(state, wind = 0, elev = 90) {
 /** how far rain is blown sideways: metres per second sideways, for a wind in m/s (a gale does not make it fall flat) */
 export const drift = (wind, max = 7) => max * (1 - Math.exp(-Math.max(0, wind) / 9));
 
-/** where the sun stands in the picture (percent, like the moon in moon.js): from the left in the morning to the right in the evening (south
- *  of the equator the other way round), higher at noon. sun: { elev, set, rise } of sky.js, the next sunset and the sunrise after it */
-export function sunSpot(sun, date, south = false) {
-  const day = 86400000 - (sun.rise - sun.set);
-  let f = sun.set && sun.rise && day > 0 && day < 86400000 ? clamp(1 - (sun.set - date) / day, 0, 1) : sun.rising ? 0.25 : 0.75;
-  if (south) f = 1 - f;
-  return { x: +(14 + 72 * f).toFixed(1), y: +(6 + (1 - clamp(sun.elev, 0, 60) / 60) * 20).toFixed(1) };
+/** 0 up to a, 1 from b on, soft in between */
+const ease = (v, a, b) => { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+/**
+ * Where the sun stands behind the house. sun: { az (degrees from north, clockwise), elev }; look: { heading (where the camera looks, degrees
+ * from north), pitch (how far down, 0 level .. 90 from above) }. The direction is the real one, so it moves across the sky as the house is
+ * turned. The camera mostly looks down and would never see the sky the sun is in: seen level it stands where it really is, else near the top,
+ * higher at noon. { x, y (percent of the picture, may be outside), show (0..1, gone behind the camera and seen from above), warm (0..1, how
+ * much it shines from behind the camera onto the house instead) }
+ */
+export function sunView(sun, look) {
+  const side = ((((sun.az - look.heading) % 360) + 540) % 360) - 180, away = Math.abs(side), up = look.pitch + sun.elev;
+  const real = up < 80 ? 50 - 107 * Math.tan((up * Math.PI) / 180) : -99;                       // 107: a picture 50 degrees high
+  const y = Math.max(real, 28 - clamp(sun.elev, 0, 60) / 4) + 5 * Math.min(4, (away / 64) ** 2) - 20 * ease(look.pitch, 60, 80);
+  const ahead = 1 - ease(away, 62, 105);
+  return { x: 50 + 0.78 * side, y, show: ahead * (1 - ease(look.pitch, 62, 80)), warm: 1 - ahead };
+}
+/** the colour of the sun and its light: white by day, orange near the horizon ("r,g,b") */
+export function sunColour(elev) {
+  const low = clamp(1 - elev / 12, 0, 1);
+  return `255,${Math.round(252 - 48 * low)},${Math.round(240 - 100 * low)}`;
+}
+/** the sun and its glow as a layer of the sky (CSS, behind the see-through 3D view): disc `r` pixels. Where it stands, how far the glow goes
+ *  and how clearly it shows are variables set by weatherfxui.js (--sun-x, --sun-y, --sun-far, --sun-a), so the sky need not be written again */
+export function sunLayer(elev, r) {
+  const col = sunColour(elev), c = (a) => `rgba(${col},calc(${a} * var(--sun-a, 0)))`, far = (k) => `calc(${k} * var(--sun-far, 600px))`;
+  return `radial-gradient(circle at var(--sun-x, -999px) var(--sun-y, -999px), ${c(1)} 0, ${c(1)} ${r}px, ${c(0.55)} ${r + 2}px, ${c(0.32)} calc(${r}px + ${far(0.05)}), ${c(0.14)} ${far(0.22)}, ${c(0.05)} ${far(0.5)}, ${c(0)} ${far(1)})`;
 }
 
 /** the colours of what flies in a storm by the season: blossoms in spring, green leaves in summer, coloured ones in autumn, dry ones in winter */

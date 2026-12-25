@@ -54,12 +54,31 @@ test('what there is to see: by the state, leaves from Beaufort 6, no sun at nigh
   assert.ok(F.showFor('pouring').rain > F.showFor('rainy').rain);
 });
 
-test('the sun moves from left to right over the day, higher at noon, mirrored in the south', () => {
-  const rise = Date.UTC(2026, 5, 2, 4), set = Date.UTC(2026, 5, 1, 20), at = (h, elev, south) => F.sunSpot({ elev, set, rise, rising: h < 12 }, Date.UTC(2026, 5, 1, h), south);
-  const am = at(6, 10), noon = at(12, 60), pm = at(18, 10);
-  assert.ok(am.x < noon.x && noon.x < pm.x); assert.ok(noon.y < am.y); assert.equal(noon.x, 50);
-  assert.ok(at(6, 10, true).x > 50);
-  assert.ok(F.sunSpot({ elev: 10, rising: true }, Date.now()).x < 50);      // without the times: by the direction
+test('the sun stands where it really is: it moves across the sky as the house is turned, and is gone behind the camera', () => {
+  const at = (az, heading, elev = 30, pitch = 30) => F.sunView({ az, elev }, { heading, pitch });
+  assert.equal(at(180, 180).x, 50); assert.equal(at(180, 180).show, 1); assert.equal(at(180, 180).warm, 0);
+  assert.ok(at(200, 180).x > 60); assert.ok(at(160, 180).x < 40);             // looking south the west is on the right
+  assert.ok(at(180, 200).x < 40);                                            // the camera turns to the right: the sun goes to the left
+  assert.equal(at(10, 350).x, at(30, 10).x); assert.equal(at(10, 730).x, 50);  // over north, and a heading that kept counting
+  assert.equal(at(180, 0).show, 0); assert.equal(at(180, 0).warm, 1);          // behind the camera: only its light
+  let was = at(180, 0).show;
+  for (let h = 0; h <= 180; h++) { const s = at(180, h).show; assert.ok(s >= was && s - was < 0.06, `jumps at ${h}`); was = s; }
+});
+
+test('the sun: higher at noon, on the horizon where it really is, gone seen from above', () => {
+  const y = (elev, pitch) => F.sunView({ az: 180, elev }, { heading: 180, pitch }).y;
+  assert.ok(y(60, 30) < y(5, 30)); assert.ok(y(60, 30) > 5 && y(5, 30) < 30);  // always in the picture although the camera looks down
+  assert.ok(y(2, 2) > 40 && y(2, 2) < 50);                                    // seen level, just before sunset: right over the horizon
+  const above = F.sunView({ az: 180, elev: 30 }, { heading: 180, pitch: 85 });
+  assert.equal(above.show, 0); assert.ok(above.y < y(30, 30));
+  for (let p = 0; p <= 90; p++) for (const e of [-2, 0, 30, 60, 89]) assert.ok(Number.isFinite(y(e, p)) && y(e, p) < 60, `${e} ${p}`);
+});
+
+test('the sun is a layer of the sky moved by variables, orange near the horizon', () => {
+  const css = F.sunLayer(40, 19);
+  assert.match(css, /^radial-gradient\(circle at var\(--sun-x, -999px\)/); assert.ok(css.includes('var(--sun-a, 0)') && css.includes('19px'));
+  assert.equal(css.split('(').length, css.split(')').length);
+  assert.equal(F.sunColour(40), '255,252,240'); assert.equal(F.sunColour(0), '255,204,140');
 });
 
 test('leaves by the season, half a year later in the south', () => {
