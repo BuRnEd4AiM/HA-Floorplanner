@@ -205,3 +205,52 @@ def _(r):
     r.say("Dreh das Haus: der Mond steht da, wo er wirklich steht.", "Turn the house: the moon is where it really is.")
     r.drag(1060, 430, 820, 450, ms=1800)
     r.wait(1500)
+
+
+@clip("weather-effects", "start",
+      {"de": "Regen auf der Scheibe: die Wettereffekte", "en": "Rain on the glass: the weather effects"},
+      {"de": "Regnet es draußen, fällt der Regen auch vor deinem Haus: Tropfen landen auf der Scheibe und laufen herunter. Schnee, Hagel, Nebel, Wind und "
+             "Gewitter gibt es genauso, alles aus deiner Wetter-Entität. In ⚙ wählst du für jedes Gerät, wie viel davon gezeichnet wird (gebaut von SunFloat).",
+       "en": "When it rains outside, the rain falls in front of your house too: drops land on the glass and run down. Snow, hail, fog, wind and "
+             "thunderstorms work the same way, all from your weather entity. In ⚙ you choose for each device how much of it is drawn (built by SunFloat)."},
+      "Wettereffekte Regen Tropfen Scheibe Schnee Hagel Nebel Sturm Gewitter weather effects rain drops glass snow hail fog storm thunderstorm",
+      sky="15:00", query="mode=live&weather=pouring&wind=30&wxfx=full")
+def _(r):
+    r.say("Draußen gießt es: der Regen fällt schräg im Wind, Tropfen landen auf der Scheibe und laufen herunter.",
+          "It is pouring outside: the rain falls slanted by the wind, drops land on the glass and run down.")
+    r.wait(3500)
+    r.poster()
+    r.say("Dreh das Haus: der Regen fällt von jeder Seite richtig.", "Turn the house: the rain falls the right way from every side.")
+    r.drag(1060, 430, 820, 450, ms=1800)
+    r.wait(1500)
+    r.say("In ⚙ bei Haus außen & Umgebung: wie viel dieses Gerät zeichnet. „Automatisch“ passt sich dem Gerät an.",
+          "In ⚙ at the outside & surroundings: how much this device draws. “Automatic” suits itself to the device.")
+    r.click("#settingsBtn")
+    r.wait(800)
+    r.click("#sgNav button[data-group=outside]")
+    r.wait(600)
+    r.move("#setWxFx")
+    r.wait(2200)
+    r.say("„Regentropfen auf der Scheibe“: keine, wenige, normal oder viele.", "“Raindrops on the glass”: none, a few, normal or many.")
+    r.move("#setWxGlass")
+    r.loc("#setWxGlass").select_option("more")
+    r.wait(1600)
+    r.key("Escape")
+    r.wait(3000)
+
+
+@clip("sun-place", "start",
+      {"de": "Die Sonne steht, wo sie wirklich steht", "en": "The sun stands where it really is"},
+      {"de": "Scheint draußen die Sonne, steht sie auch hinter deinem Haus am Himmel, nach Uhrzeit, deinem Ort und Norden im Plan. Dreh das Haus, und sie "
+             "wandert über den Himmel; das Haus verdeckt sie.",
+       "en": "When the sun shines outside, it stands in the sky behind your house too, by the hour, your place and the north of the plan. Turn the house and "
+             "it moves across the sky; the house hides it."},
+      "Sonne Sonnenstand Sonnenstrahlen Norden Abendsonne Himmel sun position sunbeams north evening sun sky",
+      sky="19:00", query="mode=live&weather=sunny&skydate=2026-06-28&wxfx=full")
+def _(r):
+    r.say("Ein Sommerabend um 19 Uhr: die Sonne steht hinter dem Haus.", "A summer evening at 7 pm: the sun stands behind the house.")
+    r.wait(2500)
+    r.poster()
+    r.say("Dreh das Haus: sie wandert über den Himmel, genau in der richtigen Richtung.", "Turn the house: it moves across the sky, in just the right direction.")
+    r.drag(1060, 430, 960, 430, ms=2600)
+    r.wait(2200)
