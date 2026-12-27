@@ -1532,6 +1532,8 @@ body.low .skyChip { -webkit-backdrop-filter: none; backdrop-filter: none; backgr
 #wxFall.snow i { animation-duration: 7s; }
 #wxFall.snow.heavy i { animation-duration: 5s; }
 #wxFall.still i { animation: none; }
+#wxFall.drawn i { display: none; }                     /* drawn by weatherfxui.js instead of the pattern */
+#wxFall canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 @keyframes wxFall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 256px, 0); } }
 
 /* ---- Energy flow as a picture (#420, energyflowui.js): in the stack at the top right, live and edit mode; phones too, smaller (#442) ---- */

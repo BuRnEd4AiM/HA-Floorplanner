@@ -2725,4 +2725,9 @@ export default {
   'roof.mainNoDelete': 'Il tetto principale appartiene al piano «Tetto»: sparisce solo con il piano (Gestisci piano → Elimina piano). Canc elimina gli altri tetti e le pensiline.',
   'room.loftCeiling': '🧱 Una stanza al piano del tetto è anche il soffitto del piano sotto (ad es. un solaio sopra la mansarda): viene tagliata dove incontra le falde. Ciò che non disegni resta aperto fino al tetto; una botola: «Apertura nel pavimento».',
   'set.symbols': 'Simboli', 'set.symbols.emoji': 'Emoji', 'set.symbols.icons': 'Icone',
+  'set.wxFx': 'Effetti meteo su questo dispositivo', 'set.wxFx.auto': 'Automatico (in base al dispositivo)', 'set.wxFx.full': 'Completi',
+  'set.wxFx.light': 'Leggeri (meno gocce, 30 fotogrammi/s)', 'set.wxFx.simple': 'Semplici (solo un motivo di pioggia e neve)', 'set.wxFx.off': 'Disattivati',
+  'set.wxGlass': 'Gocce di pioggia sul vetro', 'set.wxGlass.off': 'Nessuna', 'set.wxGlass.less': 'Poche', 'set.wxGlass.normal': 'Normale',
+  'set.wxGlass.more': 'Molte',
+  'set.wxFxHint': 'Vale solo per questo dispositivo/browser e segue l’entità meteo: pioggia e gocce sul vetro, neve, grandine, nebbia, raggi di sole, foglie nella tempesta, lampi tra le nuvole. «Automatico» usa la versione leggera su telefoni e tablet e riduce da solo quando il dispositivo non ce la fa.',
 };

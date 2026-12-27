@@ -2676,4 +2676,9 @@ export default {
   'roof.mainNoDelete': 'Dach główny należy do piętra „Dach”: znika tylko razem z piętrem (Zarządzaj piętrami → Usuń piętro). Del usuwa inne dachy i daszki.',
   'room.loftCeiling': '🧱 Pomieszczenie na piętrze dachu jest też stropem nad piętrem poniżej (np. strych nad poddaszem): jest przycinane tam, gdzie styka się z połaciami. Czego nie narysujesz, zostaje otwarte aż pod dach; właz: „Otwór w stropie”.',
   'set.symbols': 'Symbole', 'set.symbols.emoji': 'Emoji', 'set.symbols.icons': 'Ikony',
+  'set.wxFx': 'Efekty pogody na tym urządzeniu', 'set.wxFx.auto': 'Automatycznie (dopasowane do urządzenia)', 'set.wxFx.full': 'Pełne',
+  'set.wxFx.light': 'Oszczędne (mniej kropli, 30 klatek/s)', 'set.wxFx.simple': 'Proste (tylko wzór deszczu i śniegu)', 'set.wxFx.off': 'Wyłączone',
+  'set.wxGlass': 'Krople deszczu na szybie', 'set.wxGlass.off': 'Brak', 'set.wxGlass.less': 'Mało', 'set.wxGlass.normal': 'Normalnie',
+  'set.wxGlass.more': 'Dużo',
+  'set.wxFxHint': 'Dotyczy tylko tego urządzenia/tej przeglądarki i zależy od encji pogody: deszcz i krople na szybie, śnieg, grad, mgła, promienie słońca, liście podczas wichury, błyskawice w chmurach. „Automatycznie” wybiera na telefonach i tabletach wersję oszczędną i samo ogranicza efekty, gdy urządzenie nie nadąża.',
 };

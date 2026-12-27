@@ -2736,4 +2736,9 @@ export default {
   'roof.mainNoDelete': 'El tejado principal pertenece a la planta «Tejado»: solo se va con la planta (Gestionar planta → Eliminar planta). Supr borra los demás tejados y marquesinas.',
   'room.loftCeiling': '🧱 Una habitación en la planta del tejado es también el techo de la planta de abajo (p. ej. un desván sobre el ático): se corta donde toca los faldones. Lo que no dibujes queda abierto hasta el tejado; una trampilla: «Hueco en el suelo».',
   'set.symbols': 'Símbolos', 'set.symbols.emoji': 'Emojis', 'set.symbols.icons': 'Iconos',
+  'set.wxFx': 'Efectos del tiempo en este dispositivo', 'set.wxFx.auto': 'Automático (según el dispositivo)', 'set.wxFx.full': 'Completos',
+  'set.wxFx.light': 'Ligeros (menos gotas, 30 imágenes/s)', 'set.wxFx.simple': 'Sencillos (solo un patrón de lluvia y nieve)', 'set.wxFx.off': 'Desactivados',
+  'set.wxGlass': 'Gotas de lluvia en el cristal', 'set.wxGlass.off': 'Ninguna', 'set.wxGlass.less': 'Pocas', 'set.wxGlass.normal': 'Normal',
+  'set.wxGlass.more': 'Muchas',
+  'set.wxFxHint': 'Solo para este dispositivo/navegador y según la entidad del tiempo: lluvia y gotas en el cristal, nieve, granizo, niebla, rayos de sol, hojas en la tormenta, relámpagos en las nubes. «Automático» usa la versión ligera en móviles y tabletas y baja por sí solo cuando el dispositivo no da abasto.',
 };
