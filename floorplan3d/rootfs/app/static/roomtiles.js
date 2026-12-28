@@ -57,7 +57,7 @@ export function roomSummary(room, f, ctx) {
   const lit = lights.filter((id) => ctx.isOn(id));
   const rgbOf = lit.map((id) => ctx.states[id]?.rgb).find((c) => Array.isArray(c) && c.length === 3) || null;
   const open = roomOpenings(room, f).filter((o) => o.type === 'window' && ctx.openingEntities(o).some((e) => ctx.isOpen(e))).length;
-  const someone = occupied(room, f, ctx.isOn, pointInPoly)
+  const someone = occupied(room, f, ctx.isOn, pointInPoly, ctx.states)
     || [...ids].some((id) => id.startsWith('binary_sensor.') && PRESENCE_DC.has(ctx.states[id]?.dc) && ctx.states[id]?.state === 'on')
     || [...ids].some((id) => /^binary_sensor\..*(praesenz|presence|bewegung|motion|occupancy)/.test(id) && ctx.states[id]?.state === 'on');
   return { temp: roomReading(ids, ctx.states, 'temp', ctx.partOf, sourceOf(room, 'temp')), lights: lit.length, rgb: rgbOf, open, occupied: someone,   // its own source (#705)

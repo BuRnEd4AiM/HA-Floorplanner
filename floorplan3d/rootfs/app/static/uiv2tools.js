@@ -61,7 +61,7 @@ export function initUiV2Tools(ctx) {
         for (const r of s.rows) {
           const ok = all || matches(query, rowText(r));
           r.classList.toggle('v2Miss', !ok);
-          if (ok && !all) { hit = true; n++; }
+          if (ok && !all) { hit = true; n++; if (r.tagName === 'DETAILS') r.open = true; }
         }
         if (all) n++;
         if (s.sec) { s.sec.classList.toggle('v2Miss', !hit); if (hit) { s.bd.hidden = false; s.sec.classList.add('open'); } }

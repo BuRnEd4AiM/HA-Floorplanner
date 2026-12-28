@@ -287,7 +287,7 @@ API: `POST /api/import` · `GET /api/export/property` · `GET /api/import/schema
 - **Home Assistant details**: ⓘ opens HA's own dialog with history, logbook and settings for any placed entity
 - **Auto placement**: one click puts all entities of a room's HA area where they belong (lights under the ceiling, switch by the door, contacts on doors/windows)
 - **Open windows and doors**: windows tilt open in 3D, **each pane of a double or triple window can have its own sensor**, an *n open* pill shows the overall state
-- **Presence**: people (`person`, `device_tracker`) and presence / motion sensors appear as a glowing figure while they are home; room pills show a dot when somebody is in the room
+- **Presence**: people (`person`, `device_tracker`) and presence / motion sensors appear as a glowing figure while they are home; room pills show a dot when somebody is in the room. Radar sensors that report X / Y coordinates (e.g. the LD2450) show up to three people right where they are, walking along
 - **Heat and humidity views**: rooms are coloured by temperature or humidity
 - **Power as a picture**: press *Power* (*Strom*) and the card *Power now* shows sun, grid, battery and house with flowing dots, plus the water, gas and heat meters; cables with flowing dots run between the power devices in the house. In the power editor the tab **⚡ Rechnung**: which sensor is grid, solar, battery, house and room, signs, and the calculation live with a check that it adds up
 - **Home Assistant areas**: entities are grouped by your areas and assigned automatically; a room takes its name from an area (or an own name), rooms called like an area are linked in one click

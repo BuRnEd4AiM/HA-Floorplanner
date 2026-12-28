@@ -29,6 +29,7 @@ import { stackFields } from './openingstackui.js';
 import { roomSourceFields } from './roomsourceui.js';
 import { noWatchField } from './nowatchui.js';
 import { wellFields } from './lightwellui.js';
+import { radarFields } from './radarfields.js';
 import { porchDoorFields, porchFields } from './porchroofui.js';
 
 /** the title of the panel for a selection: the opening's type, the stair's type or the kind of object */
@@ -483,9 +484,11 @@ export function initProps(ctx) {
     mark(body, 'tilt');
     const angle = (key) => inp('number', it[key] || 0, (v) => { const a = ((+v % 360) + 360) % 360; if (a) it[key] = a; else delete it[key]; }, { step: 15 });
     body.append(field(t('prop.tiltX'), angle('tiltX')), field(t('prop.tiltZ'), angle('tiltZ')));
-    const cm = document.createElement('input'); cm.type = 'checkbox'; cm.checked = !!it.mirror; cm.id = 'devMirror';
-    cm.addEventListener('change', () => { ctx.snapshot(); if (cm.checked) it.mirror = true; else delete it.mirror; ctx.changed(); });
-    body.append(field(t('prop.mirror'), cm));
+    if (it.type !== 'radar') {                                       // only turns the shape; next to „Swap left and right“ (radarfields.js) it misleads
+      const cm = document.createElement('input'); cm.type = 'checkbox'; cm.checked = !!it.mirror; cm.id = 'devMirror';
+      cm.addEventListener('change', () => { ctx.snapshot(); if (cm.checked) it.mirror = true; else delete it.mirror; ctx.changed(); });
+      body.append(field(t('prop.mirror'), cm));
+    }
     mark(body, 'look');
     if (variantChoices(it.type)) variantField(body, it);
     if (finishChoices(it.type)) finishField(body, it);
@@ -514,7 +517,8 @@ export function initProps(ctx) {
     if (it.type === 'tv_arm') tvArmProps(body, it);
     if (ctx.power().isType(it.type)) ctx.power().deviceProps(body, it);
     mark(body, 'entity');
-    body.append(pickerField(t(it.type === 'ledring' ? 'ring.main' : 'prop.entity'), ctx.entityPicker(pickFrom(entities), ctx.roomAt(it.x, it.z), it.entity || '', (v) => { ctx.snapshot(); it.entity = v; ctx.changed(); })));
+    if (it.type === 'radar') radarFields({ t, field, inp, lenInput, pickerField, mark, pickFrom, picker: ctx.entityPicker, entities, room: ctx.roomAt(it.x, it.z), snapshot: ctx.snapshot, changed: ctx.changed, render }, body, it);   // its targets instead of one entity
+    else body.append(pickerField(t(it.type === 'ledring' ? 'ring.main' : 'prop.entity'), ctx.entityPicker(pickFrom(entities), ctx.roomAt(it.x, it.z), it.entity || '', (v) => { ctx.snapshot(); it.entity = v; ctx.changed(); })));
     if (wantsLightColor(it)) lightColorField(body, it);
     if (zoneKeys(it.type, it).length) zoneFields(body, it);
     if (it.type === 'camera') {                                  // #69: field of view cone on the floor

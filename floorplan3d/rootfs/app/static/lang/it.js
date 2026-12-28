@@ -795,6 +795,7 @@ export default {
   'state.open': 'Aperta',
   'state.closed': 'Chiusa',
   'rp.light': 'LUCI',
+  'dev.radar': 'Sensore radar (X/Y)', 'radar.x': 'Obiettivo {n}: X (laterale)', 'radar.y': 'Obiettivo {n}: Y (distanza in avanti)', 'radar.more': 'Obiettivi 2 e 3', 'radar.swap': 'Scambia sinistra e destra', 'radar.hint': 'Per sensori di presenza che forniscono coordinate (ad es. LD2450). Scegliendo «Obiettivo 1: X» gli altri sensori vengono riconosciuti dal nome. Ruota il sensore in modo che il cono punti nella stanza. Se la figura va dalla parte sbagliata, scambia sinistra e destra.',
   'cam.fov': 'Angolo di visione (°, 0 = nessun cono)',
   'cam.range': 'Portata',
   'cam.motionSensor': 'Sensore di movimento (il cono diventa rosso)',

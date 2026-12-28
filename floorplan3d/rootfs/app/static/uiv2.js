@@ -234,6 +234,7 @@ export function summary(pk, key, it, h = {}) {
     if (key === 'look') return it.look && (it.look.leaf || it.look.frame) ? ['v2.sum.ownColors', {}] : ['v2.sum.houseColors', {}];   // #754
   }
   if (pk === 'device') {
+    if (key === 'entity' && it.type === 'radar') return it.targets?.length ? ['v2.sum.is', { x: ent(it.targets[0].x || it.targets[0].y) }] : ['v2.sum.noEntity', {}];
     if (key === 'entity') return it.entity ? ['v2.sum.is', { x: ent(it.entity) }] : ['v2.sum.noEntity', {}];
     if (key === 'place') return ['v2.sum.place', { x: len(it.x), z: len(it.z), r: Math.round(it.rot || 0), y: len(it.y || 0) }];
     if (key === 'dsize') return it.scale && it.scale !== 1 ? ['v2.sum.scale', { k: +(+it.scale).toFixed(2) }] : null;

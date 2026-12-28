@@ -870,3 +870,8 @@ t("no-watch",
   "don't watch ignore hide not relevant offline go away error top right someone else's flat tenant landlord two-family house "
   "apartment building granny flat neighbour upstairs not mine only drawn no entity lamp without entity how do I get rid of offline bell crossed out muted "
   "watch again undo where do I find edit mode sign grey icon change the battery warning turn off battery low alert home battery house check ignore battery")
+t("radar",
+  "Präsenzmelder mit Koordinaten Anwesenheitsmelder mmWave Millimeterwelle LD2450 ESPHome ESP32 Position im Raum wo ist jemand Person läuft mit "
+  "Figur bewegt sich verfolgen Tracking X Y Ziel Radarsensor falsche Seite spiegeln Sichtbereich",
+  "presence sensor with coordinates mmWave millimetre wave LD2450 ESPHome ESP32 position in the room where is somebody person walks along "
+  "figure moves tracking X Y target radar sensor wrong side mirror field of view")

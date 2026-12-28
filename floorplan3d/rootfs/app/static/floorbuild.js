@@ -428,6 +428,10 @@ export function initFloorBuild(ctx) {
         g.add(cone);
         ctx.pickables.push(cone);
       }
+      if (d.type === 'radar' && !ghost) {                             // the people it sees, and in the editor what it can see (radarui.js)
+        const cone = ctx.radar.add(g, d, { lift: (x, z) => up.device({ type: 'presence', x, z }), shows: (x, z) => !iso || deviceInIso(iso, x, z, f.rooms) });
+        if (cone) { cone.position.y += lift; g.add(cone); ctx.pickables.push(cone); }
+      }
       if (label) {
         const sp = ctx.textSprite('…', { size: 30, scaleX: 1.5, scaleY: 0.375, pill: true });
         const ly = (d.y || 0) + 0.3 + 0.2 * (d.scale || 1);

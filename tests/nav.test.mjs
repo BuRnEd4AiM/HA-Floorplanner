@@ -54,4 +54,7 @@ test('occupied: a presence device inside the room that is on', () => {
   assert.equal(N.occupied(room, f, (e) => e === 'person.a', inside), true);
   assert.equal(N.occupied(room, f, (e) => e === 'person.b', inside), false);
   assert.equal(N.occupied(room, fl({ devices: [{ type: 'lamp', entity: 'light.x', x: 1, z: 1 }] }), () => true, inside), false);
+  const radar = fl({ devices: [{ type: 'radar', x: 5, z: 2, rot: 270, targets: [{ x: 'sensor.x', y: 'sensor.y' }] }] }), at = (y) => ({ 'sensor.x': { state: '0' }, 'sensor.y': { state: String(y) } });
+  assert.equal(N.occupied(room, radar, () => false, inside, at(3000)), true);          // the sensor hangs next door, the person is in here
+  assert.equal(N.occupied(room, radar, () => false, inside, at(500)), false);
 });

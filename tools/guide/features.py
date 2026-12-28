@@ -271,5 +271,7 @@ f("dormerlooks", "edit", "Gauben mit eigener Farbe und Deckung (z. B. Blech bei 
   "Dormers with their own colour and cover (e.g. sheet metal on a red tiled roof), cheeks and front like the facade or in sheet metal; for all dormers or one by one", ["dormer-looks"], since="5.38.0")
 f("doorshutter", "edit", "🎚 Rollläden an Türen (Schiebetür, Terrassentür), auch zwei oder drei nebeneinander mit eigenem Motor; die Karte mit „Alle · 1 · 2“",
   "🎚 Roller shutters on doors (sliding door, patio door), also two or three side by side with a motor each; the card with “All · 1 · 2”", ["door-shutter"], since="5.27.0")
+f("radar", "live", "📡 Radar-Präsenzmelder mit X/Y-Koordinaten (LD2450): bis zu drei Personen laufen als Figuren im Plan mit, der Raum gilt als belegt",
+  "📡 Radar presence sensors with X/Y coordinates (LD2450): up to three people walk along in the plan as figures, the room counts as occupied", ["radar"])
 f("nowatch", "live", "🔕 Nicht überwachen: Geräte, Türen, Fenster oder eine ganze Etage nur gezeichnet (fremde Wohnung), nie offline, keine Batterie-Warnung",
   "🔕 Don’t watch: devices, doors, windows or a whole floor only drawn (someone else’s flat), never offline, no battery warning", ["no-watch"], since="5.27.0")

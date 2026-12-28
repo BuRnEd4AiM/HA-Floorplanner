@@ -143,6 +143,7 @@ const layout = {
       { id: 'd17', type: 'desk',       x: 8.6, z: 6.0,  y: 0,    rot: 90,  scale: 1,   name: 'Schreibtisch',    entity: '' },
       { id: 'p1',  type: 'presence',   x: 4.4, z: 3.6, y: 0,    rot: 0,   scale: 1,   name: 'Anna',            entity: 'person.anna' },
       { id: 'p2',  type: 'presence',   x: 8.9, z: 5.1, y: 0,    rot: 0,   scale: 1,   name: 'Büro Anwesenheit', entity: 'binary_sensor.buero_praesenz' },
+      { id: 'rad1', type: 'radar',     x: 9.88, z: 1.35, y: 1.8, rot: 270, scale: 1,   name: 'Radar Küche', targets: [1, 2, 3].map((n) => ({ x: `sensor.radar_kueche_target_${n}_x`, y: `sensor.radar_kueche_target_${n}_y` })), range: 5 },   // somebody walks in the kitchen (walkRadar)
       { id: 'p3',  type: 'presence',   x: 7.5, z: 3.2, y: 0,    rot: 0,   scale: 1,   name: 'Max',             entity: 'person.max' },
       { id: 'd22', type: 'ledring',    x: 5, z: 5.75, y: 2.5, rot: 0, scale: 1, name: 'Voute Schlafzimmer', entity: 'light.voute_bett', room: 'r4', inset: 0.15, closed: true,
         pts: [[-1.85, -1.1], [1.85, -1.1], [1.85, 1.1], [-1.85, 1.1]], segs: [{}, { entity: 'light.voute_fenster' }, {}, { entity: 'light.voute_fenster' }] },
@@ -338,6 +339,7 @@ const entities = {
   'device_tracker.lena_fritz': { name: 'Lenas Handy (FRITZ!Box)', state: 'not_home' },
   'device_tracker.max_handy': { name: 'Max Handy', state: 'not_home' },
   'device_tracker.max_fritz': { name: 'Max Handy (FRITZ!Box)', state: 'not_home' },
+  ...Object.fromEntries([1, 2, 3].flatMap((n) => ['x', 'y'].map((k) => [`sensor.radar_kueche_target_${n}_${k}`, { name: `Radar Küche Ziel ${n} ${k.toUpperCase()}`, state: '0', unit: 'mm' }]))),
   'binary_sensor.buero_praesenz': { name: 'Büro Anwesenheit', state: 'on' },
   'light.buero':             { name: 'Büro Licht',             state: 'on', rgb: [255, 226, 110], kmin: 2700, kmax: 6500 },
   'light.voute_bett':        { name: 'Voute Bettseite',        state: 'on', rgb: [190, 80, 255], brightness: 60 },
@@ -936,6 +938,12 @@ const DEMO_METERS = {
   plugs: { 'sensor.fernseher_kwh': 'switch.steckdose_fernseher', 'sensor.buero_pc_kwh': 'switch.steckdose_buero_pc' },   // 🔌 Stromfresser: the switch of each device's plug
   levels: ['sensor.batterie_ladung'],                         // the charge of the battery in the energy dashboard (stat_soc, #515)
 };
+/** the radar sensor in the kitchen: somebody walks to and fro between the counter and the table, half a minute each round */
+function walkRadar() {
+  const a = (Date.now() / 30000) * 2 * Math.PI;
+  entities['sensor.radar_kueche_target_1_x'].state = String(Math.round(100 * Math.sin(2 * a)));
+  entities['sensor.radar_kueche_target_1_y'].state = String(Math.round(1600 + 800 * Math.sin(a)));
+}
 const wobble = (a, b) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return x - Math.floor(x); };
 /** one day of the made-up house, hour by hour: what the meters count (kWh, gas and water in m³) */
 function demoDay(day) {
@@ -1268,6 +1276,7 @@ export function installDemoBackend() {
       ]);
     }
     if (path === 'api/entities') {
+      walkRadar();
       Object.values(entities).filter((e) => e.group).forEach((g) => {     // a light group (#597): on while one of its lamps is, their mean brightness
         const on = g.group.map((m) => entities[m]).filter((m) => m?.state === 'on');
         Object.assign(g, { state: on.length ? 'on' : 'off', members: g.group, brightness: on.length ? Math.round(on.reduce((a, m) => a + (m.brightness ?? 100), 0) / on.length) : null,

@@ -3,8 +3,8 @@
  * tests/pickrules.test.mjs), the picking itself (the ray into the scene) is in picking.js. */
 
 /** device types without a hit box in the live mode: a presence figure only shows who is home; a sensor (temperature, humidity, CO₂ ...) only
- *  shows a value, which the room and the overviews show too (#236) */
-export const LIVE_NO_TAP = new Set(['presence', 'sensor']);
+ *  shows a value, which the room and the overviews show too (#236); a radar sensor shows its figures (radarui.js) */
+export const LIVE_NO_TAP = new Set(['presence', 'sensor', 'radar']);
 
 /** true when a hit object (its userData: kind, cone ...) of a device of `type` is ignored by a tap in the live mode:
  *  doors and windows (but the ball of a window's roller shutter, #331), the field-of-view cone of a camera (only the camera itself can be

@@ -30,6 +30,7 @@ import { initRail2d } from './rail2d.js';
 import { guideOnGrid, guideLines } from './drawguide.js';
 import { splitSide, dropCorner } from './railsides.js';
 import { markedNoWatch } from './nowatch.js';
+import { radarTargets, RADAR } from './radar.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const C = {
@@ -54,7 +55,7 @@ const FOOT = {
   sink: { w: 1.2, d: 0.6 }, island: { w: 1.9, d: 1.0 }, microwave: { w: 0.46, d: 0.35 }, mirror: { w: 0.62, d: 0.05 }, towelrad: { w: 0.5, d: 0.06 },
   doublebasin: { w: 1.2, d: 0.5 }, bed_single: { w: 0.95, d: 2.0 }, nightstand: { w: 0.45, d: 0.4 }, dresser: { w: 1.2, d: 0.5 }, crib: { w: 0.7, d: 1.3 },
   monitor: { w: 0.62, d: 0.37 }, officechair: { r: 0.3 }, printer: { w: 0.45, d: 0.35 }, pendant: { r: 0.2 }, walllamp: { r: 0.1 }, spot: { r: 0.06 },
-  radiator: { w: 0.95, d: 0.1 }, boiler: { r: 0.25 }, camera: { r: 0.06 }, speaker: { w: 0.2, d: 0.2 }, vacuum: { r: 0.17 }, smoke: { r: 0.06 }, router: { w: 0.2, d: 0.14 }, presence: { r: 0.25 },
+  radiator: { w: 0.95, d: 0.1 }, boiler: { r: 0.25 }, camera: { r: 0.06 }, speaker: { w: 0.2, d: 0.2 }, vacuum: { r: 0.17 }, smoke: { r: 0.06 }, router: { w: 0.2, d: 0.14 }, presence: { r: 0.25 }, radar: { w: 0.12, d: 0.06 },
   picture: { w: 0.6, d: 0.06 }, tv_wall: { w: 1.25, d: 0.06 }, tv_arm: { w: 1.23, d: 0.08 },
   door: { w: 0.95, d: 0.1 }, window: { w: 1.2, d: 0.1 },
 };
@@ -657,13 +658,19 @@ export function createPlan(ctx) {
 
     /* cameras: the field of view as a wedge (red while the motion sensor reports movement) */
     f.devices.forEach((d) => {
-      if (d.type !== 'camera' || (d.fov ?? 90) <= 0) return;
-      const fov = Math.max(10, Math.min(180, d.fov ?? 90)), range = Math.max(0.5, d.range ?? 4), r = (d.rot || 0) * Math.PI / 180, half = fov * Math.PI / 360, n = Math.max(6, Math.round(fov / 6));
+      const radar = d.type === 'radar', fov0 = d.fov ?? (radar ? RADAR.fov : 90);
+      if ((d.type !== 'camera' && !(radar && !live)) || fov0 <= 0) return;   // a radar sensor's only in the editor
+      const fov = Math.max(10, Math.min(180, fov0)), range = Math.max(0.5, d.range ?? (radar ? RADAR.range : 4)), r = (d.rot || 0) * Math.PI / 180, half = fov * Math.PI / 360, n = Math.max(6, Math.round(fov / 6));
       let path = `M${sx(d.x).toFixed(1)},${sy(d.z).toFixed(1)}`;
       for (let i = 0; i <= n; i++) { const a = r - half + (2 * half * i) / n; path += `L${sx(d.x + Math.sin(a) * range).toFixed(1)},${sy(d.z + Math.cos(a) * range).toFixed(1)}`; }
       const motion = !!d.motionEntity && isOn(d.motionEntity), col = motion ? '#ff3a3a' : C.accent;
       o += `<path d="${path}Z" fill="${col}" fill-opacity="${motion ? 0.3 : 0.13}" stroke="${col}" stroke-opacity=".6" stroke-width="1" style="pointer-events:none"/>`;
     });
+
+    /* the people a radar sensor sees (radar.js) */
+    if (!ctx.powerMode?.()) f.devices.forEach((d) => radarTargets(d, ctx.states()).forEach((p) => {
+      o += `<circle class="radarDot" data-id="${esc(d.id)}" cx="${sx(p.x).toFixed(1)}" cy="${sy(p.z).toFixed(1)}" r="${(0.2 * s).toFixed(1)}" fill="rgba(80,255,170,.55)" stroke="#50ffaa" stroke-width="1.4" pointer-events="none"/>`;
+    }));
 
     /* devices */
     const devs = [...f.devices].sort((a, b) => (FLAT.has(a.type) ? -1 : 0) - (FLAT.has(b.type) ? -1 : 0));

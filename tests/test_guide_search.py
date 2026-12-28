@@ -18,6 +18,9 @@ import make_guide as mg  # noqa: E402
 
 # (what is typed, language of the page, the clip that must be among the first three; several ids: one of them)
 QUERIES = [
+    ("Präsenzmelder mit Koordinaten", "de", "radar"),
+    ("LD2450", "de", "radar"),
+    ("where is somebody in the room", "en", "radar"),
     ("Regentropfen auf der Scheibe", "de", "weather-effects"),      # 5.44.0: Wettereffekte (#870)
     ("Wettereffekte ausschalten", "de", "weather-effects"),
     ("raindrops on the glass", "en", "weather-effects"),

@@ -94,6 +94,7 @@ export const DEVICE_TYPES = {
   smoke:      { label: 'Rauchmelder',  y: 2.55 },
   router:     { label: 'Router',       y: 1.0 },
   presence:   { label: 'Anwesenheit',  y: 0 },
+  radar:      { label: 'Radar-Melder', y: 1.5 },
   inverter:   { label: 'Wechselrichter', y: 1.2 },
   powermeter: { label: 'Stromzähler',  y: 1.4 },
   solarpanel: { label: 'Solarpanel',   y: 0 },
@@ -132,7 +133,7 @@ export const CATEGORIES = {
   wellness: [], fitness: [], bar: [], cinema: [], climate: [], // sauna, fitness, the bar, the home cinema, air conditioners and fans (leisure.js)
   vehicles: [], workshop: [], garage: [],                       // cars, campers, bikes; the workshop; carports, bins, garden tools (garage.js)
   lighting: LAMP_TYPES,                                         // the lamps (lamplight.js: a lamp on a relay lights the room like any lamp, #367)
-  smart:   ['switch', 'sensor', 'thermostat', 'radiator', 'boiler', 'camera', 'speaker', 'vacuum', 'smoke', 'router', 'presence', 'watermeter', 'gasmeter', 'heatmeter'],
+  smart:   ['switch', 'sensor', 'thermostat', 'radiator', 'boiler', 'camera', 'speaker', 'vacuum', 'smoke', 'router', 'presence', 'radar', 'watermeter', 'gasmeter', 'heatmeter'],
   power:   ['houseentry', 'fusebox', 'powermeter', 'inverter', 'solarpanel', 'battery', 'wallbox'],
   outdoor: ['tree', 'bush', 'lawn', 'terrace', 'path', 'pool', 'fence', 'car', 'bridge', 'steps', 'porchroof'],
   decor:   ['picture'],
@@ -532,6 +533,8 @@ Object.assign(builders, {
     g.add(new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 12), glow).translateY(1.55));   // head
     g.userData.glow = [glow];
   },
+  radar(g) {                   // a radar presence sensor (radar.js): a small white box with its dark window
+    g.add(box(0.09, 0.12, 0.035, std('#eef0f2'), 0, 0, 0)); g.add(box(0.06, 0.045, 0.006, std('#23282e'), 0, 0.045, 0.019)); },
   inverter(g) {                // wall box with a status light (on = producing / has a state)
     const led = glowMat(0x7dff9a); g.userData.glow = [led];
     g.add(box(0.45, 0.35, 0.16, std('#e9ecef'), 0, 0, 0)); g.add(box(0.3, 0.05, 0.01, std('#2a2f36'), 0, 0.08, 0.085));

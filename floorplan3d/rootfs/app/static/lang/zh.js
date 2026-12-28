@@ -1079,6 +1079,7 @@ export default {
   'state.open': '开着',
   'state.closed': '关着',
   'rp.light': '灯光',
+  'dev.radar': '雷达传感器 (X/Y)', 'radar.x': '目标 {n}：X（横向）', 'radar.y': '目标 {n}：Y（前方距离）', 'radar.more': '目标 2 和 3', 'radar.swap': '左右互换', 'radar.hint': '适用于提供坐标的存在传感器（例如 LD2450）。选择“目标 1：X”后，其他传感器会按名称自动识别。请旋转传感器，使扇形朝向房间。如果人形走向错误的一侧，请左右互换。',
   'cam.fov': '视野（°，0 = 无扇形）',
   'cam.range': '探测距离',
   'cam.motionSensor': '移动传感器（扇形变红）',

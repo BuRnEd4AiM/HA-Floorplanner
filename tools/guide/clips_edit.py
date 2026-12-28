@@ -2667,3 +2667,44 @@ def _(r):
     r.wait(1600)
     r.key("Escape")
     r.wait(500)
+
+
+def kitchen_close(r):
+    """prep: only the kitchen, close up (its tile in the live mode), then back to editing"""
+    pg = r.pg
+    pg.click("#modeSwitch [data-mode=live]")
+    pg.wait_for_timeout(1000)
+    pg.click("#roomTiles [data-room=r2]")
+    pg.wait_for_timeout(1500)
+    pg.click("#modeSwitch [data-mode=edit]")
+    pg.wait_for_timeout(1000)
+
+
+@clip("radar", "edit",
+      {"de": "📡 Radar-Melder: Personen laufen im Plan mit", "en": "📡 Radar sensor: people walk along in the plan"},
+      {"de": "Ein Präsenzmelder mit X-/Y-Koordinaten (z. B. LD2450) zeigt bis zu drei Personen dort, wo sie gerade sind.",
+       "en": "A presence sensor with X / Y coordinates (e.g. LD2450) shows up to three people right where they are."},
+      "Radar Präsenzmelder Koordinaten LD2450 mmWave Person Position presence sensor coordinates person position",
+      query="mode=edit", prep=kitchen_close, both=True)
+def _(r):
+    r.say("Der Radar-Melder hängt hier in der Küche an der Wand. Der Kegel zeigt, was er sieht.",
+          "The radar sensor hangs on the kitchen wall here. The cone shows what it sees.")
+    r.js("window.__fp.select('device', 'rad1')")
+    r.wait(3200)
+    r.sec("entity")
+    r.say("„Ziel 1: X“ wählen: die übrigen Sensoren werden am Namen erkannt.", "Choose “Target 1: X”: the other sensors are found by their names.")
+    r.js("document.getElementById('radarX1').scrollIntoView({ block: 'center', behavior: 'smooth' })")
+    r.wait(800)
+    r.move("#radarX1")
+    r.wait(2200)
+    r.sec("special")
+    r.say("Läuft die Figur zur falschen Seite: „Links und rechts tauschen“.", "If the figure walks to the wrong side: “Swap left and right”.")
+    r.js("document.getElementById('radarSwap').scrollIntoView({ block: 'center', behavior: 'smooth' })")
+    r.wait(800)
+    r.move("#radarSwap")
+    r.wait(2200)
+    r.say("Live läuft die Figur mit, und der Raum gilt als belegt.", "Live the figure walks along, and the room counts as occupied.")
+    r.click("#modeSwitch [data-mode=live]")
+    r.wait(6000)
+    r.poster()
+    r.wait(4000)

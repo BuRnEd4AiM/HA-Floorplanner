@@ -795,6 +795,7 @@ export default {
   'state.open': 'Open',
   'state.closed': 'Dicht',
   'rp.light': 'LAMPEN',
+  'dev.radar': 'Radarsensor (X/Y)', 'radar.x': 'Doel {n}: X (zijwaarts)', 'radar.y': 'Doel {n}: Y (afstand vooruit)', 'radar.more': 'Doelen 2 en 3', 'radar.swap': 'Links en rechts omwisselen', 'radar.hint': 'Voor aanwezigheidssensoren die coördinaten geven (bijv. LD2450). Met “Doel 1: X” worden de andere sensoren aan hun naam herkend. Draai de sensor zo dat de kegel de kamer in wijst. Loopt de figuur naar de verkeerde kant, wissel dan links en rechts om.',
   'cam.fov': 'Kijkhoek (°, 0 = geen kegel)',
   'cam.range': 'Bereik',
   'cam.motionSensor': 'Bewegingssensor (kegel wordt rood)',
