@@ -37,3 +37,13 @@ test('a radiator without an entity is not "unlinked" (it is often just drawn)', 
   const layout = { floors: [{ rooms: [], walls: [], devices: [{ id: 'r', type: 'radiator', x: 0, z: 0, entity: '' }] }] };
   assert.deepEqual(O.offlineDevices(env({ layout, catOf: () => 'smart' })), []);
 });
+test('a radar sensor: "unlinked" without its X / Y entities, one row when they are gone', () => {
+  const dev = { id: 'r', type: 'radar', x: 0, z: 0, name: 'Radar' }, targets = [1, 2].map((n) => ({ x: `sensor.t${n}_x`, y: `sensor.t${n}_y` }));
+  const list = (d, states) => O.offlineDevices(env({ states, layout: { floors: [{ rooms: [], walls: [], devices: [d] }] } })).map((x) => x.reason);
+  const all = (state) => Object.fromEntries(targets.flatMap((p) => [p.x, p.y]).map((e) => [e, { state }]));
+  assert.deepEqual(list(dev, {}), ['unlinked']);
+  assert.deepEqual(list({ ...dev, targets }, all('unavailable')), ['unavailable']);
+  assert.deepEqual(list({ ...dev, targets }, {}), ['missing']);
+  assert.deepEqual(list({ ...dev, targets }, all('0')), []);
+  assert.deepEqual(list({ ...dev, targets }, all('unknown')), []);          // ESPHome: nobody there yet
+});

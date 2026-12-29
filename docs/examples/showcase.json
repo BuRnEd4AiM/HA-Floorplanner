@@ -317,6 +317,7 @@
           { "type": "light",      "x": 1.75, "z": 1.5, "name": "Flurlicht", "entity": "light.flur" },
           { "type": "switch",     "x": 0.25, "z": 0.9, "rot": 90, "name": "Lichtschalter Flur", "entity": "switch.flur" },
           { "type": "presence",   "x": 3.3, "z": 0.5, "name": "Präsenzmelder Flur", "entity": "binary_sensor.flur_praesenz" },
+          { "type": "radar",      "x": 3.3, "z": 0.2, "y": 1.6, "name": "Radar Flur", "range": 5, "targets": [{ "x": "sensor.radar_flur_target_1_x", "y": "sensor.radar_flur_target_1_y" }] },
           { "type": "camera",     "x": 0.3, "z": 2.8, "rot": 135, "fov": 90, "range": 4, "name": "Kamera Flur",
             "entity": "camera.flur", "motionEntity": "binary_sensor.flur_bewegung" },
           { "type": "smoke",      "x": 2.8, "z": 2.5, "entity": "binary_sensor.rauchmelder_flur" },

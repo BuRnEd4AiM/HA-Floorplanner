@@ -1,5 +1,6 @@
 /* Navigation (#137, step 21): the floor pills and the room menu over the scene, the scroll arrows of that bar, the tablet's room button,
  * and the sizes the camera frames (a floor, the whole house, the centre of the walls). The pure part is tested in tests/nav.test.mjs. */
+import { radarTargets } from './radar.js';
 import { wallPieces } from './roomclip.js';
 
 /** centre and size (at least 4 m) of a set of [x, z] points; null when there are none */
@@ -41,9 +42,11 @@ export function navEntries(floors, floorIdx, houseMode) {
     ? floors.map((fl, fi) => ({ fl, fi })).reverse().flatMap(({ fl, fi }) => fl.rooms.filter((r) => r.name).map((r) => ({ r, fl, fi })))
     : (floors[floorIdx]?.rooms || []).filter((r) => r.name).map((r) => ({ r, fl: floors[floorIdx], fi: floorIdx }));
 }
-/** somebody is in this room: a person / presence device inside it reports home or on (isOn(entity)) */
-export function occupied(room, f, isOn, pointInPoly) {
-  return f.devices.some((d) => d.type === 'presence' && d.entity && isOn(d.entity) && pointInPoly(d.x, d.z, room.points));
+/** somebody is in this room: a person / presence device inside it reports home or on (isOn(entity)), or a radar sensor of the floor sees
+ *  somebody in it (radar.js, from states) */
+export function occupied(room, f, isOn, pointInPoly, states = {}) {
+  return f.devices.some((d) => (d.type === 'presence' && d.entity && isOn(d.entity) && pointInPoly(d.x, d.z, room.points))
+    || radarTargets(d, states).some((p) => pointInPoly(p.x, p.z, room.points)));
 }
 
 /** ctx: $, t, layout(), floorIdx(), houseMode(), focusedRoom(), settings(), tabletRoom(), isOn(entity), pointInPoly, switchFloor(i),
@@ -52,7 +55,7 @@ export function occupied(room, f, isOn, pointInPoly) {
 export function initNav(ctx) {
   const { $, t } = ctx;
   let navKey = '';
-  const isOccupied = (r, fl) => occupied(r, fl, ctx.isOn, ctx.pointInPoly);
+  const isOccupied = (r, fl) => occupied(r, fl, ctx.isOn, ctx.pointInPoly, ctx.states());
   const name = (f) => ctx.floorName?.(f) ?? f.name;                 // 🔕 before a floor left out of the watching, in the editor (#780)
   const offTip = (f) => (name(f) !== f.name ? t('nw.floorOff') : '');
 

@@ -795,6 +795,7 @@ export default {
   'state.open': 'Otwarte',
   'state.closed': 'Zamknięte',
   'rp.light': 'ŚWIATŁA',
+  'dev.radar': 'Czujnik radarowy (X/Y)', 'radar.x': 'Cel {n}: X (w bok)', 'radar.y': 'Cel {n}: Y (odległość do przodu)', 'radar.more': 'Cele 2 i 3', 'radar.swap': 'Zamień lewą i prawą stronę', 'radar.hint': 'Dla czujników obecności, które podają współrzędne (np. LD2450). Po wybraniu „Cel 1: X” pozostałe czujniki są rozpoznawane po nazwie. Obróć czujnik tak, aby stożek był skierowany do pokoju. Jeśli postać idzie w złą stronę, zamień lewą i prawą.',
   'cam.fov': 'Kąt widzenia (°, 0 = bez stożka)',
   'cam.range': 'Zasięg',
   'cam.motionSensor': 'Czujnik ruchu (stożek robi się czerwony)',

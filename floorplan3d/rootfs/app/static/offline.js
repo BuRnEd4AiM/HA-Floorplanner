@@ -41,12 +41,14 @@ export function offlineDevices(env) {
       if (unwatched(f, d)) return;
       const name = d.name || entities.find((e) => e.entity_id === d.entity)?.name || t(`dev.${d.type}`);
       const smart = SMART_CATS.has(env.catOf(d.type)) && !NOT_SMART.has(d.type);
-      if (smart && !d.entity && !(d.type === 'ledring' && ringEntities(d).length)) {   // a lamp or sensor without its Home Assistant entity
+      const radarX = d.type === 'radar' ? (d.targets || []).find((p) => p.x || p.y) : null;
+      if (smart && !d.entity && !radarX && !(d.type === 'ledring' && ringEntities(d).length)) {   // a lamp or sensor without its Home Assistant entity
         const room = f.rooms.find((r) => env.pointInPoly(d.x, d.z, r.points));
         out.push({ entity: '', reason: 'unlinked', since: null, floor: fi, kind: 'device', id: d.id, name, room: room?.name || '' });
       }
       add(d.entity, fi, 'device', d.id, name, d.x, d.z, f);
       add(d.ledEntity, fi, 'device', d.id, name, d.x, d.z, f);
+      if (radarX && states[radarX.x || radarX.y]?.state !== 'unknown') add(radarX.x || radarX.y, fi, 'device', d.id, name, d.x, d.z, f);   // one row for the sensor: its readings go together (radar.js); "unknown" is an empty room with ESPHome
       (d.leds || []).forEach((e) => add(e, fi, 'device', d.id, name, d.x, d.z, f));   // the LED zones of a piece with entities of their own (ledzones.js)
       if (d.type === 'ledring') ringEntities(d).forEach((e) => add(e, fi, 'device', d.id, name, d.x, d.z, f));
     });

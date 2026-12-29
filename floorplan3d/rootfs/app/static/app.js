@@ -35,6 +35,7 @@ import { initPhoneNav } from './phonenav.js';
 import { initPhoneStatus, PHONE_QUERY } from './phonestatus.js';
 import { initSafeArea } from './safearea.js';
 import { initCameras } from './cameras.js';
+import { initRadar } from './radarui.js';
 import { initFloorCards, columnZoom } from './floorcards.js';
 import { initFloorRail } from './floorrail.js';
 import { initHouses } from './houses.js';
@@ -522,7 +523,7 @@ const floorBuild = initFloorBuild({
   houseMode: () => houseMode, halfCut: () => halfCut, elev: (i) => elev(i), stairMesh: (...a) => stairTool.build(...a),
   cutawayInfo: (w, wg) => wallCutawayInfo(w, wg), openingHandle: (w, o, g) => makeOpeningHandle(w, o, g), cutawayWalls: () => cutawayWalls,
   makeModel: (...a) => makeModel(...a), setPicture: (m, d) => setPicture(m, d), placeSolar: (...a) => roofsUi.placeSolar(...a),
-  tapBalls, cams: { addCone: (d) => cams.addCone(d) }, labelSprites, modelLoaded: () => { applyStates(); refreshSelHelper(); },
+  tapBalls, cams: { addCone: (d) => cams.addCone(d) }, radar: { add: (...a) => radar.add(...a) }, labelSprites, modelLoaded: () => { applyStates(); refreshSelHelper(); },
   roomName: (f, id, sp) => roomLabels.nameSprite(f, id, sp),
 });
 function build() {
@@ -532,7 +533,7 @@ function build() {
   plan?.render();
   liveBatch.reset();                    // the parts back in the scene: clearGroup frees them
   clearGroup(world);
-  registry.clear(); pickables.length = 0; roofParts.clear(); labelSprites.clear(); tapBalls.clear(); offMarks.clear(); radio.clear(); cams.clear(); cutawayWalls = []; roofsUi.reset(); roomMeshes.clear(); openingHandles.clear(); alertsUi.pulses.length = 0; roomLabels.clear();
+  registry.clear(); pickables.length = 0; roofParts.clear(); labelSprites.clear(); tapBalls.clear(); offMarks.clear(); radio.clear(); cams.clear(); radar.clear(); cutawayWalls = []; roofsUi.reset(); roomMeshes.clear(); openingHandles.clear(); alertsUi.pulses.length = 0; roomLabels.clear();
   syncDormerWindows(layout.floors, roofList, elev, uid);   // dormer windows are real windows on the floor they belong to (dormerwin.js)
   const holo = isHolo();
   const iso = isolatedRoom();
@@ -734,6 +735,8 @@ const cams = initCameras({
   $, t, settings: () => lockedSettings(settings, [...locks]), layout: () => shownLayout(), states: () => states, onStates: ON_STATES, pointInPoly: (...a) => pointInPoly(...a), isHolo: () => isHolo(),   // the building shown (#677)
   openMoreInfo: (id) => openMoreInfo(id), setStatus: (x) => setStatus(x), showDevice: (fi, id) => offline.show({ floor: fi, kind: 'device', id }), closeMenu: () => toggleMenu(camMenu, camPillBtn, false),
 });
+
+const radar = initRadar({ isLive: () => isLive(), states: () => states, makeModel: (type) => makeModel(type), cams });   // the people a radar sensor sees (radarui.js)
 
 /* ================= Value badges: keep them from covering each other; the code lives in badges.js ================= */
 const declutterLabels = initBadges({ settings: () => settings, labelSprites, camera, canvas });
@@ -1113,6 +1116,7 @@ function applyHouseStates() {
   roomLabels.update();                    // the labels over the rooms (#430)
   energyUi.update();                      // the tab "⚡ Rechnung" while it is open (#378)
   cams.updateCones();
+  radar.update();
   cams.updatePill();
   tabsUi.update();                        // the tab bar and its open page (#479)
   floorCards.update();
@@ -1741,7 +1745,7 @@ scene.add(focusGroup);
 /* ---- Floor pills, room menu, scroll arrows, the tablet's room button; the code lives in nav.js ---- */
 const nav = initNav({
   $, t, layout: () => shownLayout(), floorShown: (i) => floorShown(i), floorIdx: () => floorIdx, houseMode: () => houseMode, focusedRoom: () => focusedRoom, settings: () => settings, tabletRoom: () => tabletRoom,
-  isOn: (e) => ON_STATES.has(states[e]?.state), pointInPoly, switchFloor: (i) => switchFloor(i), setHouseMode: (on) => setHouseMode(on), focusRoom: (id) => focusRoom(id),
+  isOn: (e) => ON_STATES.has(states[e]?.state), states: () => states, pointInPoly, switchFloor: (i) => switchFloor(i), setHouseMode: (on) => setHouseMode(on), focusRoom: (id) => focusRoom(id),
   get roomPanel() { return roomPanel; }, toggleMenu: (m, b, o) => toggleMenu(m, b, o), floorRail: () => floorRail, renderPlanFloorsChip: () => renderPlanFloorsChip(),
   phoneNav: () => phoneNav, floorName: (f) => floorButtonName(f, !isLive()),   // 🔕 on a floor left out of the watching, in the editor (#780)
 });
@@ -1814,6 +1818,7 @@ function liveMove(d) {
   if (sp) sp.position.set(d.x, sp.position.y, d.z);
   offMarks.refresh();                                              // its offline sign goes along
   cams.cones.get(d.id)?.mesh.position.set(d.x, 0, d.z);          // the field of view of a camera moves with it
+  if (d.type === 'radar') radar.update();                          // and the people a radar sensor sees
   refreshSelHelper();
 }
 /* ---- Wall stop: the code lives in collide.js ---- */
@@ -2222,6 +2227,7 @@ function animate(now = performance.now()) {
   lastDrawn = now;
   const frameStart = performance.now();
   if (cams.pulse(now)) wake();   // a camera sees movement
+  if (radar.animate(now)) wake();                                // somebody a radar sensor sees walks
   const pulsing = alertsUi.animate(now), finding = search.animate(now);       // pulsing warnings and the search ring move
   if (pulsing || finding || controls.autoRotate) wake();
   controls.dampingFactor = dampingFor(dt);                       // the camera glides the same per second at 60 or 30 frames, even or uneven
@@ -2276,6 +2282,7 @@ if (params.get('debug')) {
     houseId: () => hs.id(), states: () => states,
     bellOpen: () => doorbell.isOpen(), bells: () => doorbell.bells(), bellTest: () => doorbell.test(), bellClose: () => doorbell.close(),   // 🔔, for tests
     batchedParts: () => liveBatch.parts(), batchedMeshes: () => liveBatch.meshes(), batchRestless: (id) => liveBatch.restless(registry.get(id)), unbatchAll: () => liveBatch.undo(), rebatch: () => liveBatch.apply(),   // #138, for tests
+    radarPlaces: (id) => radar.places(id), coneShown: (id) => !!cams.cones.get(id)?.mesh.visible,   // for tests
     coneScreen(id) {                                          // screen point in the middle of a camera cone (for tests)
       const v = cams.coneCenter(id);
       if (!v) return null;

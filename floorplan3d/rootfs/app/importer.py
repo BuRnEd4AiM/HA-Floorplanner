@@ -116,7 +116,7 @@ def clean_faces(v):
 # optional device fields that are copied when they have the right type
 DEVICE_NUMBERS = ("y", "rot", "scale", "sx", "sy", "sz", "tiltX", "tiltZ", "w", "ar", "fov", "range", "len", "rise", "armSwing", "armReach", "armTilt", "h", "land", "count", "d", "pitch")
 DEVICE_STRINGS = ("name", "entity", "ledEntity", "motionEntity", "img", "batPower")
-DEVICE_FLAGS = ("mirror", "locked", "hideModel", "batInvert", "noRail", "noWatch", "noPosts")   # noWatch: only drawn, never offline (#780)
+DEVICE_FLAGS = ("mirror", "locked", "hideModel", "batInvert", "noRail", "noWatch", "noPosts", "radarSwap")   # noWatch: only drawn, never offline (#780)
 CABLE_ROUTES = ("floor", "through", "air")
 STEPS_RAILS = ("both", "left", "right", "none")                   # STEPS_RAILS in static/levels.js (#786)
 STEPS_RAIL_LOOKS = ("black", "steel")
@@ -141,6 +141,7 @@ SOLAR_MOUNTS = ("auto", "flat", "stand")                          # MOUNTS in st
 YARD_SURFACES = ("lawn", "paving", "cobble", "slabs", "flagstone", "deck", "gravel", "bed", "concrete", "asphalt", "sand", "water")   # SURFACE_KEYS in static/yard.js (#538)
 YARD_MAX_AREAS = 60                                               # MAX_AREAS in static/yard.js
 MAX_PER_FLOOR = 100                                               # stairs, blocks and floor openings per floor
+MAX_RADAR_TARGETS = 3                                             # MAX_TARGETS in static/radar.js
 MAX_LED_ZONES = 8                                                 # LED zones of a piece (leds in static/leisure.js, ledzones.js)
 KITCHEN_MODULES = ("base", "drawers", "sink", "stove", "dish", "fridge", "tall", "gap")   # same as MOD_W in static/kitchen.js (checked by a test)
 CLOSET_FILLS = ("rail", "rail2", "shelves", "drawers", "empty")   # the cabinet builder: same as FILLS, FRONTS, SIDES ... in static/closet.js (checked by a test)
@@ -665,6 +666,12 @@ def _device(rep: Report, path: str, spec, ids):
             leds.pop()
         if leds:
             d["leds"] = leds
+    if typ == "radar" and isinstance(spec.get("targets"), list):   # the X and Y entities of the people a radar sensor sees (radar.js)
+        targets = [{k: p[k][:120] if isinstance(p, dict) and isinstance(p.get(k), str) else "" for k in ("x", "y")} for p in spec["targets"][:MAX_RADAR_TARGETS]]
+        while targets and not any(targets[-1].values()):
+            targets.pop()
+        if targets:
+            d["targets"] = targets
     if typ == "nanoleaf" and isinstance(spec.get("panels"), list):
         panels = []
         for p in spec["panels"][:300]:
@@ -1547,7 +1554,7 @@ def layout_to_property(layout, name="Haus"):
             item["walls"].append(ow)
         item["devices"] = []
         for d in f.get("devices", []):
-            od = {k: d[k] for k in ("type", "x", "z") + DEVICE_NUMBERS + DEVICE_STRINGS + DEVICE_FLAGS + ("lightColor", "finish", "variant", "tvSize", "rail", "railLook", "cover", "leds", "panels", "pts", "closed", "segs", "inset", "legs", "upper", "depth", "cols", "rows", "mount", "cab") if k in d and d[k] not in (None, "")}
+            od = {k: d[k] for k in ("type", "x", "z") + DEVICE_NUMBERS + DEVICE_STRINGS + DEVICE_FLAGS + ("lightColor", "finish", "variant", "tvSize", "rail", "railLook", "cover", "leds", "targets", "panels", "pts", "closed", "segs", "inset", "legs", "upper", "depth", "cols", "rows", "mount", "cab") if k in d and d[k] not in (None, "")}
             cs = cables_of(d)
             if cs or d["id"] in feeding:
                 od["id"] = d["id"]

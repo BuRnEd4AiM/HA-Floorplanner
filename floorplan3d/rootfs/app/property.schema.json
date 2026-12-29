@@ -1245,6 +1245,7 @@
       "printer",
       "projector",
       "punchingbag",
+      "radar",
       "radiator",
       "ride_mower",
       "robot_mower",
@@ -1450,6 +1451,22 @@
      "minimum": -15,
      "maximum": 15,
      "description": "Only for type tv_arm: tilt in degrees (+ tips the screen down; default 0)."
+    },
+    "targets": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "properties": {
+       "x": {"type": "string"},
+       "y": {"type": "string"}
+      }
+     },
+     "description": "Only for type radar: the X (sideways) and Y (distance ahead) sensors of up to three people it sees."
+    },
+    "radarSwap": {
+     "type": "boolean",
+     "description": "Only for type radar: left and right swapped."
     },
     "leds": {
      "type": "array",

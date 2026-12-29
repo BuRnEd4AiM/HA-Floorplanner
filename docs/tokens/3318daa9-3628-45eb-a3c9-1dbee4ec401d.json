@@ -1,0 +1,20 @@
+{
+ "session": "3318daa9-3628-45eb-a3c9-1dbee4ec401d",
+ "start": "2026-12-27",
+ "updated": "2026-12-28T23:45:26Z",
+ "branch": "feat/radar-presence",
+ "source": "counted",
+ "input": 166,
+ "cache_write": 980385,
+ "cache_read": 13895834,
+ "output": 101834,
+ "models": {
+  "claude-opus-5-6": {
+   "input": 166,
+   "cache_write": 980385,
+   "cache_read": 13895834,
+   "output": 101834,
+   "requests": 71
+  }
+ }
+}

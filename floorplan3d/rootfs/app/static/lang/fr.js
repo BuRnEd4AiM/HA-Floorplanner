@@ -795,6 +795,7 @@ export default {
   'state.open': 'Ouvert',
   'state.closed': 'Fermé',
   'rp.light': 'LUMIÈRES',
+  'dev.radar': 'Capteur radar (X/Y)', 'radar.x': 'Cible {n} : X (latéral)', 'radar.y': 'Cible {n} : Y (distance devant)', 'radar.more': 'Cibles 2 et 3', 'radar.swap': 'Inverser gauche et droite', 'radar.hint': 'Pour les capteurs de présence qui donnent des coordonnées (p. ex. LD2450). Avec « Cible 1 : X », les autres capteurs sont reconnus à leur nom. Tournez le capteur pour que le cône pointe vers la pièce. Si la figure va du mauvais côté, inversez gauche et droite.',
   'cam.fov': 'Angle de vue (°, 0 = pas de cône)',
   'cam.range': 'Portée',
   'cam.motionSensor': 'Détecteur de mouvement (le cône devient rouge)',
